@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A clip whose window is one shape shows its picture as much as the window is opaque, and a line on the window counts, at its width, as they did for a window of several pictures. A look on such a window changed nothing.
@@ -39,7 +41,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.1.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.2.0
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.0

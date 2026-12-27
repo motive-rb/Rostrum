@@ -38,7 +38,7 @@ group :check do
   # any of them to run, so they belong to the checks alone. None is on
   # RubyGems.org, so Bundler installs each from GitHub, at the commit that
   # Gemfile.lock locks.
-  gem "galley", git: "https://github.com/setdef/Galley"
-  gem "dope_sheet", git: "https://github.com/setdef/DopeSheet"
-  gem "foley", git: "https://github.com/setdef/Foley"
+  gem "galley", git: "https://github.com/motive-rb/Galley"
+  gem "dope_sheet", git: "https://github.com/motive-rb/DopeSheet"
+  gem "foley", git: "https://github.com/motive-rb/Foley"
 end

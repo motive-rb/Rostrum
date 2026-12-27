@@ -1,17 +1,17 @@
 GIT
-  remote: https://github.com/setdef/DopeSheet
+  remote: https://github.com/motive-rb/DopeSheet
   revision: 55e3d35ad64b1259eb04718ea5be09f2b4eaeff3
   specs:
     dope_sheet (0.1.0)
 
 GIT
-  remote: https://github.com/setdef/Foley
+  remote: https://github.com/motive-rb/Foley
   revision: 243a94da7bf6414a46418409f6735379e8474383
   specs:
     foley (0.1.0)
 
 GIT
-  remote: https://github.com/setdef/Galley
+  remote: https://github.com/motive-rb/Galley
   revision: c0dcff89787afab8cae1cde86a0460d59f23f45d
   specs:
     galley (0.1.0)

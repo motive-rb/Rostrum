@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A picture and everything it is made of take only Rostrum's own values: making one raises `ArgumentError` for anything else, such as another gem's matrix or shape, a `String` or `nil` where a number goes, or a path command that doesn't exist. Make Rostrum's from another gem's with `Rostrum::Matrix.of` and `Rostrum::Path.of`.
@@ -42,7 +44,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.1.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.0
 [0.1.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.1

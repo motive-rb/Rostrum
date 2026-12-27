@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-27
+
 ### Changed
 
 - The gem's homepage is `https://github.com/motive-rb/Rostrum`, where the project's source, releases, and security reports are.
@@ -20,5 +22,6 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.1.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.1.1...HEAD
+[0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.0

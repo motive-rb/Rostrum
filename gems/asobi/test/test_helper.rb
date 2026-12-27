@@ -3,6 +3,9 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: MIT-0
 
+# Poka-Yoke Mutation loads this file before the tests, which don't load Minitest
+# themselves: in the gate, tasks/run_tests.rb has loaded it.
+require "minitest"
 require "tmpdir"
 require "zlib"
 require "rostrum/asobi"

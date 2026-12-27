@@ -1,0 +1,11 @@
+// SPDX-FileCopyrightText: 2026 setdef
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// The settings of Poka-Yoke Mutation, which tries each gem's tests once a week
+// (.github/workflows/mutation.yml). It makes defects in every file of the gem's
+// lib/.
+reporters "clear-text" "html" "json"
+
+// A test that runs out of time counts as one that caught the defect, and a busy
+// computer can hold up a test that takes milliseconds.
+timeout-ms 30000

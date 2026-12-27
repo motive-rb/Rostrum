@@ -79,6 +79,26 @@ platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
 platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
 platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
 
+# GitHub Actions runs this once a week, and nobody has to run it before a push
+# (.github/workflows/mutation.yml). A release of Poka-Yoke Mutation is a gem,
+# which the task installs into the Ruby that runs the tests.
+[tasks.mutation]
+description = "List the defects in each gem's lib/ that its tests miss, or in one gem's, given its folder"
+run = [
+  "bundle install",
+  'gem install --local --no-document "{{ tools["github:setdef/PokaYokeMutation"].path }}/pym.gem"',
+  "ruby tasks/find_defects.rb",
+]
+
+[tasks.mutation.tools."github:setdef/PokaYokeMutation"]
+version = "0.2.8"
+rename_exe = "pym.gem"
+platforms.macos-arm64.asset_pattern = "pym-*-arm64-darwin.gem"
+platforms.linux-x64.asset_pattern = "pym-*-x86_64-linux.gem"
+platforms.linux-arm64.asset_pattern = "pym-*-aarch64-linux.gem"
+platforms.windows-x64.asset_pattern = "pym-*-x64-mingw-ucrt.gem"
+platforms.windows-arm64.asset_pattern = "pym-*-aarch64-mingw-ucrt.gem"
+
 [tools]
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a
 # clone where someone has run `pre-commit install`.
@@ -100,6 +120,10 @@ uv = "0.14.0"
 
 # rostrum-asobi's tests run asobi's player check (check.js) on node.
 node = "26.15.1"
+
+# jq runs the program by which .github/workflows/mutation.yml writes its issue,
+# for the test of it (tasks/test/mutation_issue_test.rb).
+jq = "1.8.2"
 
 # ShellCheck lints the shell scripts under bin/ and .githooks/ (rake
 # shellcheck).

@@ -9,6 +9,15 @@
 # A picture is a tree of plain values: shapes, words, and images, placed
 # under matrices and styled, in groups. Lengths are in pixels of the
 # frame, from its top left corner, x to the right and y down.
+#
+# Pictures, and the colors, fonts, matrices, looks, and effects they are
+# made of, are values. Two made from the same values are <tt>==</tt> and
+# <tt>eql?</tt> and have one hash, so a Hash, a Set, and +uniq+ take them
+# for one, and 0 is the same number as 0.0. None changes once made: it
+# keeps frozen copies of the Strings and Arrays it is given, and its
+# numbers read back as Floats, except a color's red, green, and blue and a
+# font's weight, which read back as Integers when whole. An image's bytes
+# read back as a binary String.
 module Rostrum
   # Anything a frame can show: a shape, words, or an image, or pictures
   # arranged.

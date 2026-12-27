@@ -7,6 +7,15 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Changed
+
+- A picture keeps frozen copies of the `String`s and `Array`s it is made from, so changing one of those leaves the picture as it was, and changing what a picture gives back, such as a path's `commands` or a group's `pictures`, raises `FrozenError`.
+- A picture's numbers read back as `Float`s, except a color's red, green, and blue and a font's weight, which read back as `Integer`s when whole. An image's bytes read back as a binary `String`.
+
+### Fixed
+
+- Two pictures made from the same values are `eql?` and have one hash, whether a number was given as `0` or `0.0`, so a `Hash`, a `Set`, and `uniq` take them for one.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

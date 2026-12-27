@@ -6,7 +6,7 @@ module Rostrum
   # "system-ui" for the operating system's interface font; the size of its em, in pixels; its
   # weight, as CSS numbers weights, from 1 to 1000, where 400 is regular
   # and 700 bold; and how many pixels of space go after every letter.
-  class Font < Data
+  class Font < Kept
     # A font of +family+ at +size+, at +weight+ (400 unless given), with
     # +spacing+ after every letter (none unless given).
     def self.new: (family: String, size: Float, ?weight: Integer, ?spacing: Float) -> instance

@@ -3,7 +3,7 @@
 
 module Rostrum
   # A picture under a matrix: moved, turned, or resized.
-  class Placed < Data
+  class Placed < Kept
     # +picture+ under +matrix+.
     def self.new: (matrix: Matrix, picture: picture) -> instance
                 | (Matrix matrix, picture picture) -> instance
@@ -21,7 +21,7 @@ module Rostrum
   end
 
   # A picture in a look.
-  class Styled < Data
+  class Styled < Kept
     # +picture+ in +look+.
     def self.new: (look: Look, picture: picture) -> instance
                 | (Look look, picture picture) -> instance
@@ -44,7 +44,7 @@ module Rostrum
 
   # Pictures together, drawn in order, the last on top, in one look. An
   # empty group draws nothing.
-  class Group < Data
+  class Group < Kept
     # +pictures+ in +look+ (a look that changes nothing unless given).
     def self.new: (pictures: Array[picture], ?look: Look) -> instance
 

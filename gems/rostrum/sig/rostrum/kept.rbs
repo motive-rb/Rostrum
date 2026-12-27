@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # What each value a picture is made of is built on: it keeps what it is
+  # given so that equal values are also eql? and have one hash, and none
+  # changes.
+  class Kept < Data
+    # The members that count in whole numbers.
+    COUNTS: Array[Symbol]
+
+    # +value+ as it is kept: a number as a Float, an Array as a frozen
+    # Array of kept values, and a String frozen, copied if it wasn't.
+    def self.value: (untyped value) -> untyped
+
+    # +value+, which is no number, as it is kept.
+    def self.unchanging: (untyped value) -> untyped
+
+    # +value+, or a frozen copy when it is a String that can change.
+    def self.copy: (untyped value) -> untyped
+
+    # +value+ as an Integer when it is whole, and as a Float when not.
+    def self.count: (untyped value) -> (Integer | Float)
+
+    # Makes the value from +members+, each as ::value or ::count gives it.
+    def initialize: (**untyped members) -> void
+
+    # Its members, for Marshal to write.
+    def marshal_dump: () -> Hash[Symbol, untyped]
+
+    # Fills a copy that Marshal reads with +members+.
+    def marshal_load: (Hash[Symbol, untyped] members) -> void
+  end
+end

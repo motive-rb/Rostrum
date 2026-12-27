@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  class Color < Data.define(:red, :green, :blue, :alpha)
+  class Color < Kept.define(:red, :green, :blue, :alpha)
     def initialize(red:, green:, blue:, alpha: 1.0) = super
 
     def fractions = [red / 255.0, green / 255.0, blue / 255.0, alpha]

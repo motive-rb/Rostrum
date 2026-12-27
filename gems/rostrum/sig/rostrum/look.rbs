@@ -27,7 +27,7 @@ module Rostrum
   # layer: its parts, then the opacity, which fades the layer whole, so
   # overlapping parts never show through each other, then each effect in
   # turn, the first innermost.
-  class Look < Data
+  class Look < Kept
     # A look with any of +fill+, +stroke+, +stroke_width+, +opacity+, and
     # +effects+; each left out is as around it, and effects none.
     def self.new: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect]) -> instance
@@ -76,7 +76,7 @@ module Rostrum
   # A shadow under the layer, the layer's shape in +color+, moved +right+
   # and +down+, blurred by a Gaussian whose standard deviation is +blur+,
   # and as opaque as +opacity+. With no move, it is a glow.
-  class Shadow < Data
+  class Shadow < Kept
     # A shadow in +color+, moved +right+ and +down+ (0 unless given),
     # blurred by +blur+ (0 unless given), at +opacity+ (1 unless given).
     def self.new: (color: Color, ?right: Float, ?down: Float, ?blur: Float, ?opacity: Float) -> instance
@@ -104,7 +104,7 @@ module Rostrum
 
   # A window: only the parts of the layer inside the window's shapes
   # show, with smooth edges. The window's colors don't matter.
-  class Clip < Data
+  class Clip < Kept
     # A clip to +window+.
     def self.new: (window: picture) -> instance
                 | (picture window) -> instance

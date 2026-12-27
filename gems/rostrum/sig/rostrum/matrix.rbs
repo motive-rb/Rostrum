@@ -4,7 +4,7 @@
 module Rostrum
   # An affine transform, as Canvas 2D and Core Graphics give one: a point
   # x, y goes to <tt>a * x + c * y + e</tt>, <tt>b * x + d * y + f</tt>.
-  class Matrix < Data
+  class Matrix < Kept
     # A matrix that moves every point +right+ and +down+.
     def self.translation: (Float right, Float down) -> Matrix
 

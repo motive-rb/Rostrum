@@ -4,17 +4,17 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  class Placed < Data.define(:matrix, :picture)
+  class Placed < Kept.define(:matrix, :picture)
     def draw(painter) = painter.placed(self)
   end
 
-  class Styled < Data.define(:look, :picture)
+  class Styled < Kept.define(:look, :picture)
     def draw(painter) = painter.styled(self)
 
     def pictures = [picture]
   end
 
-  class Group < Data.define(:pictures, :look)
+  class Group < Kept.define(:pictures, :look)
     def initialize(pictures:, look: Look.new) = super
 
     def draw(painter) = painter.group(self)

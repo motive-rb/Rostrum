@@ -28,7 +28,7 @@ module Rostrum
   end
 
   # A rectangle with its top left corner at #x, #y.
-  class Rect < Data
+  class Rect < Kept
     include Upright
 
     # A rectangle +width+ wide and +height+ tall, its top left corner at +x+, +y+.
@@ -67,7 +67,7 @@ module Rostrum
   # Outlines made of lines and curves. Where outlines overlap, the fill
   # rule says what is inside: <tt>:nonzero</tt> or <tt>:evenodd</tt>, as
   # in SVG.
-  class Path < Data
+  class Path < Kept
     # A path of +commands+, filled by +fill_rule+ (<tt>:nonzero</tt>
     # unless given).
     def self.new: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> instance
@@ -88,7 +88,7 @@ module Rostrum
   # the advance of its letters, the spacing after each included; along,
   # halfway between the font's ascent line and its descent line, each
   # rounded to whole pixels, as a browser rounds them.
-  class Words < Data
+  class Words < Kept
     # +text+ in +font+, centered on +x+ and +y+.
     def self.new: (text: String, font: Font, x: Float, y: Float) -> instance
 
@@ -112,7 +112,7 @@ module Rostrum
 
   # A PNG image, stretched to fill the rectangle whose top left corner
   # is at #x, #y. A look's fill and line don't tint it.
-  class Image < Data
+  class Image < Kept
     include Upright
 
     # The PNG image +png+, stretched over the rectangle +width+ wide and

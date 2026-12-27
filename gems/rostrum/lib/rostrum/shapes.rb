@@ -12,7 +12,7 @@ module Rostrum
     private def along = y + (height / 2.0)
   end
 
-  class Rect < Data.define(:x, :y, :width, :height)
+  class Rect < Kept.define(:x, :y, :width, :height)
     include Upright
 
     def draw(painter) = painter.rect(self)
@@ -20,18 +20,20 @@ module Rostrum
     def to_a = [x, y, width, height]
   end
 
-  class Path < Data.define(:commands, :fill_rule)
+  class Path < Kept.define(:commands, :fill_rule)
     def initialize(commands:, fill_rule: :nonzero) = super
 
     def draw(painter) = painter.path(self)
   end
 
-  class Words < Data.define(:text, :font, :x, :y)
+  class Words < Kept.define(:text, :font, :x, :y)
     def draw(painter) = painter.words(self)
   end
 
-  class Image < Data.define(:png, :x, :y, :width, :height)
+  class Image < Kept.define(:png, :x, :y, :width, :height)
     include Upright
+
+    def initialize(png:, **place) = super(png: png.b, **place)
 
     def draw(painter) = painter.image(self)
   end

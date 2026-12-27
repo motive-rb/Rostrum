@@ -4,7 +4,7 @@
 module Rostrum
   # A color in sRGB: #red, #green, and #blue, each a whole number from 0
   # to 255, and #alpha, how opaque it is, from 0 to 1.
-  class Color < Data
+  class Color < Kept
     # Black, fully opaque.
     BLACK: Color
 

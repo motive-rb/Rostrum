@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-27
+
 ### Added
 
 - `Rostrum::Look#apply` puts a look on a camera's layer in the order that every camera has to: the opacity, by the layer's `fade`, and then each effect. A camera of your own no longer works that order out.
@@ -60,7 +62,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.3...HEAD
+[0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.0

@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Colors: CSS as asobi gives it, and Rostrum's.
+    module Paints
+      # No paint at all.
+      NONE: :none
+
+      # +css+ as a paint, or +nil+ for +nil+; raises Unsupported for a
+      # gradient.
+      def self?.read: (untyped css) -> Rostrum::paint?
+
+      # The paint of a CSS color.
+      def self?.color: (String css) -> Rostrum::paint
+
+      # The color of a shadow's CSS; raises Unsupported for none.
+      def self?.shade: (String css) -> Rostrum::Color
+
+      # +paint+ as CSS asobi reads alike, or +nil+ for +nil+.
+      def self?.write: (Rostrum::paint? paint) -> String?
+
+      # +paint+ as CSS.
+      def self?.css: (Rostrum::paint paint) -> String
+    end
+
+    # Numbers, which are the same in both.
+    module Numbers
+      # +number+.
+      def self?.read: (Float? number) -> Float?
+
+      # +number+.
+      def self?.write: (Float? number) -> Float?
+    end
+  end
+end

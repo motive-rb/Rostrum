@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A look's fill and line, painted on a polygon.
+    class Brush
+      # A brush in +look+.
+      def initialize: (Pen pen, Rostrum::Look look) -> void
+
+      # Fills and outlines the polygon of +points+.
+      def paint: (Array[Float] points) -> void
+
+      private def fill: (Array[Float] points) -> void
+
+      private def stroke: (Array[Float] points) -> void
+
+      @pen: Pen
+
+      @look: Rostrum::Look
+    end
+  end
+end

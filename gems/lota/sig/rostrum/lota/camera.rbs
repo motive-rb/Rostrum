@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The camera: Rostrum::_Camera, drawing each picture on one canvas and
+    # yielding its pixels raw, and Rostrum::_Ruler, measuring text in the
+    # fonts it draws with.
+    class Camera
+      # A camera that draws through +lota+, with the font file of each family
+      # in +fonts+, by family name.
+      def initialize: (lota: _Lota, fonts: Hash[String, String]) -> void
+
+      # Draws each of +pictures+ on +stage+, over its backdrop, and yields
+      # each frame.
+      def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
+
+      # The ascent, descent, and cap height of +font+, in pixels, as the
+      # Lota font reports its ascent and descent, in whole pixels, and as the
+      # glyph "H" rises above the baseline. Each font is measured once.
+      def metrics: (Rostrum::Font font) -> Rostrum::Metrics
+
+      # The width of +text+ in +font+, in pixels, its spacing included, as
+      # the camera measures the words it centers.
+      def width: (String text, Rostrum::Font font) -> Float
+
+      @lota: _Lota
+
+      @typeface: Typeface
+    end
+  end
+end

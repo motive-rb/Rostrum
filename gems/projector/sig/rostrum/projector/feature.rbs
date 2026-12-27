@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # A film's name, its score, and the block that makes it.
+    class Feature < Data
+      # The feature of the film named +name+, with +score+, made by +film+.
+      def self.new: (name: String, score: _Composer, film: ^(camera camera) -> Rostrum::Film) -> instance
+
+      # The film's name.
+      attr_reader name: String
+
+      # The film's score.
+      attr_reader score: _Composer
+
+      # What makes the film, measured with a camera.
+      attr_reader film: ^(camera camera) -> Rostrum::Film
+
+      # The film, measured with +camera+.
+      def shot_by: (camera camera) -> Rostrum::Film
+
+      # The film, measured with +camera+, with its score rendered.
+      def scored: (camera camera) -> Rostrum::Film
+
+      # The score, rendered.
+      def wave: () -> Rostrum::_Score
+
+      # A booth that writes the film's files to +folder+, with +lineup+ to
+      # choose a camera from.
+      def booth: (String folder, Lineup lineup) -> Booth
+    end
+  end
+end

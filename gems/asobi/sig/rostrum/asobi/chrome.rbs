@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Chrome, headless, driven over its DevTools protocol on a pair of pipes.
+    class Chrome
+      # Chrome's switches: headless, the protocol on pipes, sRGB, no
+      # scrollbars, no sound, and no first-run questions.
+      SWITCHES: Array[String]
+
+      # Runs Chrome as +command+, with a profile of its own that goes away
+      # after, and yields it; Chrome ends after the block.
+      def self.open: [T] (Array[String] command) { (Chrome chrome) -> T } -> T
+
+      # Runs Chrome as +command+, with a profile of its own, until #finish
+      # or the end of the Ruby process, which finishes it.
+      def self.start: (Array[String] command) -> Chrome
+
+      # Chrome's arguments, with the profile in +profile+.
+      def self.arguments: (String profile) -> Array[String]
+
+      # Starts +command+ with its profile in +profile+.
+      def initialize: (Array[String] command, String profile) -> void
+
+      # Yields Chrome, then ends it.
+      def using: [T] () { (Chrome chrome) -> T } -> T
+
+      # Ends Chrome, and deletes its profile. Does nothing more when Chrome
+      # has ended.
+      def finish: () -> void
+
+      # The result of the protocol's +method+ with +params+, in +session+, if
+      # given. Raises IOError when Chrome stops answering.
+      def call: (String method, ?String? session, **untyped params) -> Hash[String, untyped]
+
+      # The first message from Chrome for which the block is true.
+      def until_message: () { (Hash[String, untyped] message) -> boolish } -> Hash[String, untyped]
+
+      # A tab +width+ by +height+ pixels.
+      def tab: (Integer width, Integer height) -> Tab
+
+      private def stop: () -> void
+
+      private def answer: () -> Hash[String, untyped]
+
+      @profile: String
+
+      @pipes: Pipes
+
+      @pid: Integer?
+
+      @id: Integer
+    end
+  end
+end

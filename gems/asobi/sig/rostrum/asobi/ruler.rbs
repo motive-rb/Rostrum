@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # What a camera has measured of fonts through Chrome, each kept for the
+    # next time it is asked, with the Chrome that measures them, started
+    # for the first measurement and ended with the Ruby process.
+    class Ruler
+      # One page's measurements: the width of its text, and its font's
+      # metrics.
+      class Measure < Data
+        # The measurements that the page's script gave: its width, ascent,
+        # descent, and cap_height.
+        def self.of: (Hash[String, Integer | Float] measured) -> Measure
+
+        # The metrics among +measured+.
+        def self.metrics: (Hash[String, Integer | Float] measured) -> Rostrum::Metrics
+
+        # The length +name+ among +measured+, in pixels.
+        def self.length: (Hash[String, Integer | Float] measured, String name) -> Float
+
+        # A measure of +width+ and +metrics+.
+        def self.new: (Float width, Rostrum::Metrics metrics) -> instance
+
+        def initialize: (width: Float, metrics: Rostrum::Metrics) -> void
+
+        # The text's width, in pixels.
+        attr_reader width: Float
+
+        # The font's metrics.
+        attr_reader metrics: Rostrum::Metrics
+      end
+
+      # A ruler that runs Chrome as +chrome+, a command and any arguments
+      # before Chrome's own.
+      def initialize: (Array[String] chrome) -> void
+
+      # The metrics of +font+, whatever its spacing.
+      def metrics: (Rostrum::Font font) -> Rostrum::Metrics
+
+      # The width of +text+ in +font+.
+      def width: (String text, Rostrum::Font font) -> Float
+
+      private def measure: (Specimen specimen) -> Measure
+
+      private def measured: (Specimen specimen) -> Hash[String, Integer | Float]
+
+      private def tab: () -> Tab
+
+      private def keep: (Specimen specimen, Measure measure) -> Measure
+
+      @chrome: Array[String]
+
+      @metrics: Hash[Rostrum::Font, Rostrum::Metrics]
+
+      @widths: Hash[Specimen, Float]
+
+      @tab: Tab?
+    end
+  end
+end

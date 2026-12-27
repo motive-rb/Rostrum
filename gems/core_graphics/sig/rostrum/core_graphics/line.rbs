@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # Words, written upright with their middle on their point.
+    class Line
+      # +words+, set by +type+ on +canvas+.
+      def initialize: (Type type, Rostrum::Words words, Canvas canvas) -> void
+
+      # Writes the words in +look+; writes nothing for a look with neither
+      # a fill nor a line.
+      def write: (Rostrum::Look look) -> void
+
+      private def type: (Integer? mode) -> void
+
+      private def line: () -> Object
+
+      private def left: () -> Float
+
+      private def baseline: () -> Float
+
+      @type: Type
+
+      @words: Rostrum::Words
+
+      @canvas: Canvas
+
+      @line: Object?
+    end
+  end
+end

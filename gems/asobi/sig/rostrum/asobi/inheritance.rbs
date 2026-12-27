@@ -1,0 +1,108 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # How a Chrome that this process starts gets its ends of the pipes.
+    module Inheritance : _Ends
+      # Chrome's ends of the pipes, and what hands them over.
+      interface _Ends
+        # The end that Chrome reads.
+        def commands: () -> IO
+
+        # The end that Chrome writes.
+        def answers: () -> IO
+
+        # The switches that tell Chrome where the pipes are.
+        def switches: () -> Array[String]
+
+        # The options of Process.spawn that hand the pipes over.
+        def wiring: () -> Hash[untyped, untyped]
+      end
+
+      # A class of ends.
+      interface _Way
+        # The ends +commands+, which Chrome reads, and +answers+, which it
+        # writes.
+        def new: (IO commands, IO answers) -> (Descriptors | Handles)
+      end
+
+      # The way of Windows, by +true+, and of any other system, by +false+.
+      WAYS: Hash[bool, _Way]
+
+      # The ends +commands+ and +answers+, in this system's way.
+      def self.here: (IO commands, IO answers) -> (Descriptors | Handles)
+
+      # Starts +program+ with +arguments+ and these ends, closes them here, and
+      # returns its process's number. The ends are made blocking: Ruby makes
+      # pipes non-blocking, and Chrome, reading an empty one that is, takes it
+      # as closed and ends.
+      def start: (Array[String] program, Array[String] arguments) -> Integer
+
+      # Both ends, the one that Chrome reads first.
+      def pipes: () -> Array[IO]
+
+      private def spawn: (Array[String] program, Array[String] arguments) -> Integer
+
+      # The ends as descriptors 3 and 4, where Chrome looks for them unless
+      # told otherwise. Ruby can't do this on Windows.
+      class Descriptors < Data
+        include Inheritance
+
+        # The ends +commands+ and +answers+.
+        def self.new: (IO commands, IO answers) -> instance
+
+        # The end that Chrome reads.
+        attr_reader commands: IO
+
+        # The end that Chrome writes.
+        attr_reader answers: IO
+
+        # No switches.
+        def switches: () -> Array[String]
+
+        # The ends, as descriptors 3 and 4.
+        def wiring: () -> Hash[untyped, untyped]
+      end
+
+      # The ends as Windows handles that Chrome inherits, told their numbers.
+      # This needs fiddle, which comes with Ruby. In a bundle on Windows, list
+      # it in the Gemfile.
+      class Handles < Data
+        include Inheritance
+
+        # The ends +commands+ and +answers+, whose handles' numbers +function+
+        # of the C library +library+ gives, unless given, those of Ruby's C
+        # runtime.
+        def self.new: (IO commands, IO answers) -> instance
+                    | (commands: IO, answers: IO, ?library: String?, ?function: String) -> instance
+
+        def initialize: (commands: IO, answers: IO, ?library: String?, ?function: String) -> void
+
+        # The end that Chrome reads.
+        attr_reader commands: IO
+
+        # The end that Chrome writes.
+        attr_reader answers: IO
+
+        # The C library, or +nil+ for the one that runs Ruby.
+        attr_reader library: String?
+
+        # Its function that gives a descriptor's number.
+        attr_reader function: String
+
+        # The switch that gives Chrome the handles' numbers.
+        def switches: () -> Array[String]
+
+        # The ends, inherited along with the standard streams.
+        def wiring: () -> Hash[untyped, untyped]
+
+        private def numbers: () -> Array[Integer]
+
+        private def number: () -> Fiddle::Function
+
+        private def address: () -> Integer
+      end
+    end
+  end
+end

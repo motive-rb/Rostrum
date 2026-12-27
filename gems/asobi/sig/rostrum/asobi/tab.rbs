@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A tab of Chrome, the stage's size, whose page's clock moves only when
+    # told, a frame at a time.
+    class Tab
+      # The clock the page runs on: it stands still, and drawAt moves it.
+      CLOCK: String
+
+      # Waits half a second for the page's images, as asobi's player draws
+      # once they have loaded.
+      SETTLING: String
+
+      # The time, in milliseconds, of +frame+.
+      def self.time: (Integer frame) -> Float
+
+      # A tab of +chrome+, +width+ by +height+ pixels.
+      def initialize: (Chrome chrome, Integer width, Integer height) -> void
+
+      # Shows each of +pages+, and yields each frame of each.
+      def show: (Enumerable[Page] pages) { (Rostrum::Frame frame) -> void } -> void
+
+      # Loads the page in +path+, waits for it to settle, and draws its first
+      # frame.
+      def load: (String path) -> String
+
+      # A PNG of +frame+.
+      def shoot: (Integer frame) -> String
+
+      # Loads +specimen+'s page and answers what its script measured:
+      # <tt>width</tt>, <tt>ascent</tt>, <tt>descent</tt>, and
+      # <tt>cap_height</tt>, in pixels.
+      def measure: (Specimen specimen) -> Hash[String, Integer | Float]
+
+      private def navigate: (String path) -> Hash[String, untyped]
+
+      private def showing: (Page page) { (Rostrum::Frame frame) -> void } -> void
+
+      private def frame_of: (Page page, Integer index) -> Rostrum::Frame
+
+      private def command: (String method, **untyped) -> Hash[String, untyped]
+
+      @chrome: Chrome
+
+      @session: String
+    end
+  end
+end

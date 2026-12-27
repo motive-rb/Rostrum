@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # The painter asobi hands a picture to, which reads it into a Rostrum
+    # picture.
+    module Reader
+      # +art+, an asobi picture, as a Rostrum picture. Raises Unsupported for
+      # a part Rostrum can't hold.
+      def self?.picture: (untyped art) -> Rostrum::picture
+
+      # A rectangle, from its left side, its top, its width, and its height.
+      def self?.rect: (*Float box) -> Rostrum::Rect
+
+      # A path.
+      def self?.path: (Array[untyped] commands, :nonzero | :evenodd fill_rule) -> Rostrum::Path
+
+      # Words, from the string, size, font, origin, and point asobi gives.
+      def self?.text: (*untyped painted) -> Rostrum::Words
+
+      # An image.
+      def self?.image: (::Asobi::Image node) -> Rostrum::Image
+
+      # Nothing: an empty group.
+      def self?.nothing: () -> Rostrum::Group
+
+      # +part+ under +affine+.
+      def self?.transformed: (::Asobi::Affine affine, untyped part) -> Rostrum::Placed
+
+      # +part+ in +style+.
+      def self?.styled: (Hash[Symbol, untyped] style, untyped part) -> Rostrum::Styled
+
+      # +parts+ in +style+.
+      def self?.group: (Hash[Symbol, untyped] style, Array[untyped] parts) -> Rostrum::Group
+
+      # Refuses a circle.
+      def self?.circle: (*untyped) -> bot
+
+      # Refuses an ellipse.
+      def self?.ellipse: (*untyped) -> bot
+
+      # Refuses a part that reacts.
+      def self?.reacting: (*untyped) -> bot
+    end
+
+    # Something asobi drew that Rostrum's pictures can't hold, such as a
+    # circle or a gradient.
+    class Unsupported < ArgumentError
+      # The error for +what+.
+      def initialize: (String what) -> void
+    end
+  end
+end

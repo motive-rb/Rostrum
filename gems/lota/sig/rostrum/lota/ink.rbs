@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # How opaque, and in which color, the pen draws: its alpha, and a tint
+    # that stands in for every color, as a shadow's does.
+    class Ink < Data
+      # Ink at +alpha+, tinted +tint+ or not at all.
+      def self.new: (Float alpha, Rostrum::Color? tint) -> instance
+                  | (alpha: Float, tint: Rostrum::Color?) -> instance
+
+      def initialize: (alpha: Float, tint: Rostrum::Color?) -> void
+
+      # How opaque everything is drawn.
+      attr_reader alpha: Float
+
+      # The color drawn in place of every color, or +nil+.
+      attr_reader tint: Rostrum::Color?
+
+      # The color LÖVE draws +color+ in.
+      def of: (Rostrum::Color color) -> Array[Float]
+    end
+  end
+end

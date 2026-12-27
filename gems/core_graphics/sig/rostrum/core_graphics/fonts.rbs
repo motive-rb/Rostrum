@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # Core Text fonts by Rostrum::Font, each made once: by family name, or
+    # the system's interface font for "system-ui", at a weight trait.
+    class Fonts
+      # Core Text's weight trait for each CSS weight, from -1 to 1. A weight
+      # between is placed on a line through 400.
+      WEIGHTS: Hash[Integer, Float]
+
+      # The fonts made through +step+.
+      def initialize: (_Step step) -> void
+
+      # The Core Text font for +font+, whatever its spacing.
+      def []: (Rostrum::Font font) -> Object
+
+      # The ascent, descent, and cap height of the Core Text font for
+      # +font+, whatever its spacing, in pixels at its size; each font is
+      # measured once.
+      def metrics: (Rostrum::Font font) -> Rostrum::Metrics
+
+      # How far below its middle a line of +font+ stands, at +scale+ pixels
+      # a unit (Face#middle).
+      def middle: (Rostrum::Font font, Float scale) -> Float
+
+      private def face: (Rostrum::Font font) -> Face
+
+      private def made: (Rostrum::Font font) -> Face
+
+      private def descriptor: (Rostrum::Font font) -> Object
+
+      private def attributes: (Rostrum::Font font) -> Hash[Object, Object]
+
+      private def traits: (Integer weight) -> Hash[Object, Float]
+
+      private def family: (String name) -> String
+
+      @step: _Step
+
+      @faces: Hash[Rostrum::Font, Face]
+    end
+  end
+end

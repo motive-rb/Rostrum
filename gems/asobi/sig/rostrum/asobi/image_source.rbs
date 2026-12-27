@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Asobi
+  class Image
+    # A PNG file that a sketch names.
+    class Source
+      # The file +name+, a String or a Pathname, names; raises ArgumentError
+      # for anything else, or an empty name.
+      def self.named: (untyped name) -> Source
+
+      # The path that +name+ gives, or an empty one.
+      def self.path_of: (untyped name) -> String
+
+      # The file +name+, from the sketch's folder; raises ArgumentError when
+      # it is missing or isn't a PNG.
+      def initialize: (String name) -> void
+
+      # The file as a picture, +width+ wide and +height+ tall, either of
+      # which may be +nil+ (Size#fit).
+      def image: (Float? width, Float? height) -> Image
+
+      private def path: () -> String
+
+      @name: String
+
+      @folder: String
+
+      @bytes: String
+
+      @size: Size
+    end
+  end
+end

@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A Core Graphics context, as Ruby calls it through Step: its graphics
+    # state and its matrix, with its paths (Paths) and paints (Paints).
+    class Canvas
+      include Paths
+
+      include Paints
+
+      # A Rostrum::Matrix of +transform+, a CGAffineTransform.
+      def self.matrix: (_Transform transform) -> Rostrum::Matrix
+
+      # A canvas of +context+, drawn on through +step+, joining and ending
+      # lines round and scaling images smoothly.
+      def initialize: (_Step step, Object context) -> void
+
+      # The Step module.
+      attr_reader step: _Step
+
+      # The context.
+      attr_reader context: Object
+
+      # Yields, and puts the graphics state back as it was.
+      def inside: [T] () { () -> T } -> T
+
+      # Yields with +matrix+ applied, inside.
+      def under: [T] (Rostrum::Matrix matrix) { () -> T } -> T
+
+      # Applies +matrix+ to what follows.
+      def concat: (Rostrum::Matrix matrix) -> void
+
+      # Yields with y growing up from +left+, +bottom+, as Core Graphics
+      # draws images and Core Text draws type upright.
+      def upright: [T] (Float left, Float bottom) { () -> T } -> T
+
+      # How much the current matrix stretches lengths, to pixels.
+      def scale: () -> Float
+
+      # Yields inside a transparency layer, which is composited at +alpha+.
+      def transparent: [T] (Float alpha) { () -> T } -> T
+    end
+  end
+end

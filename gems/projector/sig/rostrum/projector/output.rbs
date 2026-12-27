@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # A film's files in one folder, each named for the film: its score, its
+    # page, and its videos.
+    class Output < Data
+      # The files of the film named +name+ in +folder+, whose videos ffmpeg
+      # writes, run as +ffmpeg+ (<tt>["ffmpeg"]</tt> unless given).
+      def self.new: (folder: String, name: String, ?ffmpeg: Array[String]) -> instance
+
+      def initialize: (folder: String, name: String, ?ffmpeg: Array[String]) -> void
+
+      # The folder.
+      attr_reader folder: String
+
+      # The film's name.
+      attr_reader name: String
+
+      # The command that runs ffmpeg.
+      attr_reader ffmpeg: Array[String]
+
+      # The path of the score's WAVE file, NAME.wav.
+      def wave: () -> String
+
+      # The path of the page, NAME.html.
+      def page: () -> String
+
+      # The path of the video shot by the camera named +camera+,
+      # NAME-CAMERA.mp4, or NAME.mp4 without one.
+      def video: (?String? camera) -> String
+
+      # Writes +feature+'s score to #wave, and prints its path, unless the
+      # file is there.
+      def write_once: (Feature feature) -> untyped
+
+      # Writes +score+ to #wave, and prints its path.
+      def write: (Rostrum::_Score score) -> Array[String]
+
+      # Writes +film+'s score to #wave and the video +video+, shot by
+      # +camera+, and prints their paths. Answers +film+.
+      def record: (Rostrum::Film film, camera camera, String video) -> Rostrum::Film
+
+      # Writes the page of +screening+, and prints its path.
+      def save: (Rostrum::Asobi::Screening screening) -> Array[String]
+
+      private def film_print: (String video) -> Rostrum::Print
+
+      # Makes the folder, yields the last of +paths+ to write it, and prints
+      # each of +paths+.
+      private def written: (*String paths) { (String path) -> void } -> Array[String]
+
+      private def file: (String base) -> String
+    end
+  end
+end

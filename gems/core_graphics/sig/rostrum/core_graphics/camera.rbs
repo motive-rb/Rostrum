@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # The camera: Rostrum::_Camera, drawing each picture into a bitmap in
+    # sRGB, and yielding each frame's pixels raw, as Rostrum::Frame's
+    # <tt>:rgba</tt>. It is also a Rostrum::_Ruler: it measures type as
+    # Core Text, which it draws with, does.
+    class Camera
+      # The frameworks it draws with, which it loads through Step.
+      FRAMEWORKS: Array[String]
+
+      # A camera that draws through +step+, the Step module, and loads
+      # FRAMEWORKS with it.
+      def initialize: (step: _Step) -> void
+
+      # The ascent, descent, and cap height of +font+, in pixels at its size
+      # and weight, as Core Text measures its font (CTFontGetAscent,
+      # CTFontGetDescent, and CTFontGetCapHeight). The camera measures each
+      # font once, whatever its spacing, however many times it is asked.
+      def metrics: (Rostrum::Font font) -> Rostrum::Metrics
+
+      # The width of +text+ in +font+, in pixels, its spacing included, as
+      # the camera measures the words it centers: Core Text's typographic
+      # width of the line it draws.
+      def width: (String text, Rostrum::Font font) -> Float
+
+      # Draws each of +pictures+ on +stage+, over its backdrop, and yields
+      # each frame.
+      def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
+
+      @step: _Step
+
+      @type: Type
+    end
+  end
+end

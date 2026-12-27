@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A Core Text font and its measurements.
+    class Face < Data
+      # A face of +font+, a Core Text font, measured through +step+.
+      def self.of: (_Step step, Object font) -> Face
+
+      # A face of +font+, measured as +metrics+.
+      def self.new: (Object font, Rostrum::Metrics metrics) -> instance
+
+      def initialize: (font: Object, metrics: Rostrum::Metrics) -> void
+
+      # The Core Text font.
+      attr_reader font: Object
+
+      # Its ascent, descent, and cap height, in pixels at its size.
+      attr_reader metrics: Rostrum::Metrics
+
+      # How far below its middle a line of the font stands, at +scale+
+      # pixels a unit: half the difference of its ascent and descent, each
+      # rounded to whole pixels, by Rostrum::Metrics#middle.
+      def middle: (Float scale) -> Float
+
+      private def scaled: (Float scale) -> Rostrum::Metrics
+
+      private def grown: (:ascent | :descent line, Float scale) -> Float
+    end
+  end
+end

@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Words.
+    module Texts
+      # Words asobi hands a painter, as Rostrum's; raises Unsupported for
+      # words lined up by an edge.
+      def self?.read: (::Asobi::FontTags::Words words) -> Rostrum::Words
+
+      # Centered words, as Rostrum's.
+      def self?.centered: (::Asobi::FontTags::Words words) -> Rostrum::Words
+
+      # The font of words asobi hands a painter.
+      def self?.font: (::Asobi::FontTags::Words words) -> Rostrum::Font
+
+      # +words+' letters, centered on the origin.
+      def self?.write: (Rostrum::Words words) -> ::Asobi::Text
+    end
+  end
+end

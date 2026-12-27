@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A Core Graphics context's paints, lines, text modes, shadows, and
+    # images.
+    module Paints
+      # Core Graphics' function that sets the color of each paint.
+      SETTERS: Hash[Symbol, :CGContextSetRGBFillColor | :CGContextSetRGBStrokeColor]
+
+      # Sets the color of +paint+, <tt>:fill</tt> or <tt>:stroke</tt>, to
+      # +color+.
+      def color: (Symbol paint, Rostrum::Color color) -> void
+
+      # Sets the width of lines.
+      def line_width: (Float width) -> void
+
+      # Sets Core Graphics' text drawing mode.
+      def text_mode: (Integer mode) -> void
+
+      # Puts the text position back at the origin, from where the last line
+      # drawn left it.
+      def text_home: () -> void
+
+      # Sets a shadow at +offset+, a CGSize, blurred by +blur+, in +color+, a
+      # CGColor.
+      def shadow: (Object offset, Float blur, Object color) -> void
+
+      # Draws +image+, a CGImage, over +rect+.
+      def draw_image: (Rostrum::Rect rect, Object image) -> void
+
+      # +rect+ as a CGRect (Paths#box).
+      def box: (Rostrum::Rect rect) -> Object
+
+      @step: _Step
+
+      @context: Object
+    end
+  end
+end

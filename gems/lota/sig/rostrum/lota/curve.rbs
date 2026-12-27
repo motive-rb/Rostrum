@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A cubic Bézier curve from a start through two control points.
+    class Curve
+      # The binomial coefficients of a cubic.
+      BINOMIAL: Array[Integer]
+
+      # The Bernstein weights of the four points at +time+, from 0 to 1.
+      def self.weights: (Float time) -> Array[Float]
+
+      # One Bernstein weight.
+      def self.term: (Integer count, Integer index, Float time) -> Float
+
+      # The curve from +start+ through +controls+, the control points and
+      # the end, flat.
+      def initialize: (Array[Float] start, Array[Float] controls) -> void
+
+      # Points along the curve, flat, without the start.
+      def points: () -> Array[Float]
+
+      private def point: (Array[Float] weights) -> Array[Float]
+
+      private def axis: (Array[Float] weights, Integer index) -> Float
+
+      @corners: Array[Array[Float]]
+    end
+  end
+end

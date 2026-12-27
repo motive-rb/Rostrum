@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # The command's flags, and its help.
+    class Flags
+      # The flags that ask for the help.
+      HELP: Array[String]
+
+      # The first line of the help, with a place for the command's name.
+      USAGE: String
+
+      # What the command does without flags, before the flags in the help.
+      SUMMARY: String
+
+      # The --render flag, as OptionParser takes it.
+      RENDER: Array[String]
+
+      # The flags after --camera, as OptionParser takes them.
+      OTHERS: Array[Array[String]]
+
+      # Whether +arguments+ ask for the help, whatever else they hold.
+      def self.help?: (Array[String] arguments) -> bool
+
+      # The flags of a command with +cameras+, by name.
+      def initialize: (Array[String] cameras) -> void
+
+      # The help, which names the command as its executable's file is named.
+      def help: () -> String
+
+      # Reads +arguments+ into +options+, by each flag's long name. Raises
+      # Refusal, with the help, for a flag or an argument it doesn't know.
+      def read: (Array[String] arguments, Hash[Symbol, untyped] options) -> void
+
+      private def none_left: (Array[String] rest) -> bool
+
+      private def refusal: (String message) -> Refusal
+
+      private def parser: () -> OptionParser
+
+      private def usage: () -> String
+
+      private def flags: () -> Array[Array[String]]
+
+      @cameras: Array[String]
+    end
+  end
+end

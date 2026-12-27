@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # A camera that shows how far its video has got, on one line of standard
+    # error that it writes over as it shoots each frame.
+    class Meter
+      # +camera+, shown shooting +film+ into the video at +path+, or
+      # +camera+ itself when standard error isn't a terminal.
+      def self.around: (camera camera, Rostrum::Film film, String path) -> Rostrum::_Camera
+
+      # +camera+, shown shooting +frames+ frames under +label+.
+      def initialize: (camera camera, Integer frames, String label) -> void
+
+      # Has the camera shoot +pictures+ on +stage+, yields each frame, and
+      # shows how many it has shot.
+      def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
+
+      @camera: camera
+
+      @frames: Integer
+
+      @label: String
+    end
+  end
+end

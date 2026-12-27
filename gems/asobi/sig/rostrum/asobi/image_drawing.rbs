@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Asobi
+  class Image
+    # Hands an image to a painter as asobi's Drawing.draw hands each kind of
+    # picture.
+    module Draw : _Drawing
+      # +node+ to +painter+: an image to its +image+, anything else as asobi
+      # does.
+      def draw: (untyped node, untyped painter) -> untyped
+    end
+
+    # Images in a Canvas reel.
+    module BuildCanvas : Canvas::Builder
+      # The node of the scene that draws +node+.
+      def image: (Image node) -> Array[untyped]
+
+      private def sized: (Array[Numeric] frame) { (Array[Numeric] frame) -> Array[untyped] } -> Array[untyped]
+
+      private def fade: (Array[untyped] node, Float alpha) -> Array[untyped]?
+    end
+  end
+
+  # How asobi hands a picture to a painter.
+  interface _Drawing
+    # Hands +node+ to +painter+.
+    def draw: (untyped node, untyped painter) -> untyped
+  end
+
+  module Drawing
+    module Recorder
+      # +node+ as plain data.
+      def self?.image: (Image node) -> Hash[String, untyped]
+    end
+  end
+
+  module SVG
+    module Writer
+      # +node+ as an SVG image element.
+      def self?.image: (Image node) -> String
+    end
+  end
+end

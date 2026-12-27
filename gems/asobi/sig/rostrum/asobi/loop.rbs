@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A page's frames as one loop of an asobi motion, a frame each sixtieth
+    # of a second.
+    class Loop < Data
+      # The loop of +arts+ on +stage+.
+      def self.new: (Rostrum::Stage stage, Array[untyped] arts) -> instance
+
+      # The loop of every frame of +film+, on its stage, each one clickable.
+      def self.of: (Rostrum::Film film) -> Loop
+
+      # The picture of each frame of +film+ over its stage's backdrop, so that
+      # a click anywhere on the stage lands on a shape, which asobi's player
+      # needs to start the film.
+      def self.clickable: (Rostrum::Film film) -> Array[Rostrum::Group]
+
+      # The stage.
+      attr_reader stage: Rostrum::Stage
+
+      # The frames' pictures, as asobi art.
+      attr_reader arts: Array[untyped]
+
+      # How many frames it has.
+      def frames: () -> Integer
+
+      # asobi's options for the reel: the stage's color and size, without
+      # the player's buttons.
+      def setting: () -> Hash[Symbol, untyped]
+
+      # Yields the motion, played once from a click on it and then at rest, and
+      # asobi's options for a page that shows it: the stage's color and size,
+      # with the player's buttons.
+      def screened: [T] () { (untyped motion, Hash[Symbol, untyped] setting) -> T } -> T
+
+      # The motion.
+      def motion: () -> untyped
+
+      # The art at +position+, from 0 to 1, of the loop, centered on the
+      # stage as asobi's view is.
+      def art_at: (Float position) -> untyped
+
+      # The frame at +position+.
+      def index: (Float position) -> Integer
+
+      # +art+, moved from the stage's top left corner to asobi's middle.
+      def centered: (untyped art) -> untyped
+    end
+  end
+end

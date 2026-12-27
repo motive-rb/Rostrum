@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Matrices.
+    module Matrices
+      # +affine+ as Rostrum's.
+      def self?.read: (::Asobi::Affine affine) -> Rostrum::Matrix
+
+      # +matrix+ as asobi's.
+      def self?.write: (Rostrum::Matrix matrix) -> ::Asobi::Affine
+    end
+  end
+end

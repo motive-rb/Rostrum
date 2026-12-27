@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A text's list of font names, which carries a weight and a spacing as
+    # the patch's tags (::Asobi::FontTags).
+    class FontNames < Data
+      # The weight and spacing a font has unless it says otherwise.
+      DEFAULTS: Hash[Symbol, Numeric]
+
+      # The names of +font+.
+      def self.of: (Rostrum::Font font) -> FontNames
+
+      # The text word's options for +font+.
+      def self.options: (Rostrum::Font font) -> Hash[Symbol, untyped]
+
+      # The names +names+.
+      def self.new: (String names) -> instance
+
+      # The list, as asobi takes it.
+      attr_reader names: String
+
+      # The list.
+      def to_s: () -> String
+
+      # The font at +size+.
+      def font: (Float size) -> Rostrum::Font
+
+      # The names without the tags.
+      def family: () -> String
+
+      # The weight its tag gives, or 400.
+      def weight: () -> Integer
+
+      # The spacing its tag gives, or 0.
+      def spacing: () -> Float
+
+      private def tags: () -> Hash[String, String]
+    end
+  end
+end

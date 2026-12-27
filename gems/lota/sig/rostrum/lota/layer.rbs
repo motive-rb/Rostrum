@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A look's opacity and effects: Rostrum::_Layer. A shadow is the layer
+    # drawn again first, in its color, moved, without a blur; a clip is the
+    # stencil.
+    class Layer
+      # The move of +shadow+.
+      def self.offset: (Rostrum::Shadow shadow) -> Rostrum::Matrix
+
+      # The color of +shadow+ at its opacity.
+      def self.shade: (Rostrum::Shadow shadow) -> Rostrum::Color
+
+      # The layer of +look+, drawn with +pen+.
+      def initialize: (Pen pen, Rostrum::Look look) -> void
+
+      # Draws the block's pictures as the layer.
+      def around: () { () -> void } -> void
+
+      # Draws +shadow+ under the layer.
+      def shadow: (Rostrum::Shadow shadow) -> void
+
+      # Clips the layer to +clip+'s window.
+      def clip: (Rostrum::Clip clip) -> void
+
+      private def passes: () { () -> void } -> void
+
+      private def prepare: () -> void
+
+      private def cast: (Rostrum::Shadow shadow) { () -> void } -> void
+
+      private def layer: () { () -> void } -> void
+
+      @pen: Pen
+
+      @look: Rostrum::Look
+
+      @shadows: Array[Rostrum::Shadow]
+    end
+  end
+end

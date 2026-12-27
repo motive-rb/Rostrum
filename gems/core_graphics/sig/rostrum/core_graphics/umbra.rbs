@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A shadow in device pixels, as Core Graphics takes one: its offset and
+    # its blur aren't scaled by the current matrix, and its blur is a radius,
+    # taken here as twice the Gaussian's standard deviation.
+    class Umbra
+      # +shadow+ on +canvas+, at the canvas's current scale.
+      def initialize: (Canvas canvas, Rostrum::Shadow shadow) -> void
+
+      # Sets the shadow for what is drawn next.
+      def cast: () -> void
+
+      private def offset: () -> Object
+
+      private def right: () -> Float
+
+      private def down: () -> Float
+
+      private def color: () -> Object
+
+      private def shade: () -> Rostrum::Color
+
+      @canvas: Canvas
+
+      @shadow: Rostrum::Shadow
+
+      @scale: Float
+    end
+  end
+end

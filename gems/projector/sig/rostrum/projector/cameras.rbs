@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # The cameras a projector can choose from by name.
+    class Cameras
+      # The names of the cameras every projector has.
+      BUILT_IN: Array[String]
+
+      # rostrum-core_graphics' camera, with Step, each loaded now. Raises
+      # LoadError when either won't load.
+      def self.core_graphics: () -> camera
+
+      # The cameras, with +added+, those a film's code adds by name. Raises
+      # ArgumentError for a name in BUILT_IN.
+      def initialize: (Hash[String, _Loader] added) -> void
+
+      # Each camera's name.
+      def names: () -> Array[String]
+
+      # What makes each camera, by its name, the asobi camera running the
+      # Chrome at +chrome+, if given.
+      def lineup: (String? chrome) -> Lineup
+
+      @added: Hash[String, _Loader]
+    end
+  end
+end

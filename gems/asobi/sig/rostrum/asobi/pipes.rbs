@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # The pair of pipes the protocol runs on: Chrome reads commands on one and
+    # writes answers on the other, each message ended by a NUL.
+    class Pipes < Data
+      # Two new pipes.
+      def self.open: () -> Pipes
+
+      # The pipes' ends, by role.
+      def self.new: (IO commands, IO input, IO output, IO answers) -> instance
+                  | (*IO ends) -> instance
+
+      # Chrome's end of the commands.
+      attr_reader commands: IO
+
+      # This end of the commands.
+      attr_reader input: IO
+
+      # This end of the answers.
+      attr_reader output: IO
+
+      # Chrome's end of the answers.
+      attr_reader answers: IO
+
+      # Starts +program+ with +arguments+, hands it Chrome's ends, and returns
+      # its process's number.
+      def start: (Array[String] program, Array[String] arguments) -> Integer
+
+      # Sends +command+.
+      def write: (Command command) -> Integer
+
+      # The next message from Chrome. Raises IOError when Chrome stopped
+      # answering.
+      def read: () -> Hash[String, untyped]
+    end
+
+    # A command of the protocol.
+    class Command < Data
+      # Command +id+, +method+ with +params+, in +session+, if given.
+      def self.new: (Integer id, String method, Hash[Symbol, untyped] params, String? session) -> instance
+
+      # Its number, which its answer carries.
+      attr_reader id: Integer
+
+      # What it asks.
+      attr_reader method: String
+
+      # Its parameters.
+      attr_reader params: Hash[Symbol, untyped]
+
+      # The page's session it goes to, or +nil+ for the browser.
+      attr_reader session: String?
+
+      # The command as the pipe carries it.
+      def to_s: () -> String
+    end
+  end
+end

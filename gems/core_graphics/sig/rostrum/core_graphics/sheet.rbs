@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A Core Graphics bitmap context of a stage's size: 8 bits a channel,
+    # RGBA in sRGB, alpha premultiplied, which equals it unpremultiplied
+    # where the backdrop is opaque.
+    class Bitmap < Data
+      # A bitmap of +stage+'s size, made through +step+.
+      def self.of: (_Step step, Rostrum::Stage stage) -> Bitmap
+
+      # A bitmap context +width+ by +height+ pixels.
+      def self.context: (_Step step, Integer width, Integer height) -> Object
+
+      # The sRGB color space.
+      def self.srgb: (_Step step) -> Object
+
+      # A bitmap of +context+, the size of +stage+.
+      def self.new: (_Step step, Object context, Rostrum::Stage stage) -> instance
+
+      def initialize: (step: _Step, context: Object, stage: Rostrum::Stage) -> void
+
+      # The Step module.
+      attr_reader step: _Step
+
+      # The bitmap context.
+      attr_reader context: Object
+
+      # The stage it is the size of.
+      attr_reader stage: Rostrum::Stage
+
+      # A frame of its pixels.
+      def frame: () -> Rostrum::Frame
+
+      # Its pixels, four bytes each, row by row from the top.
+      def pixels: () -> String
+
+      # How many bytes its pixels take.
+      def bytes: () -> Integer
+    end
+
+    # One bitmap, which every frame of a film is drawn on in turn.
+    class Sheet
+      # A sheet for frames of +stage+, drawn through +step+, its type set
+      # with +type+.
+      def initialize: (_Step step, Rostrum::Stage stage, Type type) -> void
+
+      # +picture+ drawn over the stage's backdrop, from the top left, as a
+      # frame.
+      def shot: (Rostrum::picture picture) -> Rostrum::Frame
+
+      @stage: Rostrum::Stage
+
+      @bitmap: Bitmap
+
+      @canvas: Canvas
+
+      @painter: Painter
+    end
+  end
+end

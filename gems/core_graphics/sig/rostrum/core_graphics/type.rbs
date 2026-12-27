@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # Lines of type, set with Core Text.
+    class Type
+      # Type set through +step+.
+      def initialize: (_Step step) -> void
+
+      # The Step module.
+      attr_reader step: _Step
+
+      # A Core Text line of +words+, in their font, with their spacing after
+      # each letter, in the context's colors.
+      def line: (Rostrum::Words words) -> Object
+
+      # How wide +line+ is: the advance of its letters.
+      def width: (Object line) -> Float
+
+      # How wide +text+ is in +font+, spacing included: the width of the
+      # line that Core Text sets for words of it.
+      def advance: (String text, Rostrum::Font font) -> Float
+
+      # The ascent, descent, and cap height of Core Text's font for +font+,
+      # whatever its spacing, each font measured once.
+      def metrics: (Rostrum::Font font) -> Rostrum::Metrics
+
+      # How far below its middle a line of +font+ stands, at +scale+ pixels a
+      # unit: half the difference of its ascent and descent, each rounded to
+      # whole pixels, as a browser rounds them.
+      def middle: (Rostrum::Font font, Float scale) -> Float
+
+
+      private def attributed: (Rostrum::Words words) -> Object
+
+      private def attributes: (Rostrum::Font font) -> Hash[Object, Object]
+
+      @step: _Step
+
+      @fonts: Fonts
+    end
+  end
+end

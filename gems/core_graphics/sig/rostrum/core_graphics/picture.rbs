@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # An image, drawn upright over its rectangle.
+    class Picture
+      # +image+ on +canvas+.
+      def initialize: (Canvas canvas, Rostrum::Image image) -> void
+
+      # Decodes the PNG with Image I/O and draws it.
+      def draw: () -> void
+
+      private def bottom: () -> Float
+
+      private def area: () -> Rostrum::Rect
+
+      private def decoded: () -> Object
+
+      private def data: () -> Object
+
+      @canvas: Canvas
+
+      @image: Rostrum::Image
+
+      @step: _Step
+    end
+  end
+end

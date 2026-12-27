@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # What the command can't do, with the message it prints before it exits 1.
+    class Refusal < StandardError
+    end
+
+    # The command's arguments, read.
+    class Order < Data
+      # The message for --camera without --render.
+      ALONE: String
+
+      # The order that +arguments+ give, with +cameras+, by name, to choose
+      # from. Raises Refusal for a flag, an argument, or a camera it doesn't
+      # know, and for --camera without --render.
+      def self.parse: (Array[String] arguments, Array[String] cameras) -> Order
+
+      # The order of the options that Flags#read read.
+      def self.of: (Hash[Symbol, untyped] options) -> Order
+
+      # An order to write the film's files with +render+, or else to show
+      # it, with the camera named +camera+, if given, to the folder
+      # +folder+, with the Chrome at +chrome+, if given.
+      def self.new: (render: bool, camera: String?, folder: String, chrome: String?) -> instance
+
+      # Whether to write the film's files, rather than show it.
+      attr_reader render: bool
+
+      # The name of the camera --camera gave, or nil.
+      attr_reader camera: String?
+
+      # The folder for the files.
+      attr_reader folder: String
+
+      # The path of Chrome that --chrome gave, or nil.
+      attr_reader chrome: String?
+
+      # Raises Refusal for a camera without rendering, and for a camera not
+      # among +cameras+, by name.
+      def check: (Array[String] cameras) -> void
+
+      # The name of the camera that shoots the video: +asobi+ unless given.
+      def shooter: () -> String
+
+      # Writes or shows +feature+'s film, with a camera from +catalog+.
+      def carry_out: (Feature feature, Cameras catalog) -> void
+
+      private def alone_without_render: () -> nil
+
+      private def known_among: (Array[String] cameras) -> bool
+    end
+  end
+end

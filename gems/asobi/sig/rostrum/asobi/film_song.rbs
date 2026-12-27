@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+# film_song.rb has nothing to declare: it only adds edits of the player's
+# scripts to Asobi::Edits::LIST.
+
+module Asobi
+end

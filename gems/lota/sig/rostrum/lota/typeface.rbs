@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Fonts, from their files, by Rostrum::Font.
+    class Typeface
+      # Faces made through +lota+, from +files+, by family name.
+      def initialize: (_Lota lota, Hash[String, String] files) -> void
+
+      # The face of +font+.
+      def face: (Rostrum::Font font) -> Face
+
+      # A Lota font of +font+'s family and size.
+      def font: (Rostrum::Font font) -> _Font
+
+      # A Lota rasterizer of +font+'s family and size, at the DPI scale of
+      # +drawn+, the Lota font of +font+, so it makes the glyphs that font
+      # draws.
+      def rasterizer: (Rostrum::Font font, _Font drawn) -> _Rasterizer
+
+      private def graphics: () -> _Graphics
+
+      private def file: (Rostrum::Font font) -> Object
+
+      private def path: (String family) -> String
+
+      private def data: (String path) -> Object
+
+      @lota: _Lota
+
+      @files: Hash[String, String]
+
+      @faces: Hash[Rostrum::Font, Face]
+    end
+  end
+end

@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Rectangles.
+    module Rects
+      # The rectangle of a box asobi gives: left, top, width, and height.
+      def self?.read: (*Float box) -> Rostrum::Rect
+
+      # +rect+'s shape, centered on the origin.
+      def self?.write: (Rostrum::Rect rect) -> untyped
+    end
+
+    # Paths.
+    module Paths
+      # The path of +commands+, filled by +fill_rule+.
+      def self?.read: (Array[untyped] commands, :nonzero | :evenodd fill_rule) -> Rostrum::Path
+
+      # +path+ as asobi's.
+      def self?.write: (Rostrum::Path path) -> untyped
+    end
+  end
+end

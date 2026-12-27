@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Words centered on their point, filled, and outlined by drawing them
+    # round a ring as wide as the line, since LÖVE can't stroke letters.
+    class Words
+      # Sixteen directions round a circle.
+      RING: Array[[Float, Float]]
+
+      # The offsets of +look+'s ring, its line's width across.
+      def self.ring: (Rostrum::Look look) -> Array[[Float, Float]]
+
+      # +words+ in +face+, drawn with +pen+.
+      def initialize: (Pen pen, Face face, Rostrum::Words words) -> void
+
+      # Draws the words in +look+.
+      def write: (Rostrum::Look look) -> void
+
+      private def outline: (Rostrum::Look look) -> void
+
+      private def fill: (Rostrum::Look look) -> void
+
+      private def letters: (Float right, Float down) -> void
+
+      private def point: (Float right, Float down) -> [Float, Float]
+
+      private def left: () -> Float
+
+      private def top: () -> Float
+
+      @pen: Pen
+
+      @face: Face
+
+      @words: Rostrum::Words
+    end
+  end
+end

@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Where the asobi camera finds Google Chrome.
+    module Chrome
+      # Google Chrome's standard place on macOS.
+      STANDARD: String
+
+      # The command that runs Chrome: +given+, if given, or else Chrome in
+      # +standard+ on macOS, which +platform+ (RUBY_PLATFORM unless given)
+      # names. Raises Refusal, which asks for --chrome, on any other system
+      # and when that file is missing.
+      def self.command: (String? given, ?platform: String, ?standard: String) -> Array[String]
+    end
+  end
+end

@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The Rostrum painter that draws a picture with a pen, each part in the
+    # look it inherits.
+    class Painter
+      # A painter drawing with +pen+ and +studio+, in +look+
+      # (Rostrum::Look::AROUND unless given).
+      def initialize: (Pen pen, Studio studio, ?Rostrum::Look look) -> void
+
+      # Fills and outlines +rect+.
+      def rect: (Rostrum::Rect rect) -> void
+
+      # Fills and outlines +path+'s polygons.
+      def path: (Rostrum::Path path) -> void
+
+      # Writes +words+.
+      def words: (Rostrum::Words words) -> void
+
+      # Draws +image+.
+      def image: (Rostrum::Image image) -> void
+
+      # Draws the picture under its matrix.
+      def placed: (Rostrum::Placed placed) -> void
+
+      # Draws the picture in its look.
+      def styled: (Rostrum::Styled styled) -> void
+
+      # Draws the pictures in their look.
+      def group: (Rostrum::Group group) -> void
+
+      private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
+
+      private def inside: (Rostrum::Look look) -> Painter
+
+      private def draw: (Array[Rostrum::picture] pictures, Painter painter) -> void
+
+      private def shape: (Array[Float] points) -> void
+
+      @pen: Pen
+
+      @studio: Studio
+
+      @look: Rostrum::Look
+    end
+  end
+end

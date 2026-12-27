@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Looks: asobi's styles, and Rostrum's looks.
+    module Looks
+      # How each field of a look is translated.
+      FIELDS: Hash[Symbol, untyped]
+
+      # +style+ as a look; raises Unsupported for a part Rostrum can't hold.
+      def self?.read: (Hash[Symbol, untyped] style) -> Rostrum::Look
+
+      # Raises Unsupported unless +keys+ is empty.
+      def self?.known!: (Array[Symbol] keys) -> bool
+
+      # The keys of +style+ that a look can't hold.
+      def self?.unknown: (Hash[Symbol, untyped] style) -> Array[Symbol]
+
+      # +look+ as asobi's style.
+      def self?.write: (Rostrum::Look look) -> Hash[Symbol, untyped]
+
+      # Each field through its translation, +way+ (<tt>:read</tt> or
+      # <tt>:write</tt>), of the value the block gives for it.
+      def self?.translated: (Symbol way) { (Symbol name) -> untyped } -> Hash[Symbol, untyped]
+
+      # +art+ in +look+, as asobi's words put a look on.
+      def self?.around: (Rostrum::Look look, untyped art) -> untyped
+
+      # +art+ in +style+: a style with effects around it, any other inside
+      # its moves, as asobi's words put one.
+      def self?.dressed: (Hash[Symbol, untyped] style, untyped art) -> untyped
+    end
+  end
+end

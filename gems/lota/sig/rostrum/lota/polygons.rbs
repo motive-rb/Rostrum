@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The points of a path's outlines, each a polygon, the curves in
+    # straight steps.
+    class Polygons
+      # How many straight steps a curve takes.
+      STEPS: Integer
+
+      # A shape's corners, clockwise from its top left.
+      def self.corners: (Rostrum::Rect | Rostrum::Image shape) -> Array[Float]
+
+      # The point a move or a line goes to, flat.
+      def self.point: (Rostrum::command command) -> Array[Float]
+
+      # The polygons of +path+, each at least three points.
+      def self.of: (Rostrum::Path path) -> Array[Array[Float]]
+
+      # The polygons of +commands+.
+      def initialize: (Array[Rostrum::command] commands) -> void
+
+      # The polygons, each at least three points.
+      def to_a: () -> Array[Array[Float]]
+
+      # Starts an outline.
+      def move: (Rostrum::command command) -> Array[Array[Float]]
+
+      # Adds a point.
+      def line: (Rostrum::command command) -> Array[Float]
+
+      # Adds points along a curve.
+      def cubic: (Rostrum::command command) -> Array[Float]
+
+      # Closes the outline, which a polygon is already.
+      def close: (Rostrum::command command) -> nil
+
+      private def curve: (Rostrum::command command) -> Array[Float]
+
+      @outlines: Array[Array[Float]]
+    end
+  end
+end

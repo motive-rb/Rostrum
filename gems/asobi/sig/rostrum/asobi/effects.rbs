@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Effects.
+    module Effects
+      # The method that reads each kind of effect.
+      KINDS: Hash[String, Symbol]
+
+      # The effects of a style's +entries+, as Rostrum's; raises Unsupported
+      # for an effect Rostrum can't hold.
+      def self?.read: (Array[Hash[Symbol, untyped]]? entries) -> Array[Rostrum::effect]
+
+      # One effect.
+      def self?.effect: (Hash[Symbol, untyped] entry) -> Rostrum::effect
+
+      # A shadow.
+      def self?.shadow: (Hash[Symbol, untyped] entry) -> Rostrum::Shadow
+
+      # A clip.
+      def self?.clip: (Hash[Symbol, untyped] entry) -> Rostrum::Clip
+
+      # +effects+ as asobi's style has them, by kind, or +nil+ for none.
+      def self?.write: (Array[Rostrum::effect] effects) -> Hash[Symbol, untyped]?
+
+      # One effect, by its kind.
+      def self?.entry: (Rostrum::effect effect) -> [Symbol, untyped]
+
+      # +shadow+ as asobi's.
+      def self?.shadow_style: (Rostrum::Shadow shadow) -> Hash[Symbol, untyped]
+    end
+  end
+end

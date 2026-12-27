@@ -1,0 +1,47 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A Rostrum::Font in a Lota font: its widths, its lines, and its letters.
+    class Face
+      # +font+ in +typeface+.
+      def initialize: (Typeface typeface, Rostrum::Font font) -> void
+
+      # The Lota font.
+      attr_reader lota: _Font
+
+      # How wide +text+ is, the spacing after each letter included.
+      def width: (String text) -> Float
+
+      # The font's ascent, descent, and cap height, measured on first use.
+      def metrics: () -> Rostrum::Metrics
+
+      # How far the top of a line is above its middle: half its ascent and
+      # descent together.
+      def rise: () -> Float
+
+      # Prints +text+ from +point+, its left and its top; letter by letter
+      # with spacing, or whole, keeping the font's kerning, without.
+      def write: (_Graphics graphics, String text, [Float, Float] point) -> void
+
+      private def capital_height: () -> Float
+
+      private def capital: () -> _GlyphData
+
+      private def letters: (String text, Float left) -> Array[[String, Float]]
+
+      private def spaced: (String text, Float left) -> Array[[String, Float]]
+
+      @typeface: Typeface
+
+      @font: Rostrum::Font
+
+      @metrics: Rostrum::Metrics?
+
+      @lota: _Font
+
+      @spacing: Float
+    end
+  end
+end

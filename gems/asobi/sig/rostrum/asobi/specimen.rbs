@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # One text in one font on a page of asobi's player, which Chrome loads
+    # to measure the text as the player does.
+    class Specimen < Data
+      include Saved
+
+      # The side of the page and of its tab, in pixels.
+      SIDE: Integer
+
+      # The script that draws the text with the player's painter and gives
+      # what the painter measured: width, ascent, and descent, with the
+      # height of a capital H. +REEL+ stands where the reel goes.
+      MEASURE: String
+
+      # A specimen of +text+ in +font+.
+      def self.new: (Rostrum::Font font, String text) -> instance
+
+      def initialize: (font: Rostrum::Font, text: String) -> void
+
+      # The font.
+      attr_reader font: Rostrum::Font
+
+      # The text.
+      attr_reader text: String
+
+      # The page: the player's checker and painter, and a script that keeps
+      # the measurements in <tt>window.measured</tt>.
+      def html: () -> String
+
+      # The font without its spacing, which its metrics don't depend on.
+      def typeface: () -> Rostrum::Font
+
+      # The Canvas reel of the text, centered on the page.
+      def reel: () -> Hash[String, untyped]
+
+      private def scripts: () -> String
+    end
+  end
+end

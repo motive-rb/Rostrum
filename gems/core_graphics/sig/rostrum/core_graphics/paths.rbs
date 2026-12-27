@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A Core Graphics context's paths: each step of a Rostrum::Path is a
+    # method of its name that takes the step.
+    module Paths
+      # +rect+ as a CGRect.
+      def box: (Rostrum::Rect rect) -> Object
+
+      # Starts a new path.
+      def begin_path: () -> void
+
+      # Adds +rect+ to the path.
+      def add_rect: (Rostrum::Rect rect) -> void
+
+      # Starts a new outline at the step's point.
+      def move: (Rostrum::command command) -> void
+
+      # Adds a straight line to the step's point.
+      def line: (Rostrum::command command) -> void
+
+      # Adds a cubic Bézier curve through the step's control points to its
+      # point.
+      def cubic: (Rostrum::command command) -> void
+
+      # Closes the outline.
+      def close: (Rostrum::command command) -> void
+
+      # Paints the path in +mode+, one of Core Graphics' drawing modes.
+      def draw_path: (Integer mode) -> void
+
+      # Clips what follows to the path.
+      def clip: () -> void
+
+      @step: _Step
+
+      @context: Object
+    end
+  end
+end

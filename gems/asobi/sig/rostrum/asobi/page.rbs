@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Up to a minute of a film's frames, on one page of asobi's player.
+    class Page < Data
+      include Saved
+
+      # How many frames a second asobi's player draws.
+      FPS: Integer
+
+      # How many frames one page holds: a minute's, the most a Canvas reel
+      # of asobi 0.4.0 holds in one part.
+      MINUTE: Integer
+
+      # The pages of +pictures+ on +stage+, a minute to a page, each made as
+      # it is asked for.
+      def self.all: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) -> Enumerator::Lazy[Page, void]
+
+      # A page of +arts+, asobi's pictures, on +stage+.
+      def self.new: (Rostrum::Stage stage, Array[untyped] arts) -> instance
+
+      # The stage.
+      attr_reader stage: Rostrum::Stage
+
+      # The frames' pictures, as asobi art.
+      attr_reader arts: Array[untyped]
+
+      # The page: asobi's player, with its reel.
+      def html: () -> String
+
+      # The Canvas reel of its loop. Raises ArgumentError when asobi would keep
+      # fewer frames than it has, as it does past MINUTE.
+      def reel: () -> Hash[String, untyped]
+
+      # +reel+, when it kept every frame; raises ArgumentError otherwise.
+      def whole: (Hash[String, untyped] reel) -> Hash[String, untyped]
+
+      # How many frames it has.
+      def frames: () -> Integer
+
+      # A frame of the stage, of the PNG +png+.
+      def frame: (String png) -> Rostrum::Frame
+
+      # The frames as one loop of asobi's motion.
+      def loop: () -> Loop
+
+    end
+  end
+end

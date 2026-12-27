@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # What a command does with a film's files: shows the film, or writes its
+    # files.
+    class Booth < Data
+      # A booth for +feature+'s files in +output+, with +lineup+ to choose a
+      # camera from.
+      def self.new: (feature: Feature, output: Output, lineup: Lineup) -> instance
+
+      # The film's name, score, and block.
+      attr_reader feature: Feature
+
+      # The film's files.
+      attr_reader output: Output
+
+      # The cameras, by name.
+      attr_reader lineup: Lineup
+
+      # Carries out +order+: writes the film's files, or shows it.
+      def run: (Order order) -> void
+
+      # Shows the film in asobi's live view, measured with the asobi camera,
+      # with the score's WAVE file, written first only when it's missing.
+      def show: () -> untyped
+
+      # Writes the score's WAVE file and the video of the camera named
+      # +name+, and the page, for the asobi camera.
+      def shoot: (String name) -> void
+
+      # Writes the score's WAVE file, and NAME-AS.mp4, shot by +camera+.
+      def render: (camera camera, as: String) -> Rostrum::Film
+
+      # Writes the score's WAVE file, NAME.mp4, shot by the asobi camera, and
+      # NAME.html, the page that shows the film with its score.
+      def print_with_page: () -> void
+
+      # A screening of +film+ with the score's WAVE file.
+      def screening: (Rostrum::Film film) -> Rostrum::Asobi::Screening
+
+      # Writes the score's WAVE file and +video+, shot by +camera+.
+      private def take: (camera camera, ?String video) -> Rostrum::Film
+
+      # The film, measured with the asobi camera.
+      private def preview: () -> Rostrum::Film
+
+      # The asobi camera.
+      private def asobi: () -> camera
+    end
+  end
+end

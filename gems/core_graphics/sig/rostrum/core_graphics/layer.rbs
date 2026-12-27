@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # A look's opacity and effects: a transparency layer, with each effect
+    # set before it. Rostrum::_Layer.
+    class Layer
+      # The layer of +look+ on +canvas+.
+      def initialize: (Canvas canvas, Rostrum::Look look) -> void
+
+      # Yields inside the layer, or as it is for a look that isn't one.
+      def around: [T] () { () -> T } -> T?
+
+      # Sets +shadow+ under the layer.
+      def shadow: (Rostrum::Shadow shadow) -> void
+
+      # Clips the layer to the outline of +clip+'s window.
+      def clip: (Rostrum::Clip clip) -> void
+
+      private def layer: [T] () { () -> T } -> T
+
+      @canvas: Canvas
+
+      @look: Rostrum::Look
+    end
+  end
+end

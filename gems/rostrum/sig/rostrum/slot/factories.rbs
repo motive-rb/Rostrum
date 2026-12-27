@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Slot < Data
+    # A slot that takes what one of +patterns+ matches by <tt>===</tt>,
+    # which +takes+ says in words, and keeps it as Kept::value does.
+    def self.one_of: (String takes, *untyped patterns) -> Slot
+
+    # A slot for a real number.
+    def self.number: () -> Slot
+
+    # A slot for a real number or +nil+.
+    def self.optional_number: () -> Slot
+
+    # A slot for a real number, kept as Kept::count keeps it.
+    def self.count: () -> Slot
+
+    # A slot for how many pixels a side has, kept as an Integer.
+    def self.side: () -> Slot
+
+    # Whether +value+ can be how many pixels a side has.
+    def self.side?: (untyped value) -> boolish
+
+    # A slot for a String.
+    def self.text: () -> Slot
+
+    # A slot for a file's bytes, kept as a binary String.
+    def self.bytes: () -> Slot
+
+    # A slot for a picture.
+    def self.picture: () -> Slot
+
+    # A slot for an Array of pictures.
+    def self.pictures: () -> List
+  end
+end

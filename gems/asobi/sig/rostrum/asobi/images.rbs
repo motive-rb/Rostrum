@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Images.
+    module Images
+      # How asobi carries a PNG.
+      DATA: String
+
+      # +node+, an image of the patch's, as Rostrum's.
+      def self?.read: (::Asobi::Image node) -> Rostrum::Image
+
+      # +image+'s picture, centered on the origin.
+      def self?.write: (Rostrum::Image image) -> ::Asobi::Image
+
+      # The PNG in a data URI.
+      def self?.png: (String uri) -> String
+
+      # The data URI of a PNG.
+      def self?.uri: (String png) -> String
+    end
+  end
+end

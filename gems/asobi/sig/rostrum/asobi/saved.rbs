@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # What has an +html+ page to save to a file.
+    module Saved
+      # The page that is saved.
+      def html: () -> String
+
+      # Yields the path of a file that holds the page, while it exists, and
+      # answers what the block does.
+      def saved: [T] () { (String path) -> T } -> T
+    end
+  end
+end

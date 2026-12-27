@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Pictures decoded from PNG files, each once.
+    class Pictures
+      # The pictures decoded through +lota+.
+      def initialize: (_Lota lota) -> void
+
+      # +image+ decoded, over its rectangle.
+      def plate: (Rostrum::Image image) -> Plate
+
+      # The picture of +png+.
+      def []: (String png) -> _Picture
+
+      @image: _ImageClass
+
+      @filesystem: _Filesystem
+
+      @decoded: Hash[String, _Picture]
+    end
+
+    # A decoded picture stretched over an image's rectangle.
+    class Plate < Data
+      # +picture+ stretched over +image+'s rectangle.
+      def self.new: (_Picture picture, Rostrum::Image image) -> instance
+
+      def initialize: (picture: _Picture, image: Rostrum::Image) -> void
+
+      # The decoded picture.
+      attr_reader picture: _Picture
+
+      # The image it stands for.
+      attr_reader image: Rostrum::Image
+
+      # Draws it.
+      def draw: (_Graphics graphics) -> void
+
+      # Its left, top, turn, and stretch.
+      def place: () -> Array[Float]
+
+      # How far it is stretched across.
+      def across: () -> Float
+
+      # How far it is stretched down.
+      def down: () -> Float
+    end
+  end
+end

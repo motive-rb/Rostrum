@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # What a painter draws words and images with: typefaces, and decoded
+    # pictures.
+    class Studio < Data
+      # A studio for +lota+, with the fonts of +typeface+.
+      def self.of: (_Lota lota, Typeface typeface) -> Studio
+
+      # A studio of +typeface+ and +pictures+.
+      def self.new: (Typeface typeface, Pictures pictures) -> instance
+
+      def initialize: (typeface: Typeface, pictures: Pictures) -> void
+
+      # The typefaces.
+      attr_reader typeface: Typeface
+
+      # The decoded pictures.
+      attr_reader pictures: Pictures
+    end
+
+    # One canvas, multisampled 8 times, with a stencil, which every frame of
+    # a film is drawn on in turn.
+    class Sheet
+      # A canvas the size of +stage+.
+      def self.canvas: (_Graphics graphics, Rostrum::Stage stage) -> Object
+
+      # A sheet for frames of +stage+, drawn through +lota+ with the fonts of
+      # +typeface+.
+      def initialize: (_Lota lota, Rostrum::Stage stage, Typeface typeface) -> void
+
+      # +picture+ drawn over the stage's backdrop, as a frame.
+      def shot: (Rostrum::picture picture) -> Rostrum::Frame
+
+      private def drawing: () { () -> void } -> void
+
+      @graphics: _Graphics
+
+      @stage: Rostrum::Stage
+
+      @canvas: Object
+
+      @painter: Painter
+    end
+  end
+end

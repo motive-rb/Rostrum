@@ -21,7 +21,7 @@ class AlibiTest < Minitest::Test
   def test_fails_when_there_is_no_such_program = in_root { |root| refute Gate::Alibi.new(root, command: %w[no-such-program-here]).run }
 
   private def in_root
-    Dir.mktmpdir("rostrum-alibi-") do |folder|
+    Dir.mktmpdir("gate-alibi-") do |folder|
       root = File.join(folder, "root")
       Dir.mkdir(root)
       File.write(File.join(root, "check.rb"), PROGRAM)

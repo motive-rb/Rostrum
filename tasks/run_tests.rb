@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Runs one package's tests, under the coverage rules that hold for every
-# package: `ruby tasks/run_tests.rb FOLDER TEST_FILE...` (Gate::Package#test_command).
-# It is no file of a package's lib/, since SimpleCov can't count the lines of a
-# file loaded before it starts.
+# package: `ruby -w tasks/run_tests.rb FOLDER`, and any of Minitest's options,
+# such as `--seed 1234`. It is no file of a package's lib/, since SimpleCov
+# can't count the lines of a file loaded before it starts.
 
 # Minitest's -W turns a Ruby warning into a failure, but only once the tests
 # run. Loading this first makes a warning raised while loading anything below
@@ -16,14 +16,13 @@ require "minitest/error_on_warning"
 require "fileutils"
 require "tmpdir"
 
-package, *tests = ARGV
-# Minitest reads its options from ARGV when the tests run.
-ARGV.clear
+package = ARGV.shift
+$LOAD_PATH.unshift(*%w[lib test].map { File.expand_path(it, package) })
 
 # SimpleCov writes its results outside the repository, as every check of the
 # gate does, so that no check finds another's files half written, as the REUSE
 # tool would.
-results = Dir.mktmpdir("rostrum-coverage-")
+results = Dir.mktmpdir("gate-coverage-")
 at_exit { FileUtils.remove_entry(results) }
 
 require "simplecov"
@@ -53,4 +52,4 @@ SimpleCov.start do
 end
 
 require "minitest/autorun"
-tests.each { require File.expand_path(it) }
+Dir.glob("test/**/*_test.rb", base: package).sort.each { require File.expand_path(it, package) }

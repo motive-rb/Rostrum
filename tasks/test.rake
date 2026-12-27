@@ -6,7 +6,7 @@
 namespace :test do
   PACKAGES.each do |package|
     desc "Run the tests of #{package.path}, which fail below 100% coverage of a file of its lib/"
-    task(package.name) { sh(*package.test_command("tasks/run_tests.rb")) }
+    task(package.name) { sh Gem.ruby, "-w", "tasks/run_tests.rb", package.path }
   end
 end
 

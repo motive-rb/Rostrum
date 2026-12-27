@@ -15,18 +15,10 @@ module Gate
 
     def sig = File.join(path, "sig")
 
-    def test = File.join(path, "test")
-
-    def lib_files = glob(lib, "**/*.rb")
-
-    def test_files = glob(test, "**/*_test.rb")
+    def lib_files = Dir.glob(File.join(lib, "**/*.rb"), base: root).sort
 
     def documented = [lib, sig].select { File.directory?(File.join(root, it)) }
 
     def dependencies = Dependencies.new(self)
-
-    def test_command(runner) = [Gem.ruby, "-w", "-I", lib, "-I", test, runner, path, *test_files]
-
-    private def glob(folder, pattern) = Dir.glob(File.join(folder, pattern), base: root).sort
   end
 end

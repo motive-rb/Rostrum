@@ -63,7 +63,7 @@ end
 # rake process. It writes its report outside the repository.
 desc "Fail when RubyCritic rates a file of a package's lib/ below A"
 task :rubycritic do
-  Dir.mktmpdir("rostrum-rubycritic-") do |report|
+  Dir.mktmpdir("gate-rubycritic-") do |report|
     sh "bundle", "exec", "rubycritic", "--no-browser", "--format", "json", "--path", report, *PACKAGES.map(&:lib)
     below_a = Gate::Ratings.new(File.read(File.join(report, "report.json"))).below_a
     puts below_a

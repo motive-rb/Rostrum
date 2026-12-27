@@ -57,5 +57,5 @@ class DependenciesTest < Minitest::Test
     end
   end
 
-  private def in_folder(&) = Dir.mktmpdir("rostrum-dependencies-", &)
+  private def in_folder(&) = Dir.mktmpdir("gate-dependencies-", &)
 end

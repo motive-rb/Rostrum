@@ -34,7 +34,7 @@ class StagedTest < Minitest::Test
   def test_runs_the_command_in_a_folder_that_is_not_the_working_copy = in_repository do |root, report|
     check(root, report)
 
-    assert_match(/\Arostrum-staged-/, File.basename(found(report)[0]))
+    assert_match(/\Agate-staged-/, File.basename(found(report)[0]))
   end
 
   def test_runs_the_command_in_the_systems_temporary_folder = in_repository do |root, report|
@@ -68,14 +68,14 @@ class StagedTest < Minitest::Test
 
   def test_fails_when_there_is_no_such_command = in_repository { |root, _| refute Gate::Staged.new(root, command: %w[no-such-command-here]).run }
 
-  def test_fails_when_the_files_cannot_be_read = Dir.mktmpdir("rostrum-staged-") { |root| refute Gate::Staged.new(root, command: %w[true]).run }
+  def test_fails_when_the_files_cannot_be_read = Dir.mktmpdir("gate-staged-") { |root| refute Gate::Staged.new(root, command: %w[true]).run }
 
   private def check(root, report) = Gate::Staged.new(root, command: [Gem.ruby, "-e", REPORT, report]).run
 
   private def found(report) = JSON.parse(File.read(report))
 
   private def in_repository
-    Dir.mktmpdir("rostrum-staged-") do |folder|
+    Dir.mktmpdir("gate-staged-") do |folder|
       root = File.join(folder, "root")
       Dir.mkdir(root)
       git(root, {}, "init", "--quiet")

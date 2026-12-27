@@ -29,15 +29,8 @@ module Gate
     # The folder of the package's signatures, relative to #root.
     def sig: () -> String
 
-    # The folder of the package's tests, relative to #root.
-    def test: () -> String
-
     # Each Ruby file under #lib, relative to #root, in order.
     def lib_files: () -> Array[String]
-
-    # Each file under #test whose name ends in <tt>_test.rb</tt>, relative to
-    # #root, in order.
-    def test_files: () -> Array[String]
 
     # The folders that RDoc reads for the package's documentation: #lib and
     # #sig, of those that exist.
@@ -46,12 +39,5 @@ module Gate
     # The libraries and the signatures of other gems of the repository that
     # the package's signatures name.
     def dependencies: () -> Dependencies
-
-    # The command that runs the package's tests, with Ruby's warnings on and
-    # #lib and #test on the load path, through the script +runner+, which
-    # takes the package's folder and its test files.
-    def test_command: (String runner) -> Array[String]
-
-    private def glob: (String folder, String pattern) -> Array[String]
   end
 end

@@ -3,41 +3,34 @@
 
 module Rostrum
   module Lota
-    # A look's opacity and effects: Rostrum::_Layer. A shadow is the layer
-    # drawn again first, in its color, moved, without a blur; a clip is the
-    # stencil.
+    # A look's opacity and effects, as cels, each laid on the next: what is
+    # inside, then its opacity, then each effect. Rostrum::_Layer.
     class Layer
-      # The move of +shadow+.
-      def self.offset: (Rostrum::Shadow shadow) -> Rostrum::Matrix
+      # A layer of what the block draws, whose windows +painter+ paints.
+      def initialize: (Studio studio, Painter painter) { () -> void } -> void
 
-      # The color of +shadow+ at its opacity.
-      def self.shade: (Rostrum::Shadow shadow) -> Rostrum::Color
+      # Draws it in +look+, or as it is for a look that isn't a layer.
+      def draw: (Rostrum::Look look) -> void
 
-      # The layer of +look+, drawn with +pen+.
-      def initialize: (Pen pen, Rostrum::Look look) -> void
-
-      # Draws the block's pictures as the layer.
-      def around: () { () -> void } -> void
-
-      # Draws +shadow+ under the layer.
+      # Lays the layer so far over the +shadow+ it casts.
       def shadow: (Rostrum::Shadow shadow) -> void
 
-      # Clips the layer to +clip+'s window.
+      # Keeps as much of the layer so far as +clip+'s window covers.
       def clip: (Rostrum::Clip clip) -> void
 
-      private def passes: () { () -> void } -> void
+      private def fade: (Float? opacity) -> void
 
-      private def prepare: () -> void
+      private def cut: (^() -> void drawing, Rostrum::picture window) -> void
 
-      private def cast: (Rostrum::Shadow shadow) { () -> void } -> void
+      private def cel: (^() -> void drawing) { (Cel cel) -> void } -> void
 
-      private def layer: () { () -> void } -> void
+      private def wrap: () { (^() -> void drawing) -> void } -> void
 
-      @pen: Pen
+      @studio: Studio
 
-      @look: Rostrum::Look
+      @painter: Painter
 
-      @shadows: Array[Rostrum::Shadow]
+      @drawing: ^() -> void
     end
   end
 end

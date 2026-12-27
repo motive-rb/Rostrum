@@ -6,37 +6,35 @@
 module Rostrum
   module Lota
     class Layer
-      def initialize(pen, look)
-        @pen = pen
-        @look = look
-        @shadows = []
+      def initialize(studio, painter, &drawing)
+        @studio = studio
+        @painter = painter
+        @drawing = drawing
       end
 
-      def around(&) = @pen.stencilled { passes(&) }
-
-      def shadow(shadow) = @shadows << shadow
-
-      def clip(clip)
-        @pen.stencil(:draw)
-        clip.window.draw(Mask.new(@pen))
-        @pen.stencil(:test)
+      def draw(look)
+        fade(look.opacity)
+        look.effects.each { it.apply(self) }
+        @drawing.call
       end
 
-      private def passes(&)
-        prepare
-        @shadows.each { cast(it, &) }
-        layer(&)
+      def shadow(shadow) = wrap { Umbra.new(@studio, shadow).under(it) }
+
+      def clip(clip) = wrap { |drawing| cel(-> { cut(drawing, clip.window) }, &:over) }
+
+      private def fade(opacity) = opacity && wrap { |drawing| cel(drawing) { it.over(opacity) } }
+
+      private def cut(drawing, window)
+        drawing.call
+        cel(-> { window.draw(@painter) }, &:window)
       end
 
-      private def prepare = @look.effects.each { it.apply(self) }
+      private def cel(drawing, &) = @studio.easel.cel(drawing, &)
 
-      private def cast(shadow, &) = @pen.under(Layer.offset(shadow)) { @pen.tinted(Layer.shade(shadow)) { layer(&) } }
-
-      private def layer(&) = @pen.faded(@look.opacity || 1.0, &)
-
-      def self.offset(shadow) = Rostrum::Matrix.translation(shadow.right, shadow.down)
-
-      def self.shade(shadow) = shadow.color.faded(shadow.opacity)
+      private def wrap
+        drawing = @drawing
+        @drawing = -> { yield drawing }
+      end
     end
   end
 end

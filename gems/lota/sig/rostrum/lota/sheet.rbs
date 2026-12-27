@@ -3,29 +3,14 @@
 
 module Rostrum
   module Lota
-    # What a painter draws words and images with: typefaces, and decoded
-    # pictures.
-    class Studio < Data
-      # A studio for +lota+, with the fonts of +typeface+.
-      def self.of: (_Lota lota, Typeface typeface) -> Studio
-
-      # A studio of +typeface+ and +pictures+.
-      def self.new: (Typeface typeface, Pictures pictures) -> instance
-
-      def initialize: (typeface: Typeface, pictures: Pictures) -> void
-
-      # The typefaces.
-      attr_reader typeface: Typeface
-
-      # The decoded pictures.
-      attr_reader pictures: Pictures
-    end
-
-    # One canvas, multisampled 8 times, with a stencil, which every frame of
-    # a film is drawn on in turn.
+    # One canvas, multisampled 8 times, which every frame of a film is drawn on in
+    # turn.
     class Sheet
-      # A canvas the size of +stage+.
-      def self.canvas: (_Graphics graphics, Rostrum::Stage stage) -> Object
+      # A canvas the size of +stage+, and +margin+ pixels more on each side.
+      def self.canvas: (_Graphics graphics, Rostrum::Stage stage, ?Integer margin) -> _Texture
+
+      # The width and height of +stage+, each +wider+ pixels more.
+      def self.size: (Rostrum::Stage stage, Integer wider) -> [Integer, Integer]
 
       # A sheet for frames of +stage+, drawn through +lota+ with the fonts of
       # +typeface+.
@@ -34,15 +19,15 @@ module Rostrum
       # +picture+ drawn over the stage's backdrop, as a frame.
       def shot: (Rostrum::picture picture) -> Rostrum::Frame
 
-      private def drawing: () { () -> void } -> void
+      private def draw: (Rostrum::picture picture) -> void
 
-      @graphics: _Graphics
+      private def graphics: () -> _Graphics
 
       @stage: Rostrum::Stage
 
-      @canvas: Object
+      @canvas: _Texture
 
-      @painter: Painter
+      @studio: Studio
     end
   end
 end

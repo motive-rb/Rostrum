@@ -6,27 +6,15 @@
 module Rostrum
   module Lota
     class Pen
-      DEPTH = [0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0].freeze
-
-      def self.rows(matrix)
-        across_x, across_y, down_x, down_y, right, down = matrix.to_a
-        [across_x, down_x, 0.0, right, across_y, down_y, 0.0, down, *DEPTH]
-      end
-
-      attr_reader :graphics
+      attr_reader :graphics, :transforms
 
       def initialize(lota)
         @graphics = lota.const_get(:Graphics)
         @math = lota.const_get(:Math)
-        @ink = Ink.new(1.0, nil)
-        @stencil = nil
+        @transforms = Transforms.new(lota)
       end
 
-      def faded(opacity, &) = inked(@ink.with(alpha: @ink.alpha * opacity), &)
-
-      def tinted(color, &) = inked(@ink.with(tint: color), &)
-
-      def ink(color) = @graphics.color = @ink.of(color)
+      def ink(color) = @graphics.color = color.fractions
 
       def fill(points) = @math.triangulate(points).each { @graphics.polygon(:fill, it) }
 
@@ -35,34 +23,17 @@ module Rostrum
         @graphics.polygon(:line, points)
       end
 
-      def under(matrix)
-        @graphics.push
-        @graphics.apply_transform(transform(matrix))
-        yield
+      def afresh
+        @graphics.push(:all)
+        @graphics.origin
+        yield @graphics
       ensure
         @graphics.pop
       end
 
-      def stencil(mode) = @graphics.stencil_mode = @stencil = mode
-
-      def stencilled
-        yield
-      ensure
-        stencil(nil) if @stencil
-      end
-
-      private def transform(matrix)
-        transform = @math.const_get(:Transform).new
-        transform.matrix = Pen.rows(matrix)
-        transform
-      end
-
-      private def inked(ink)
-        was = @ink
-        @ink = ink
-        yield
-      ensure
-        @ink = was
+      def on(canvas) = afresh do |graphics|
+        graphics.canvas = canvas
+        yield graphics
       end
     end
   end

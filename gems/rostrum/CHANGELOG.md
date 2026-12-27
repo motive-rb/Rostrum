@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-27
+
 ### Added
 
 - `Rostrum::Path.of` makes a path from anything whose `commands` are moves, lines, cubic curves, and closes, such as the outline of a word from the gem [fount](https://github.com/motive-rb/Fount), and `Rostrum::Matrix.of` a matrix from anything with the members `a` to `f`. Neither needs the other gem afterwards, and each raises `ArgumentError`, saying what is missing or wrong, for anything else.
@@ -36,7 +38,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.1.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.1.3...HEAD
+[0.1.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.0

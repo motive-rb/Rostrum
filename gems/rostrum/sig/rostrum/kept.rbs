@@ -31,8 +31,11 @@ module Rostrum
     # Fills a copy that Marshal reads with +members+.
     def marshal_load: (Hash[Symbol, untyped] members) -> void
 
-    # The members that count in whole numbers, which a subclass with such
-    # members lists.
-    private def counts: () -> Array[Symbol]
+    private def keep: (Symbol name, untyped value) -> untyped
+
+    private def place: (Symbol name) -> String
+
+    # What each member takes, which a subclass lists by the member's name.
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

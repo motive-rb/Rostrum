@@ -9,8 +9,10 @@ module Rostrum
     # Each step, and how many numbers follow its name.
     COUNTS = { move: 2, line: 2, cubic: 6, close: 0 }.freeze
 
+    def self.keep(commands) = Kept.value(all(commands))
+
     def self.all(commands)
-      raise ArgumentError, "A path takes an Array of commands, not a #{commands.class}" unless commands.is_a?(Array)
+      raise ArgumentError, "A path takes an Array of commands, not #{Slot.found(commands)}" unless commands.is_a?(Array)
 
       commands.each_with_index { |command, index| check(command, index) }
     end

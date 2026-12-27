@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Slot < Data
+    # A member that takes an Array, each of whose items fits one slot.
+    class List < Data
+      include _Slot
+
+      # A slot for an Array of what +item+ takes, which +takes+ says.
+      def self.new: (String takes, _Slot item) -> instance
+
+      def initialize: (String takes, _Slot item) -> void
+
+      # What it takes, in words.
+      attr_reader takes: String
+
+      # What each item of the Array fits.
+      attr_reader item: _Slot
+
+      private def items: (Array[untyped] values, ^() -> String place) -> Array[untyped]
+
+      private def item_at: (Integer index, untyped value, ^() -> String place) -> untyped
+    end
+  end
+end

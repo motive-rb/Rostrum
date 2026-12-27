@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # What a painter draws: each kind of picture.
+  module Drawable
+  end
+
+  # What a camera puts on a layer: each kind of effect.
+  module Effect
+  end
+end

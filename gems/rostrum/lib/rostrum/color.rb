@@ -5,13 +5,16 @@
 
 module Rostrum
   class Color < Kept.define(:red, :green, :blue, :alpha)
+    SLOTS = { red: Slot.count, green: Slot.count, blue: Slot.count, alpha: Slot.number }.freeze
+    private_constant :SLOTS
+
     def initialize(red:, green:, blue:, alpha: 1.0) = super
 
     def fractions = [red / 255.0, green / 255.0, blue / 255.0, alpha]
 
     def faded(opacity) = with(alpha: alpha * opacity)
 
-    private def counts = %i[red green blue]
+    private def slots = SLOTS
   end
 
   Color::BLACK = Color.new(red: 0, green: 0, blue: 0)

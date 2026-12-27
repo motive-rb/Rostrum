@@ -5,6 +5,12 @@ module Rostrum
   # An affine transform, as Canvas 2D and Core Graphics give one: a point
   # x, y goes to <tt>a * x + c * y + e</tt>, <tt>b * x + d * y + f</tt>.
   class Matrix < Kept
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    # The slot of a member that takes a matrix.
+    SLOT: Slot
+
     # The names of the six numbers, in order.
     def self.members: () -> Array[Symbol]
 
@@ -51,5 +57,7 @@ module Rostrum
     # How much it stretches an area, as a length: the square root of its
     # determinant's size. A matrix that doubles every length stretches 2.
     def stretch: () -> Float
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

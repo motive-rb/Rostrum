@@ -3,6 +3,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+%w[kinds slot slot/list].each { require_relative it }
+
 module Rostrum
   # Data compares members with ==, but hashes and tells them apart with
   # eql?, for which 0 and 0.0 differ. So each number gets one form here.
@@ -17,7 +19,7 @@ module Rostrum
 
     def self.count(value) = (value % 1).zero? ? value.to_i : value.to_f
 
-    def initialize(**members) = super(**members.to_h { |name, value| [name, counts.include?(name) ? Kept.count(value) : Kept.value(value)] })
+    def initialize(**members) = super(**members.to_h { |name, value| [name, keep(name, value)] })
 
     def marshal_dump = to_h
 
@@ -25,7 +27,10 @@ module Rostrum
     # and Arrays that aren't frozen.
     def marshal_load(members) = __send__(:initialize, **members)
 
-    private def counts = []
+    # A name that is no member's is left for Data to refuse.
+    private def keep(name, value) = (slot = slots[name]) ? slot.keep(value) { place(name) } : value
+
+    private def place(name) = "#{self.class.to_s.delete_prefix('Rostrum::')}'s #{name}"
   end
   private_constant :Kept
 end

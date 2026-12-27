@@ -5,6 +5,12 @@
 
 module Rostrum
   class Look < Kept.define(:fill, :stroke, :stroke_width, :opacity, :effects)
+    PAINT = Slot.one_of("a Rostrum::Color, :none, or nil", Color, :none, NilClass)
+    EFFECTS = Slot::List.new("an Array of effects", Slot.one_of("a Shadow or a Clip", Effect))
+    SLOTS = { fill: PAINT, stroke: PAINT, stroke_width: Slot.optional_number, opacity: Slot.optional_number, effects: EFFECTS }.freeze
+    SLOT = Slot.one_of("a Rostrum::Look", self)
+    private_constant :PAINT, :EFFECTS, :SLOTS
+
     def initialize(fill: nil, stroke: nil, stroke_width: nil, opacity: nil, effects: []) = super
 
     def paints = { fill:, stroke:, stroke_width: }
@@ -16,16 +22,32 @@ module Rostrum
     def fills? = fill.is_a?(Color)
 
     def strokes? = stroke.is_a?(Color)
+
+    private def slots = SLOTS
   end
 
   class Shadow < Kept.define(:right, :down, :blur, :color, :opacity)
+    include Effect
+
+    SLOTS = { right: Slot.number, down: Slot.number, blur: Slot.number, color: Slot.one_of("a Rostrum::Color", Color), opacity: Slot.number }.freeze
+    private_constant :SLOTS
+
     def initialize(color:, right: 0.0, down: 0.0, blur: 0.0, opacity: 1.0) = super
 
     def apply(layer) = layer.shadow(self)
+
+    private def slots = SLOTS
   end
 
   class Clip < Kept.define(:window)
+    include Effect
+
+    SLOTS = { window: Slot.picture }.freeze
+    private_constant :SLOTS
+
     def apply(layer) = layer.clip(self)
+
+    private def slots = SLOTS
   end
   Look::AROUND = Look.new(fill: Color::BLACK, stroke: :none, stroke_width: 1.0)
 end

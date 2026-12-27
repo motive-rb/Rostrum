@@ -4,6 +4,11 @@
 module Rostrum
   # A picture under a matrix: moved, turned, or resized.
   class Placed < Kept
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # +picture+ under +matrix+.
     def self.new: (matrix: Matrix, picture: picture) -> instance
                 | (Matrix matrix, picture picture) -> instance
@@ -18,10 +23,17 @@ module Rostrum
 
     # Hands it to +painter+'s +placed+.
     def draw: (_Painter painter) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A picture in a look.
   class Styled < Kept
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # +picture+ in +look+.
     def self.new: (look: Look, picture: picture) -> instance
                 | (Look look, picture picture) -> instance
@@ -40,11 +52,18 @@ module Rostrum
     # The picture, alone in an Array, so that a painter can draw a styled
     # picture as it draws a group: pictures in a look.
     def pictures: () -> Array[picture]
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # Pictures together, drawn in order, the last on top, in one look. An
   # empty group draws nothing.
   class Group < Kept
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # +pictures+ in +look+ (a look that changes nothing unless given).
     def self.new: (pictures: Array[picture], ?look: Look) -> instance
 
@@ -58,5 +77,7 @@ module Rostrum
 
     # Hands it to +painter+'s +group+.
     def draw: (_Painter painter) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

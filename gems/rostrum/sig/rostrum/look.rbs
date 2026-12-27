@@ -28,6 +28,18 @@ module Rostrum
   # overlapping parts never show through each other, then each effect in
   # turn, the first innermost.
   class Look < Kept
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    # The slot of its fill and its line.
+    PAINT: Slot
+
+    # The slot of its effects.
+    EFFECTS: Slot::List
+
+    # The slot of a member that takes a look.
+    SLOT: Slot
+
     # A look with any of +fill+, +stroke+, +stroke_width+, +opacity+, and
     # +effects+; each left out is as around it, and effects none.
     def self.new: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect]) -> instance
@@ -71,12 +83,19 @@ module Rostrum
     # The look around everything: a black fill, no line, and a line 1 pixel
     # wide. A camera starts a picture inside it.
     AROUND: Look
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A shadow under the layer, the layer's shape in +color+, moved +right+
   # and +down+, blurred by a Gaussian whose standard deviation is +blur+,
   # and as opaque as +opacity+. With no move, it is a glow.
   class Shadow < Kept
+    include Effect
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # A shadow in +color+, moved +right+ and +down+ (0 unless given),
     # blurred by +blur+ (0 unless given), at +opacity+ (1 unless given).
     def self.new: (color: Color, ?right: Float, ?down: Float, ?blur: Float, ?opacity: Float) -> instance
@@ -100,11 +119,18 @@ module Rostrum
 
     # Hands it to +layer+'s +shadow+.
     def apply: (_Layer layer) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A window: only the parts of the layer inside the window's shapes
   # show, with smooth edges. The window's colors don't matter.
   class Clip < Kept
+    include Effect
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # A clip to +window+.
     def self.new: (window: picture) -> instance
                 | (picture window) -> instance
@@ -116,5 +142,7 @@ module Rostrum
 
     # Hands it to +layer+'s +clip+.
     def apply: (_Layer layer) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

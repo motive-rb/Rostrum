@@ -5,6 +5,9 @@ module Rostrum
   # A color in sRGB: #red, #green, and #blue, each a whole number from 0
   # to 255, and #alpha, how opaque it is, from 0 to 1.
   class Color < Kept
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # Black, fully opaque.
     BLACK: Color
 
@@ -33,6 +36,6 @@ module Rostrum
     # The color, +opacity+ times as opaque.
     def faded: (Float opacity) -> Color
 
-    private def counts: () -> Array[Symbol]
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

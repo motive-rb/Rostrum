@@ -5,6 +5,10 @@
 
 module Rostrum
   class Matrix < Kept.define(:a, :b, :c, :d, :e, :f)
+    SLOTS = members.to_h { [it, Slot.number] }.freeze
+    SLOT = Slot.one_of("a Rostrum::Matrix", self).with(note: "; Rostrum::Matrix.of makes one from anything with a to f")
+    private_constant :SLOTS
+
     def self.of(matrix)
       handed = HandedOver.new(matrix, "A matrix takes something with a to f")
       new(*members.map { handed.number(it) })
@@ -17,5 +21,7 @@ module Rostrum
     def determinant = (a * d) - (b * c)
 
     def stretch = Math.sqrt(determinant.abs)
+
+    private def slots = SLOTS
   end
 end

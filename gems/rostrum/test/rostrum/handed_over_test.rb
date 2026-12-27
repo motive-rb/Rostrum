@@ -37,7 +37,7 @@ class HandedOverTest < Minitest::Test
 
   def test_a_fault_inside_another_gems_shape_is_left_as_it_is = assert_raises(NoMethodError) { Path.of(Faulty.new) }
 
-  def test_commands_that_are_no_array_are_refused = assert_refused("an Array of commands, not a NilClass") { Path.of(Shape.new(nil)) }
+  def test_commands_that_are_no_array_are_refused = assert_refused("an Array of commands, not nil") { Path.of(Shape.new(nil)) }
 
   [[:quad, 1, 2, 3, 4], [:line, 1], [:line, 1, 2, 3], [:close, 1], [:move, 1, nil], [:move, 1, "2"], [:move, 1, Complex(1, 1)], [], :close].each do |step|
     define_method(:"test_the_step_#{step.inspect}_is_refused") { assert_refused("command 1 is #{step.inspect}") { Path.of(Shape.new([[:move, 0, 0], step])) } }

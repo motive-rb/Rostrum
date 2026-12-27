@@ -30,6 +30,12 @@ module Rostrum
   # A rectangle with its top left corner at #x, #y.
   class Rect < Kept
     include Upright
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+    # The names of its four numbers, in order.
+    def self.members: () -> Array[Symbol]
 
     # A rectangle +width+ wide and +height+ tall, its top left corner at +x+, +y+.
     def self.new: (x: Float, y: Float, width: Float, height: Float) -> instance
@@ -55,6 +61,7 @@ module Rostrum
     # Its left side, its top, its width, and its height, in that order.
     def to_a: () -> [Float, Float, Float, Float]
 
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # One step of a path: <tt>[:move, x, y]</tt> starts a new outline at a
@@ -68,6 +75,11 @@ module Rostrum
   # rule says what is inside: <tt>:nonzero</tt> or <tt>:evenodd</tt>, as
   # in SVG.
   class Path < Kept
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # A path of +commands+, filled by +fill_rule+ (<tt>:nonzero</tt>
     # unless given).
     def self.new: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> instance
@@ -91,6 +103,8 @@ module Rostrum
 
     # Hands it to +painter+'s +path+.
     def draw: (_Painter painter) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A line of text in a font, centered on #x, #y: across, the middle of
@@ -98,6 +112,11 @@ module Rostrum
   # halfway between the font's ascent line and its descent line, each
   # rounded to whole pixels, as a browser rounds them.
   class Words < Kept
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
     # +text+ in +font+, centered on +x+ and +y+.
     def self.new: (text: String, font: Font, x: Float, y: Float) -> instance
 
@@ -117,13 +136,18 @@ module Rostrum
 
     # Hands them to +painter+'s +words+.
     def draw: (_Painter painter) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A PNG image, stretched to fill the rectangle whose top left corner
   # is at #x, #y. A look's fill and line don't tint it.
   class Image < Kept
     include Upright
+    include Drawable
 
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
     # The PNG image +png+, stretched over the rectangle +width+ wide and
     # +height+ tall whose top left corner is at +x+, +y+.
     def self.new: (png: String, x: Float, y: Float, width: Float, height: Float) -> instance
@@ -148,5 +172,6 @@ module Rostrum
     # Hands it to +painter+'s +image+.
     def draw: (_Painter painter) -> void
 
+    private def slots: () -> Hash[Symbol, untyped]
   end
 end

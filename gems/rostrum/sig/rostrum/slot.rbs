@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # What one member of a value takes, and the form it is kept in.
+  interface _Slot
+    # +value+ as the member keeps it. Raises ArgumentError, naming the
+    # member as the block does, for a value that the member doesn't take.
+    def keep: (untyped value) { () -> String } -> untyped
+  end
+
+  # A member that takes a value fitting one of its patterns.
+  class Slot < Data
+    include _Slot
+
+    # A slot that takes what one of +patterns+ matches by <tt>===</tt>,
+    # which +takes+ says in words, and keeps it as Kept::value does.
+    def self.one_of: (String takes, *untyped patterns) -> Slot
+
+    # A slot for a real number.
+    def self.number: () -> Slot
+
+    # A slot for a real number or +nil+.
+    def self.optional_number: () -> Slot
+
+    # A slot for a real number, kept as Kept::count keeps it.
+    def self.count: () -> Slot
+
+    # A slot for a String.
+    def self.text: () -> Slot
+
+    # A slot for a file's bytes, kept as a binary String.
+    def self.bytes: () -> Slot
+
+    # A slot for a picture.
+    def self.picture: () -> Slot
+
+    # A slot for an Array of pictures.
+    def self.pictures: () -> List
+
+    # +value+ as a refusal says it.
+    def self.found: (untyped value) -> String
+
+    # +name+, a class's, after "a" or "an".
+    def self.with_article: (String name) -> String
+
+    # A slot that keeps what fits +patterns+ as +form+ gives it, and ends
+    # a refusal with +note+.
+    def self.new: (takes: String, patterns: Array[untyped], form: untyped, note: String) -> instance
+
+    def initialize: (takes: String, patterns: Array[untyped], form: untyped, note: String) -> void
+
+    # What it takes, in words.
+    attr_reader takes: String
+
+    # What matches a value it takes.
+    attr_reader patterns: Array[untyped]
+
+    # What makes a value it takes into the form it keeps.
+    attr_reader form: untyped
+
+    # What a refusal ends with, such as which +of+ makes what it takes.
+    attr_reader note: String
+
+    private def fits?: (untyped value) -> bool
+
+    private def refusal: (String place, untyped value) -> String
+  end
+end

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A picture and everything it is made of take only Rostrum's own values: making one raises `ArgumentError` for anything else, such as another gem's matrix or shape, a `String` or `nil` where a number goes, or a path command that doesn't exist. Make Rostrum's from another gem's with `Rostrum::Matrix.of` and `Rostrum::Path.of`.
+
 ## [0.1.3] - 2026-12-27
 
 ### Added

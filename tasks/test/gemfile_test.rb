@@ -5,16 +5,15 @@
 
 require "bundler"
 
-# Galley, DopeSheet, and Foley aren't on RubyGems.org, so the Gemfile takes each
-# from GitHub, for the check that reads Galley's signatures and for films that
-# use DopeSheet and Foley. A gem of the
-# repository that listed one would hand every program that uses the gem a
+# Galley, DopeSheet, Foley, and Fount aren't on RubyGems.org, so the Gemfile
+# takes each from GitHub, for the check that reads Galley's signatures and for
+# the films that use the other three. A gem of the repository that listed one would hand every program that uses the gem a
 # dependency that no server serves, and a Gemfile that put one in no group
 # would install it for programs that run the gems.
 class GemfileTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
 
-  SIBLINGS = %w[galley dope_sheet foley].freeze
+  SIBLINGS = %w[galley dope_sheet foley fount].freeze
 
   def test_no_gem_of_the_repository_depends_on_a_sibling_when_it_runs = Dir.glob("gems/*/*.gemspec", base: ROOT).each do |gemspec|
     names = Gem::Specification.load(File.join(ROOT, gemspec)).runtime_dependencies.map(&:name)

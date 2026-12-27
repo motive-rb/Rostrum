@@ -54,7 +54,7 @@ Confidence: the gate's Steep targets and tests check every camera and rostrum-pr
 
 ### Confirmation
 
-[tasks/test/gemfile_test.rb](../../tasks/test/gemfile_test.rb) fails when a gem of the repository lists Galley, DopeSheet, or Foley as a dependency when it runs, or when the Gemfile takes one outside the checks group. [tasks/test/seams_test.rb](../../tasks/test/seams_test.rb) fails when rostrum lists Galley. Nothing automated checks that a gem added under `gems/` meets one of rostrum's interfaces, or that a gem in the repository still does; only review would catch either.
+[tasks/test/gemfile_test.rb](../../tasks/test/gemfile_test.rb) fails when a gem of the repository lists Galley, DopeSheet, Foley, or Fount as a dependency when it runs, or when the Gemfile takes one outside the checks group. [tasks/test/seams_test.rb](../../tasks/test/seams_test.rb) fails when rostrum lists Galley. [tasks/test/siblings_test.rb](../../tasks/test/siblings_test.rb) fails when, at the commits that `Gemfile.lock` locks, a DopeSheet part no longer works as a film's scene, a `Foley::Wave` as its score, or the path of a Fount font as a `Rostrum::Path`. Nothing automated checks that a gem added under `gems/` meets one of rostrum's interfaces, or that a gem in the repository still does; only review would catch either.
 
 ## More Information
 

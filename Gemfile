@@ -31,14 +31,15 @@ group :check do
   gem "steep", "~> 2.2"
   gem "rdoc", "~> 8.1"
 
-  # Galley, DopeSheet, and Foley have repositories of their own. The gate
-  # checks that Rostrum's metrics answer what Galley's Type takes (rake
-  # seams), and DopeSheet and Foley make a film's motion and its score, so a
-  # film that uses them runs in this bundle. No gem of this repository needs
-  # any of them to run, so they belong to the checks alone. None is on
-  # RubyGems.org, so Bundler installs each from GitHub, at the commit that
-  # Gemfile.lock locks.
+  # Galley, DopeSheet, Foley, and Fount have repositories of their own. The
+  # gate checks that Rostrum's metrics answer what Galley's Type takes (rake
+  # seams), and DopeSheet, Foley, and Fount make a film's motion, its score,
+  # and the outlines of its words, which the gate puts in films
+  # (tasks/test/siblings_test.rb). No gem of this repository needs any of them
+  # to run, so they belong to the checks alone. None is on RubyGems.org, so
+  # Bundler installs each from GitHub, at the commit that Gemfile.lock locks.
   gem "galley", git: "https://github.com/motive-rb/Galley"
   gem "dope_sheet", git: "https://github.com/motive-rb/DopeSheet"
   gem "foley", git: "https://github.com/motive-rb/Foley"
+  gem "fount", git: "https://github.com/motive-rb/Fount"
 end

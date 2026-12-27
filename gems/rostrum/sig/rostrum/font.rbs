@@ -24,5 +24,7 @@ module Rostrum
 
     # The pixels of space after every letter.
     attr_reader spacing: Float
+
+    private def counts: () -> Array[Symbol]
   end
 end

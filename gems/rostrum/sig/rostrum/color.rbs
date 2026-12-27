@@ -32,5 +32,7 @@ module Rostrum
 
     # The color, +opacity+ times as opaque.
     def faded: (Float opacity) -> Color
+
+    private def counts: () -> Array[Symbol]
   end
 end

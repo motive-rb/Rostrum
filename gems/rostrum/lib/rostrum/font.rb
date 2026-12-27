@@ -6,5 +6,7 @@
 module Rostrum
   class Font < Kept.define(:family, :size, :weight, :spacing)
     def initialize(family:, size:, weight: 400, spacing: 0.0) = super
+
+    private def counts = %i[weight]
   end
 end

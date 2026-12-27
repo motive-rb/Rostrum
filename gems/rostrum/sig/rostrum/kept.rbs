@@ -6,9 +6,6 @@ module Rostrum
   # given so that equal values are also eql? and have one hash, and none
   # changes.
   class Kept < Data
-    # The members that count in whole numbers.
-    COUNTS: Array[Symbol]
-
     # +value+ as it is kept: a number as a Float, an Array as a frozen
     # Array of kept values, and a String frozen, copied if it wasn't.
     def self.value: (untyped value) -> untyped
@@ -30,5 +27,9 @@ module Rostrum
 
     # Fills a copy that Marshal reads with +members+.
     def marshal_load: (Hash[Symbol, untyped] members) -> void
+
+    # The members that count in whole numbers, which a subclass with such
+    # members lists.
+    private def counts: () -> Array[Symbol]
   end
 end

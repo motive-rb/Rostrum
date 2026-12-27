@@ -10,6 +10,8 @@ module Rostrum
     def fractions = [red / 255.0, green / 255.0, blue / 255.0, alpha]
 
     def faded(opacity) = with(alpha: alpha * opacity)
+
+    private def counts = %i[red green blue]
   end
 
   Color::BLACK = Color.new(red: 0, green: 0, blue: 0)

@@ -1,0 +1,12 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    SimpleCov is set up in one place, the block in tasks/run_tests.rb, which
+    coverage-lowered-never watches. A call to it anywhere else could lower coverage
+    unseen. The project bans each, so that one has a reason on the record.
+    """#
+files "{**/*.rb,**/*.rake,Rakefile}"
+pattern #"^[ \t]*+SimpleCov\b(?!\.start do$)"#
+
+seal "sha256:d5fc72418fd99f3735eafa263d65bc4d225ac8ab796150e95787aac5e230afe0"

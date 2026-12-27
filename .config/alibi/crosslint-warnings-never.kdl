@@ -1,0 +1,14 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    CrossLint warns of a rule that finds nothing to check, which means that it looks
+    in the wrong place, and fails on a warning only where its settings have the line
+    warnings "error". The pattern matches the settings file when it lacks that line.
+    The project bans that, so that a rule with nothing to check has a reason on the
+    record.
+    """#
+files ".config/crosslint/config.kdl"
+pattern #"\A(?:(?!warnings "error"$)[^\n]+(?:\n|\z)|\n)+\z"#
+
+seal "sha256:7dc50b214f0775dc5095212bbe0ebb74fee559db7253006d9528dd236a3e581e"

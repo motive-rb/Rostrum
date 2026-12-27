@@ -1,0 +1,15 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    Conveyance checks every file of each package's lib/ against its sig/, in the
+    package's folder (rake conveyance). A settings file there keeps files from it
+    with leave, or has it read other folders with from and to. --only keeps the
+    check to some files, and RDoc's exclude setting keeps files from both tools.
+    The project bans each, so that a doc comment Conveyance doesn't check has a
+    reason on the record.
+    """#
+files "{**/.config/conveyance/*.kdl,**/.rdoc_options,**/*.rake}"
+pattern #"^[ \t]*+(?:leave|jsdoc|from|to)\b|^[ \t]*exclude[ \t]*:|\bconveyance\b[^\n]*--only\b"#
+
+seal "sha256:d3a11d6cfb7c0897f98bfc23d766facd362ead8b44d365ca65fbc4c5022504f2"

@@ -1,0 +1,18 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    RuboCop's limits and coverage of files hold as the baseline sets them: fix the
+    code instead of loosening a cop. A configuration loosens one by setting a
+    limit (a key that starts with Max or Min, or CountAsOne), by listing what a cop
+    lets pass (a key that starts with Allowed, such as AllowedMethods and
+    AllowedPatterns), by keeping a cop to some files (Include), by changing how
+    inherited settings merge, or by inheriting settings from a file that these bans
+    don't read. A command line's --only runs some cops alone. The project bans each,
+    so that a looser cop has a reason on the record. Exclude, Enabled, and RuboCop's
+    comments are banned by rubocop-off-never.
+    """#
+files "{**/*rubocop*.yml,**/*.rake,Rakefile}"
+pattern #"^[ \t]*(?:Max[A-Za-z]*+|Min[A-Za-z]*+|Allowed[A-Za-z]*+|CountAsOne|Include|inherit_mode|inherit_gem)[ \t]*:|^[ \t]*-[ \t]+(?!\.rubocop)[^ \t\n]*\.yml|--only(?![-A-Za-z])"#
+
+seal "sha256:6083e9bdb5f4b766e0c838af15e97edfd8784c020c407b3befc8730a2715dcb5"

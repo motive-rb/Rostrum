@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The baseline is a copy of RDoculous's .rubocop_baseline.yml
-# (https://github.com/setdef/RDoculous), so RuboCop reads every rule from this
-# repository: the gate runs without the network, and a rule changes only with a commit
-# here, as each tool that mise.toml pins does.
+# (https://github.com/setdef/RDoculous), without the AllowedMethods that
+# RuboCop has by default. RuboCop reads every rule from this repository, so the
+# gate runs without the network, and a rule changes only with a commit here.
 inherit_from:
   - .rubocop_baseline.yml
 

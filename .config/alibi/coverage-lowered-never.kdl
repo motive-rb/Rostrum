@@ -1,0 +1,18 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    The tests of each package cover every line, branch, and method of each file of
+    its lib/. tasks/run_tests.rb, which sets that up, may not lower it: by another
+    minimum than 100 for each file, by counting other files or another root, or by
+    any of SimpleCov's ways to ignore, skip, filter, group, cap, or baseline what
+    is missed, or to turn a criterion off. A .simplecov file, which SimpleCov
+    loads by itself, may not either. Removing a criterion or its minimum is
+    caught by the test of tasks/run_tests.rb, and the comments that switch coverage
+    off are banned by simplecov-nocov-never. The project bans each, so that code no
+    test is held to has a reason on the record.
+    """#
+files "{tasks/run_tests.rb,**/.simplecov}"
+pattern #"^[ \t]*+(?:SimpleCov\.)?(?:(?:skip|ignore|maximum|maximum_drop|maximum_missed|exact|load_profile|profiles|track_files|remove_filter|clear_filters|no_default_skips|group|add_group|minimum_coverage|minimum_coverage_by_file|minimum_coverage_by_group|minimum_per_file|minimum_per_group|maximum_coverage|maximum_coverage_drop|maximum_missed_per_file|refuse_coverage_drop|baseline_file|drop_baseline|disable_coverage|clear_coverage_criteria|ignore_branches|ignore_methods|filters|formatter)\b|minimum\b(?! 100, per: :file$)|cover\b(?! "lib/\*\*/\*\.rb"$)|root\b(?! File\.expand_path\(package\.to_s\)$))|\b(?:maximum|maximum_drop|maximum_missed|minimum|minimum_per_file|maximum_missed_per_file|ignore|enabled|oneshot):"#
+
+seal "sha256:f223f4a01334c8259e13d7c7718fe6dbf7ea894cad952c798dcafc456113a6b0"

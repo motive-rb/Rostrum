@@ -1,0 +1,15 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    CrossLint checks every file that its rules name, and fails on a warning, which
+    it gives for a rule that finds nothing to check. A configuration or a local
+    plugin keeps files or parts from it by switching a policy off or down, by
+    applying a policy under a condition, by narrowing an artifact's path, by
+    listing violations as debt, or by accepting warnings. The project bans each, so
+    that what CrossLint doesn't check has a reason on the record.
+    """#
+files "{.config/crosslint/**/*.kdl,**/*.rake}"
+pattern #"enabled[ \t]*=|severity[ \t]*=|optional[ \t]*=|--warnings\b|^[ \t]*+(?:when\b|not\b|warnings\b(?! "error"$)|primary\b(?! "gems/\{name\}/lib/\{path\}\.rb"$| "tasks/lib/\{path\}\.rb"$)|plugin "debt")"#
+
+seal "sha256:9f8de70f6f1b9809192f3c6df9a95f78db024c9925009045b21410a9dc98aa93"

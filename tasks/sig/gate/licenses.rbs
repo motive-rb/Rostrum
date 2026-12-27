@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The files whose copyright and license the REUSE tool checked.
+  class Licenses
+    # The files that need no license: the licenses' texts, of which each gem
+    # has a copy, and the tool's settings.
+    EXEMPT: Regexp
+
+    # The files in +report+, the text that <tt>reuse lint --json</tt> prints.
+    def initialize: (String report) -> void
+
+    # Those of +files+ that the tool passed over, as it does a file called
+    # LICENSE.rb.
+    def unread: (Array[String] files) -> Array[String]
+
+    @read: Array[String]
+  end
+end

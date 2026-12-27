@@ -1,0 +1,14 @@
+// Alibi wrote this file. Change it only with alibi init, add, amend, or remove: an edit by hand breaks its seal.
+format 1
+
+about #"""
+    The REUSE tool reads every file, so that each states its copyright and license.
+    It passes over the lines between its two ignore comments, takes no notice of a
+    file's header where REUSE.toml gives a table precedence over it, and passes
+    over a Git submodule. The project bans each, so that what the tool doesn't
+    read has a reason on the record.
+    """#
+files "{**/*.rb,**/*.rbs,**/*.rake,**/*.md,**/*.toml,**/*.yml,**/*.yaml,**/*.kdl,**/*.sh,**/*.gemspec,bin/*,.githooks/*,Rakefile,Gemfile,Steepfile,**/.gitignore,**/.gitattributes,**/.gitmodules}"
+pattern #"REUSE-Ignore(?:Start)|precedence[ \t]*=[ \t]*["']override["']|^[ \t]*\[submodule\b"#
+
+seal "sha256:83096d5d8a006dd8bc991c6cdf1e9da45bc3cd2c2c089273f1bf5e31047764fc"

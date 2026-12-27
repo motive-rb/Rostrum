@@ -21,6 +21,12 @@ path = ["Gemfile.lock", "mise.lock", ".mise/locks/**"]
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
+# The proofs' data is JSON, which has no comments, and one is compressed.
+[[annotations]]
+path = ["gems/*/test/proofs/*.json", "gems/*/test/proofs/*.json.gz"]
+SPDX-FileCopyrightText = "2026 setdef"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
 # .rubocop_baseline.yml is a copy of a file under MIT, and keeps its authors'
 # SPDX header. REUSE uses only the last table that matches a file, so this
 # table, which gives neither a license nor a copyright, leaves the header as

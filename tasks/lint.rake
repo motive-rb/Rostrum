@@ -5,6 +5,7 @@
 
 require "rubocop/rake_task"
 require_relative "lib/gate/alibi"
+require_relative "lib/gate/licenses"
 
 desc "Lint the shell scripts under bin/ and .githooks/"
 task :shellcheck do
@@ -12,10 +13,22 @@ task :shellcheck do
   sh "shellcheck", *scripts
 end
 
+# The files git lists, tracked or not ignored, since the project's folder holds
+# others too, such as the documentation site in tmp/.
+project_files = -> { IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0") }
+
 namespace :reuse do
-  desc "Run the REUSE tool to confirm that every file states its copyright and license"
+  # The REUSE tool would start a process for each processor, and each loads the
+  # tool anew, which takes longer than the files do, most of all on Windows.
+  # When it finds a problem, it runs again for the report that is meant for a
+  # person. It passes over an empty file, in which there is nothing to license.
+  desc "Fail when a file doesn't state its copyright and license, or the REUSE tool passes over it"
   task :lint do
-    sh "reuse", "lint"
+    lint = %w[reuse --no-multiprocessing lint]
+    report = IO.popen([*lint, "--json"], &:read)
+    sh(*lint) unless $?.success?
+    unread = Gate::Licenses.new(report).unread(project_files.call.select { File.size?(it) })
+    abort "The REUSE tool passed over #{unread.join(', ')}" unless unread.empty?
   end
 end
 
@@ -24,12 +37,12 @@ end
 # exits 0. --raise-cop-error makes that, and every other error inside a cop,
 # end the run with status 2.
 #
-# RuboCop reads every file under the project's folder, ignored ones too. The
-# task passes RuboCop the files git lists, tracked or not ignored, and
-# --only-recognized-file-types keeps those RuboCop reads as Ruby.
+# RuboCop reads every file under the project's folder, ignored ones too, so the
+# task passes it the files git lists, and --only-recognized-file-types keeps
+# those RuboCop reads as Ruby.
 RuboCop::RakeTask.new do |task|
   task.options = %w[--raise-cop-error --only-recognized-file-types]
-  task.patterns = IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0")
+  task.patterns = project_files.call
 end
 
 # A doc comment in a package's lib/ belongs on its declaration in sig/. To

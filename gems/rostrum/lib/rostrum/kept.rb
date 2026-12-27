@@ -13,6 +13,8 @@ module Rostrum
 
     def self.copy(value) = (value.is_a?(String) && !value.frozen?) ? value.dup.freeze : value
 
+    def self.real?(value) = value.is_a?(Numeric) && value.real?
+
     def self.count(value) = (value % 1).zero? ? value.to_i : value.to_f
 
     def initialize(**members) = super(**members.to_h { |name, value| [name, counts.include?(name) ? Kept.count(value) : Kept.value(value)] })

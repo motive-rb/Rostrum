@@ -74,6 +74,15 @@ module Rostrum
 
     def initialize: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> void
 
+    # The Path of +shape+'s commands, filled by the nonzero rule: a copy of a
+    # shape that another gem made, whose commands are moves, lines, cubic
+    # curves, and closes, as a Path's are, each an Array with real numbers.
+    # A Path is answered as it is, its fill rule with it. Raises
+    # ArgumentError, saying what is missing or wrong, for anything else.
+    #
+    #   word = Rostrum::Path.of(font.path("Cutter")) # a font of the gem fount
+    def self.of: (untyped shape) -> Path
+
     # Its steps, in order.
     attr_reader commands: Array[command]
 

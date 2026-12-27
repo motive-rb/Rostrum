@@ -5,6 +5,15 @@ module Rostrum
   # An affine transform, as Canvas 2D and Core Graphics give one: a point
   # x, y goes to <tt>a * x + c * y + e</tt>, <tt>b * x + d * y + f</tt>.
   class Matrix < Kept
+    # The names of the six numbers, in order.
+    def self.members: () -> Array[Symbol]
+
+    # The Matrix of +matrix+'s #a to #f: a copy of a matrix that another gem
+    # made, which needs only to answer those six with real numbers. Raises
+    # ArgumentError, naming the members it lacks or that aren't numbers, for
+    # anything else.
+    def self.of: (untyped matrix) -> Matrix
+
     # A matrix that moves every point +right+ and +down+.
     def self.translation: (Float right, Float down) -> Matrix
 

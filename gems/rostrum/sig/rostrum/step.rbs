@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # One step of a path, read from a command that another gem made.
+  class Step < Data
+    # Each step, and how many numbers follow its name.
+    COUNTS: Hash[Symbol, Integer]
+
+    # +commands+, when each is a step of a path. Raises ArgumentError for
+    # what isn't an Array, and for the first command that isn't a step.
+    def self.all: (untyped commands) -> Array[untyped]
+
+    private def self.check: (untyped command, Integer index) -> bool
+
+    private def self.of: (untyped command) -> Step
+
+    # The step of +name+ with +numbers+.
+    def self.new: (untyped name, Array[untyped] numbers) -> instance
+
+    def initialize: (untyped name, Array[untyped] numbers) -> void
+
+    # What it does, such as <tt>:move</tt>, or +nil+ for no command at all.
+    attr_reader name: untyped
+
+    # What follows its name.
+    attr_reader numbers: Array[untyped]
+
+    # Whether it is one of a path's four steps, with its real numbers.
+    def known?: () -> bool
+
+    private def counted?: () -> bool
+
+    private def real?: () -> bool
+  end
+end

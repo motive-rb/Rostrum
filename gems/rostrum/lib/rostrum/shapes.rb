@@ -21,6 +21,8 @@ module Rostrum
   end
 
   class Path < Kept.define(:commands, :fill_rule)
+    def self.of(shape) = shape.is_a?(Path) ? shape : new(commands: Step.all(HandedOver.new(shape, "A path takes a shape with commands").member(:commands)))
+
     def initialize(commands:, fill_rule: :nonzero) = super
 
     def draw(painter) = painter.path(self)

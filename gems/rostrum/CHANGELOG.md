@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Path.of` makes a path from anything whose `commands` are moves, lines, cubic curves, and closes, such as the outline of a word from the gem [fount](https://github.com/motive-rb/Fount), and `Rostrum::Matrix.of` a matrix from anything with the members `a` to `f`. Neither needs the other gem afterwards, and each raises `ArgumentError`, saying what is missing or wrong, for anything else.
+
 ## [0.1.2] - 2026-12-27
 
 ### Changed

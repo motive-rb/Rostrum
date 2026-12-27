@@ -16,6 +16,9 @@ module Rostrum
     # +value+, or a frozen copy when it is a String that can change.
     def self.copy: (untyped value) -> untyped
 
+    # Whether +value+ is a number that a Float can hold.
+    def self.real?: (untyped value) -> bool
+
     # +value+ as an Integer when it is whole, and as a Float when not.
     def self.count: (untyped value) -> (Integer | Float)
 

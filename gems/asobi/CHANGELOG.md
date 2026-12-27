@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- A film whose frames all draw nothing, such as one clipped by an empty window, is shot as empty frames, where the camera raised `NoMethodError`.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

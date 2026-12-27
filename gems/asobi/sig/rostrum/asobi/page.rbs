@@ -34,7 +34,8 @@ module Rostrum
       # fewer frames than it has, as it does past MINUTE.
       def reel: () -> Hash[String, untyped]
 
-      # +reel+, when it kept every frame; raises ArgumentError otherwise.
+      # +reel+, when it kept every frame, or none, as it does when no frame draws
+      # anything; raises ArgumentError otherwise.
       def whole: (Hash[String, untyped] reel) -> Hash[String, untyped]
 
       # How many frames it has.

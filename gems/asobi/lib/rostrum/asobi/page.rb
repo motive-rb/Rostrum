@@ -17,7 +17,7 @@ module Rostrum
 
       def reel = loop.then { |looped| whole(::Asobi::Reel.of(looped.motion, **looped.setting)) }
 
-      def whole(reel) = (reel.dig("frames", 0).size == frames) ? reel : raise(ArgumentError, "asobi kept fewer than the #{frames} frames of the page")
+      def whole(reel) = [nil, frames].include?(reel.dig("frames", 0)&.size) ? reel : raise(ArgumentError, "asobi kept fewer than the #{frames} frames of the page")
 
       def frames = arts.size
 

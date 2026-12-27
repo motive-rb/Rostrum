@@ -69,6 +69,8 @@ class PageTest < Minitest::Test
 
   def test_a_still_page_holds_its_one_picture_as_one_frame = assert_equal 1, page(1).reel.dig("frames", 0).size
 
+  def test_a_page_of_pictures_that_draw_nothing_shows_the_stage = assert_equal [[18, 16, 13, 1], ["group", []]], Rostrum::Asobi::Page.new(STAGE, [Rostrum::Asobi::Writer.art(Group.new(pictures: []))] * 2).reel.values_at("background", "scene")
+
   def test_a_page_asobi_would_shorten_is_refused = assert_raises(ArgumentError) { page(::Asobi::Canvas::MAX_FRAMES + 1).reel }
 
   def test_the_page_is_asobis_player_with_the_reel = assert_includes page(2).html, "<!doctype html>"

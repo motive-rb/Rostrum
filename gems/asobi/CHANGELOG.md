@@ -7,6 +7,15 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A clip whose window is one shape shows its picture as much as the window is opaque, and a line on the window counts, at its width, as they did for a window of several pictures. A look on such a window changed nothing.
+
+### Fixed
+
+- A blurred shadow inside a `Placed` picture is stretched with it when the matrix stretches the picture further one way than the other, as when a card turns over. It was blurred as far both ways.
+- Words with a shadow or a clip are drawn whole, where a word of wide letters lost its ends.
+
 ## [0.1.2] - 2026-12-27
 
 ### Fixed

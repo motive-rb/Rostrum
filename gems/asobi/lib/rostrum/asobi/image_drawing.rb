@@ -83,7 +83,6 @@ module Asobi
       if (kind === "text") return words(
     JS
     "else if (kind === \"rect\") { // how far" => "else if (kind === \"rect\" || kind === \"image\") { // how far",
-    "x[1].k === DRAW && p.shapes[x[1].s][0] !== \"text\"" => "x[1].k === DRAW && !/^(text|image)$/.test(p.shapes[x[1].s][0])",
   })
 
   Drawing.singleton_class.prepend(Image::Draw)

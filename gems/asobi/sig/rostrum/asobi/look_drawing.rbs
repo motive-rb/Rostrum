@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+# lib/rostrum/asobi/look_drawing.rb edits asobi's player (Asobi::Edits), and
+# declares nothing.
+module Asobi
+end

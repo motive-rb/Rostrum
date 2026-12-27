@@ -1,11 +1,11 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The release workflow: the gate, and each gem built and uploaded, for pushes
+# The release workflow: the checks, and each gem built and uploaded, for pushes
 # to trunk in batches and for each pushed release tag of a gem, ending with
 # Cutter's release workflow. Cutter tags and publishes a passing run's commit
 # as a GitHub release of each gem whose CHANGELOG.md lists something new under
-# Unreleased (.config/cutter.yml lists the gems). gate.yml gives each push a
+# Unreleased (.config/cutter.yml lists the gems). checks.yml gives each push a
 # separate verdict, and this workflow tests the pushes that arrive while a run
 # goes together.
 
@@ -40,66 +40,19 @@ defaults:
   run:
     shell: bash
 
-env:
-  # Install exactly what Gemfile.lock locks, or fail.
-  BUNDLE_FROZEN: "true"
-
 jobs:
   # The version each gem would release as, or nothing. Cutter's release job
   # releases only what this job named, and both jobs pin one commit of Cutter.
   version:
     name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/version.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
     permissions:
       contents: read
 
-  # As in gate.yml.
-  gate:
-    name: Gate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
-        env:
-          LOCKS: ${{ hashFiles('Gemfile.lock') }}
-        with:
-          version: 2026.12.20
-          install: false
-          cache_save_post: true
-          cache_key: "{{default}}-{{env.LOCKS}}"
-
-      - name: Set up
-        run: bin/setup
-
-      - name: Run the gate
-        run: mise x -- bundle exec rake
-
-  # The gems' tests on Ruby 4.0, the oldest the gemspecs allow, since the gate
-  # runs on the newer one that mise.toml pins. MISE_ENABLE_TOOLS leaves out the
-  # tools of mise.toml's [tools], that Ruby included, but node, which
-  # rostrum-asobi's tests run.
-  oldest-ruby:
-    name: Tests on Ruby 4.0
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      MISE_ENABLE_TOOLS: ruby,node
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
-        with:
-          version: 2026.12.20
-          install: false
-
-      - name: Run the gems' tests
-        run: mise run oldest_ruby
+  # The gate and the thorough checks. Cutter releases only when both passed.
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
 
   # The gems a release publishes, each in the folder of the artifact named by
   # its tag prefix, such as release/rostrum-asobi/, so that a run for trunk
@@ -150,9 +103,9 @@ jobs:
   # branches, and a gem's release tags may use.
   release:
     name: Release
-    needs: [version, gate, oldest-ruby, package]
+    needs: [version, checks, package]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
+    uses: setdef/Cutter/.github/workflows/release.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
     permissions:
       contents: write
       actions: write

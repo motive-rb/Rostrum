@@ -25,6 +25,29 @@ BUNDLE_BUILD__FIDDLE = { value = "{% if tools['github:libffi/libffi'] is defined
 description = "Install the gems, after mise installs the tools"
 run = "bundle install"
 
+# The checks that would take the gate too long. GitHub Actions makes them for
+# each push to trunk (.github/workflows/checks.yml). mise installs the tools
+# under a task only when it runs the task, so bin/setup doesn't wait for them.
+[tasks.thorough]
+description = "Make the checks that are too slow for the gate"
+depends = ["cutter", "oldest_ruby"]
+
+# Keep Cutter the release that the workflows in .github/workflows/ pin, so that
+# the check goes by their rules.
+[tasks.cutter]
+description = "Fail when Cutter's workflows would refuse .config/cutter.yml or a gem's CHANGELOG.md"
+run = "cutter lint"
+
+[tasks.cutter.tools."github:setdef/Cutter"]
+version = "2.12.3"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "cutter-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "cutter-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "cutter-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "cutter-x64-mingw-ucrt.zip"
+
 # The gems' tests don't need the bundle's check group, and several gems of that
 # group compile. tasks/test/oldest_ruby_test.rb fails while a gem in gems/ has no
 # line here.

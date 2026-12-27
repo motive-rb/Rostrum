@@ -6,10 +6,12 @@
 require_relative "lib/gate/checks"
 require_relative "lib/gate/staged"
 
-# The checks of the gate, which runs before every commit, so it stays about a
-# minute long. Each reads the tree and writes only what no other check reads,
-# so they can run in any order, and at once. Each package's tests are a separate
-# check, so the packages' suites run at once too.
+# The checks of the gate, which runs before every commit, so it takes a minute
+# at most. A check that would take it longer, or needs a tool that nothing else
+# here does, is a task of mise.toml that GitHub Actions runs (mise run
+# thorough). Each check reads the tree and writes only what no other check
+# reads, so they can run in any order, and at once. Each package's tests are a
+# separate check, so the packages' suites run at once too.
 GATE = [*PACKAGES.map { "test:#{it.name}" }, "rubocop", "flog", "flay", "reek", "rubycritic", "steep", "seams", "rbs:validate", *PACKAGES.map { "docs:#{it.name}" }, "conveyance", "shellcheck", "reuse:lint", "alibi", "crosslint"].freeze
 
 desc "Run every check of the gate at once, and fail when any fails"

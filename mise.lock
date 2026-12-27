@@ -180,6 +180,68 @@ url = "https://github.com/setdef/CrossLint/releases/download/v0.5.0/crosslint-0.
 url_api = "https://api.github.com/repos/setdef/CrossLint/releases/assets/898532460"
 provenance = "github-attestations"
 
+[[tools."github:setdef/Cutter"]]
+version = "2.12.3"
+backend = "github:setdef/Cutter"
+specifiers = ["2.12.3"]
+
+[tools."github:setdef/Cutter".options]
+asset_pattern = "cutter-aarch64-linux.tar.gz"
+
+[tools."github:setdef/Cutter"."platforms.linux-arm64"]
+checksum = "sha256:ecfa4fd0884161f4d5d13d4076e41032aac75e17935b2b703627533452356af5"
+url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954056453"
+provenance = "github-attestations"
+
+[[tools."github:setdef/Cutter"]]
+version = "2.12.3"
+backend = "github:setdef/Cutter"
+specifiers = ["2.12.3"]
+
+[tools."github:setdef/Cutter".options]
+asset_pattern = "cutter-x86_64-linux.tar.gz"
+
+[tools."github:setdef/Cutter"."platforms.linux-x64"]
+checksum = "sha256:7b96a3ac8fd6219856ba02d7a7b2b08e2e4e5de4e5362963adfe84d1cf715eaf"
+url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954057795"
+provenance = "github-attestations"
+
+[[tools."github:setdef/Cutter"]]
+version = "2.12.3"
+backend = "github:setdef/Cutter"
+specifiers = ["2.12.3"]
+
+[tools."github:setdef/Cutter".options]
+asset_pattern = "cutter-arm64-darwin.tar.gz"
+
+[tools."github:setdef/Cutter"."platforms.macos-arm64"]
+checksum = "sha256:69562ab1664f663af2bfd601c896574e7e374c38c7071311976b509959adcd53"
+url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-arm64-darwin.tar.gz"
+url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954056587"
+provenance = "github-attestations"
+
+[[tools."github:setdef/Cutter"]]
+version = "2.12.3"
+backend = "github:setdef/Cutter"
+specifiers = ["2.12.3"]
+
+[tools."github:setdef/Cutter".options]
+asset_pattern = "cutter-x64-mingw-ucrt.zip"
+
+[tools."github:setdef/Cutter"."platforms.windows-arm64"]
+checksum = "sha256:b139466a2080b32b09bc0ee2f4f29892f7163e764cceaeaf47bfcb79cceda8a2"
+url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-x64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954056733"
+provenance = "github-attestations"
+
+[tools."github:setdef/Cutter"."platforms.windows-x64"]
+checksum = "sha256:b139466a2080b32b09bc0ee2f4f29892f7163e764cceaeaf47bfcb79cceda8a2"
+url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-x64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954056733"
+provenance = "github-attestations"
+
 [[tools."http:outfit-ruby"]]
 version = "1.1.0"
 backend = "http:outfit-ruby"

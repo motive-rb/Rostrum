@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/245f05b4c758a70689a83c9ce91db830f723fba7/schema/cutter.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/setdef/Cutter/ea5412b8eb13e4fa490505cbf46f12c7009a6623/schema/cutter.schema.json
 
 # The settings of setdef/Cutter's version, release, and build cop workflows,
 # which .github/workflows/ci.yml and build-cop.yml call (docs/reference/release.md
@@ -65,9 +65,15 @@ packages:
         kind: Gemfile.lock
         name: rostrum-projector
 
-# gate.yml gives each push a separate run, so its red run shows the build cop
+# Only the newest release of each gem gets security fixes (SECURITY.md), so
+# Cutter carries no fix to an older version.
+backports:
+  fixed: []
+  security: []
+
+# checks.yml gives each push a separate run, so its red run shows the build cop
 # which commit broke trunk, without a bisection.
 build-cop:
   # A gem's release branches, such as rostrum-asobi/release/1.0, as in ci.yml.
   branches: [trunk, "*/release/*"]
-  per-push-workflow: gate.yml
+  per-push-workflow: checks.yml

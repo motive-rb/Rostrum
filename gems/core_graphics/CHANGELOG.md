@@ -7,6 +7,17 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** A shadow is part of the picture it is on, so a `Placed` picture's matrix moves the shadow inside it too: the shadow turns, grows, and is mirrored with the picture. A shadow inside a turn falls another way than it did. To keep it falling one way whichever way the picture turns, put the shadow around the `Placed` picture.
+- **Breaking:** A clip shows its picture as much as its window is opaque, so a window's opacity, its colors' alpha, and its lines, at their width, count. A window that paints nothing shows nothing.
+- A blurred shadow inside a `Placed` picture whose matrix stretches it further one way than the other raises `ArgumentError`, since Core Graphics can't draw it.
+
+### Fixed
+
+- Words and images can be a clip's window, and a window's path is filled by its fill rule, holes included.
+- A look's effects go on in their order: a shadow after a clip is the shadow of what the clip left, and falls outside the window. Each of a look's shadows is cast, not the last alone.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

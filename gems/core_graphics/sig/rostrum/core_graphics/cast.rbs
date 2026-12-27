@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    # Which way a shadow falls, and how far it blurs, under a matrix.
+    class Cast < Data
+      # How many pixels further than the other way a blur may reach and still be
+      # drawn alike both ways.
+      HALF_A_PIXEL: Float
+
+      # Under +matrix+, from the shadow's lengths to device pixels.
+      def self.new: (Rostrum::Matrix matrix) -> instance
+
+      def initialize: (matrix: Rostrum::Matrix) -> void
+
+      # The matrix.
+      attr_reader matrix: Rostrum::Matrix
+
+      # The move +across+ and +along+, in device pixels, across and up.
+      def moved: (Float across, Float along) -> Array[Float]
+
+      # +blur+ in device pixels. Raises ArgumentError when the matrix stretches
+      # it further one way than the other, by more than HALF_A_PIXEL.
+      def blurred: (Float blur) -> Float
+
+      private def even?: (Float blur) -> bool
+
+      private def lopsidedness: () -> Float
+
+      private def gap: (Complex quarter) -> Float
+
+      private def right: () -> Complex
+
+      private def down: () -> Complex
+    end
+  end
+end

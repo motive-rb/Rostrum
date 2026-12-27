@@ -3,11 +3,11 @@
 
 module Rostrum
   module CoreGraphics
-    # A shadow in device pixels, as Core Graphics takes one: its offset and
-    # its blur aren't scaled by the current matrix, and its blur is a radius,
+    # A shadow in device pixels, as Core Graphics takes one: it applies the
+    # current matrix to neither the offset nor the blur, and its blur is a radius,
     # taken here as twice the Gaussian's standard deviation.
     class Umbra
-      # +shadow+ on +canvas+, at the canvas's current scale.
+      # +shadow+ on +canvas+, under the canvas's current matrix.
       def initialize: (Canvas canvas, Rostrum::Shadow shadow) -> void
 
       # Sets the shadow for what is drawn next.
@@ -15,9 +15,7 @@ module Rostrum
 
       private def offset: () -> Object
 
-      private def right: () -> Float
-
-      private def down: () -> Float
+      private def blur: () -> Float
 
       private def color: () -> Object
 
@@ -27,7 +25,7 @@ module Rostrum
 
       @shadow: Rostrum::Shadow
 
-      @scale: Float
+      @cast: Cast
     end
   end
 end

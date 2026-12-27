@@ -33,9 +33,13 @@ module Rostrum
 
       private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
 
-      private def draw: (Array[Rostrum::picture] pictures, Rostrum::Look look) -> void
+      private def layer: (Array[Rostrum::picture] pictures, Rostrum::Look look) -> Layer
 
-      private def shape: (Symbol rule) { (Outline outline) -> void } -> void
+      private def draw: (Array[Rostrum::picture] pictures, Painter painter) -> void
+
+      private def wearing: (Rostrum::Look look) -> Painter
+
+      private def shape: (Symbol rule) { () -> void } -> void
 
       @canvas: Canvas
 

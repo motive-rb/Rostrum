@@ -13,6 +13,13 @@ module Rostrum
       # +color+.
       def color: (Symbol paint, Rostrum::Color color) -> void
 
+      # Sets how opaque what follows is drawn.
+      def alpha: (Float alpha) -> void
+
+      # Sets how what follows mixes with what it lies on, by the name of Core
+      # Graphics' constant.
+      def blend: (:KCGBlendModeDestinationIn mode) -> void
+
       # Sets the width of lines.
       def line_width: (Float width) -> void
 

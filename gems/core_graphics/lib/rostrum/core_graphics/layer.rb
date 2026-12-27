@@ -6,25 +6,33 @@
 module Rostrum
   module CoreGraphics
     class Layer
-      def initialize(canvas, look)
+      def initialize(canvas, painter, &drawing)
         @canvas = canvas
-        @look = look
+        @painter = painter
+        @drawing = drawing
       end
 
-      def around(&) = @look.layer? ? @canvas.inside { layer(&) } : yield
+      def draw(look)
+        fade(look.opacity)
+        look.effects.each { it.apply(self) }
+        @drawing.call
+      end
 
-      def shadow(shadow) = Umbra.new(@canvas, shadow).cast
+      def shadow(shadow) = wrap { Umbra.new(@canvas, shadow).cast }
 
       def clip(clip)
-        @canvas.begin_path
-        clip.window.draw(Outline.new(@canvas))
-        @canvas.clip
+        drawing = @drawing
+        wrap(-> { cut(drawing, clip.window) })
       end
 
-      private def layer(&)
-        @look.effects.each { it.apply(self) }
-        @canvas.transparent(@look.opacity || 1.0, &)
+      private def fade(opacity) = opacity && wrap { @canvas.alpha(opacity) }
+
+      private def cut(drawing, window)
+        drawing.call
+        @canvas.layer(-> { @canvas.blend(:KCGBlendModeDestinationIn) }) { window.draw(@painter) }
       end
+
+      private def wrap(drawing = @drawing, &setting) = @drawing = -> { @canvas.layer(setting, &drawing) }
     end
   end
 end

@@ -12,9 +12,9 @@ module Rostrum
         @look = look
       end
 
-      def rect(rect) = shape(:nonzero) { it.rect(rect) }
+      def rect(rect) = shape(:nonzero) { @canvas.add_rect(rect) }
 
-      def path(path) = shape(path.fill_rule) { it.path(path) }
+      def path(path) = shape(path.fill_rule) { @canvas.add_path(path) }
 
       def words(words) = Line.new(@type, words, @canvas).write(@look)
 
@@ -28,14 +28,18 @@ module Rostrum
 
       private def within(arrangement)
         look = arrangement.look
-        Layer.new(@canvas, look).around { draw(arrangement.pictures, look.inside(@look)) }
+        layer(arrangement.pictures, look.inside(@look)).draw(look)
       end
 
-      private def draw(pictures, look) = Painter.new(@canvas, @type, look).then { |painter| pictures.each { it.draw(painter) } }
+      private def layer(pictures, look) = Layer.new(@canvas, wearing(Rostrum::Look::AROUND)) { draw(pictures, wearing(look)) }
+
+      private def draw(pictures, painter) = pictures.each { it.draw(painter) }
+
+      private def wearing(look) = Painter.new(@canvas, @type, look)
 
       private def shape(rule)
         @canvas.begin_path
-        yield Outline.new(@canvas)
+        yield
         Brush.new(@canvas, @look).paint(rule)
       end
     end

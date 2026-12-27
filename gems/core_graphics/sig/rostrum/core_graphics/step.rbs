@@ -12,7 +12,7 @@ module Rostrum
       def framework: (String name) -> void
 
       # The enumeration constant +name+.
-      def const_get: (:KCGLineJoinRound | :KCGLineCapRound | :KCGInterpolationHigh | :KCGImageAlphaPremultipliedLast | :KCTFontUIFontSystem name) -> Integer
+      def const_get: (:KCGLineJoinRound | :KCGLineCapRound | :KCGInterpolationHigh | :KCGImageAlphaPremultipliedLast | :KCGBlendModeDestinationIn | :KCTFontUIFontSystem name) -> Integer
                    # The string constant +name+, such as an attribute's key.
                    | (:KCGColorSpaceSRGB | :KCTFontFamilyNameAttribute | :KCTFontTraitsAttribute | :KCTFontWeightTrait | :KCTFontAttributeName | :KCTForegroundColorFromContextAttributeName | :KCTKernAttributeName name) -> Object
                    # The struct +name+.
@@ -61,6 +61,9 @@ module Rostrum
       # CGContextSetAlpha.
       def CGContextSetAlpha: (Object context, Float alpha) -> void
 
+      # CGContextSetBlendMode.
+      def CGContextSetBlendMode: (Object context, Integer mode) -> void
+
       # CGContextBeginTransparencyLayer.
       def CGContextBeginTransparencyLayer: (Object context, nil auxiliary) -> void
 
@@ -87,9 +90,6 @@ module Rostrum
 
       # CGContextDrawPath.
       def CGContextDrawPath: (Object context, Integer mode) -> void
-
-      # CGContextClip.
-      def CGContextClip: (Object context) -> void
 
       # CGContextSetLineWidth.
       def CGContextSetLineWidth: (Object context, Float width) -> void

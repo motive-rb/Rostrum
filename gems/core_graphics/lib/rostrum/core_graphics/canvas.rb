@@ -38,12 +38,18 @@ module Rostrum
 
       def upright(left, bottom, &) = under(Rostrum::Matrix.new(1.0, 0.0, 0.0, -1.0, left, bottom), &)
 
-      def scale = Canvas.matrix(@step.CGContextGetCTM(@context)).stretch
+      def scale = matrix.stretch
+
+      def matrix = Canvas.matrix(@step.CGContextGetCTM(@context))
 
       def self.matrix(transform) = Rostrum::Matrix.new(a: transform.a, b: transform.b, c: transform.c, d: transform.d, e: transform.tx, f: transform.ty)
 
-      def transparent(alpha)
-        @step.CGContextSetAlpha(@context, alpha)
+      def layer(setting, &) = inside do
+        setting&.call
+        transparent(&)
+      end
+
+      private def transparent
         @step.CGContextBeginTransparencyLayer(@context, nil)
         yield
       ensure

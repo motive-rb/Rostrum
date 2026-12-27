@@ -39,8 +39,14 @@ module Rostrum
       # How much the current matrix stretches lengths, to pixels.
       def scale: () -> Float
 
-      # Yields inside a transparency layer, which is composited at +alpha+.
-      def transparent: [T] (Float alpha) { () -> T } -> T
+      # The current matrix, to pixels, across and up.
+      def matrix: () -> Rostrum::Matrix
+
+      # Yields inside a transparency layer, which is drawn once it ends with
+      # what +setting+ sets, such as a shadow.
+      def layer: [T] ((^() -> void)? setting) { () -> T } -> T
+
+      private def transparent: [T] () { () -> T } -> T
     end
   end
 end

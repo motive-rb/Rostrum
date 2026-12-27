@@ -15,6 +15,8 @@ module Rostrum
 
       def add_rect(rect) = @step.CGContextAddRect(@context, box(rect))
 
+      def add_path(path) = path.commands.each { public_send(it.first, it) }
+
       def move(command)
         _, across, down = command
         @step.CGContextMoveToPoint(@context, across, down)
@@ -33,8 +35,6 @@ module Rostrum
       def close(_command) = @step.CGContextClosePath(@context)
 
       def draw_path(mode) = @step.CGContextDrawPath(@context, mode)
-
-      def clip = @step.CGContextClip(@context)
     end
   end
 end

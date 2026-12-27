@@ -3,26 +3,35 @@
 
 module Rostrum
   module CoreGraphics
-    # A look's opacity and effects: a transparency layer, with each effect
-    # set before it. Rostrum::_Layer.
+    # A look's opacity and effects, as Core Graphics' transparency layers, each
+    # inside the next: what is inside, then its opacity, then each effect.
+    # Rostrum::_Layer.
     class Layer
-      # The layer of +look+ on +canvas+.
-      def initialize: (Canvas canvas, Rostrum::Look look) -> void
+      # A layer on +canvas+ of what the block draws, whose windows +painter+
+      # paints.
+      def initialize: (Canvas canvas, Painter painter) { () -> void } -> void
 
-      # Yields inside the layer, or as it is for a look that isn't one.
-      def around: [T] () { () -> T } -> T?
+      # Draws it in +look+, or as it is for a look that isn't a layer.
+      def draw: (Rostrum::Look look) -> void
 
-      # Sets +shadow+ under the layer.
+      # Puts the layer so far in one that casts +shadow+.
       def shadow: (Rostrum::Shadow shadow) -> void
 
-      # Clips the layer to the outline of +clip+'s window.
+      # Puts the layer so far in one that keeps as much of each pixel as
+      # +clip+'s window covers.
       def clip: (Rostrum::Clip clip) -> void
 
-      private def layer: [T] () { () -> T } -> T
+      private def fade: (Float? opacity) -> void
+
+      private def cut: (^() -> void drawing, Rostrum::picture window) -> void
+
+      private def wrap: (?^() -> void drawing) ?{ () -> void } -> void
 
       @canvas: Canvas
 
-      @look: Rostrum::Look
+      @painter: Painter
+
+      @drawing: ^() -> void
     end
   end
 end

@@ -4,4 +4,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "rostrum"
-%w[paths paints canvas brush outline face fonts type line picture layer umbra painter sheet camera].each { require_relative "core_graphics/#{it}" }
+%w[paths paints canvas brush face fonts type line picture layer cast umbra painter sheet camera].each { require_relative "core_graphics/#{it}" }

@@ -7,6 +7,12 @@ module Rostrum
     # sRGB, and yielding each frame's pixels raw, as Rostrum::Frame's
     # <tt>:rgba</tt>. It is also a Rostrum::_Ruler: it measures type as
     # Core Text, which it draws with, does.
+    #
+    # It draws every look but one. Core Graphics blurs a shadow as far one way
+    # as the other, so the camera raises ArgumentError at a blurred shadow inside
+    # a Placed picture whose matrix stretches the blur further one way, by more
+    # than half a pixel, as when a card turns over. Put the shadow around the
+    # Placed picture, or leave out its blur.
     class Camera
       # The frameworks it draws with, which it loads through Step.
       FRAMEWORKS: Array[String]
@@ -27,7 +33,7 @@ module Rostrum
       def width: (String text, Rostrum::Font font) -> Float
 
       # Draws each of +pictures+ on +stage+, over its backdrop, and yields
-      # each frame.
+      # each frame. Raises ArgumentError at a picture with a look it can't draw.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
 
       @step: _Step

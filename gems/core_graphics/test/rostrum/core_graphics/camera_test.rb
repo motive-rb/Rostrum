@@ -154,24 +154,86 @@ class CameraTest < Minitest::Test
     assert_equal [[:CGColorCreateSRGB, 1.0, 0.0, 0.0, 0.5], [:CGContextSetShadowWithColor, [:CGSize, 2.0, -4.0], 12.0, :CGColorCreateSRGB]], draw(Group.new(pictures: [], look: Look.new(effects: [shadow])))[2, 2]
   end
 
-  def test_a_clip_keeps_what_its_windows_shapes_cover
-    window = Group.new(pictures: [Placed.new(Matrix.translation(1.0, 1.0), Styled.new(Look.new, SQUARE))])
+  # Turned a quarter clockwise on the frame, right is down, which is minus in a
+  # context whose y grows up.
+  def test_a_shadow_turns_and_grows_with_the_picture_it_is_on
+    @step = StandInStep.new(StandInStep::Matrix.new(0.0, -2.0, -2.0, 0.0, 0.0, 0.0))
+
+    assert_equal [[:CGSize, 0.0, -100.0], 12.0], cast(Shadow.new(color: RED, right: 50.0, blur: 3.0))
+  end
+
+  def test_a_shadow_with_no_blur_falls_under_any_matrix
+    @step = StandInStep.new(StandInStep::Matrix.new(2.0, 0.0, 0.0, -0.5, 0.0, 0.0))
+
+    assert_equal [[:CGSize, 2.0, -1.0], 0.0], cast(Shadow.new(color: RED, right: 1.0, down: 2.0))
+  end
+
+  def test_a_blur_that_the_matrix_stretches_one_way_is_refused
+    @step = StandInStep.new(StandInStep::Matrix.new(2.0, 0.0, 0.0, -0.5, 0.0, 0.0))
+
+    assert_match(/can't blur a shadow .* one way than the other/, assert_raises(ArgumentError) { cast(Shadow.new(color: RED, blur: 3.0)) }.message)
+  end
+
+  # Half a pixel, 0.5 * 1.0, is as far as the two ways may differ.
+  def test_a_blur_stretched_by_less_than_a_pixel_is_drawn
+    @step = StandInStep.new(StandInStep::Matrix.new(1.5, 0.0, 0.0, -1.0, 0.0, 0.0))
+
+    assert_in_delta 2.0 * Math.sqrt(1.5), cast(Shadow.new(color: RED, blur: 1.0)).last
+  end
+
+  def test_a_mirrored_blur_is_drawn
+    @step = StandInStep.new(StandInStep::Matrix.new(-3.0, 0.0, 0.0, -3.0, 0.0, 0.0))
+
+    assert_in_delta 120.0, cast(Shadow.new(color: RED, blur: 20.0)).last
+  end
+
+  # What is inside, then in the same layer the window's own, which keeps as much
+  # of it as the window is opaque.
+  def test_a_clip_keeps_the_layer_where_its_window_is_painted
+    window = Styled.new(Look.new(fill: :none, stroke: RED, stroke_width: 7.0), SQUARE)
     expected = [
-      [:CGContextBeginPath],
       [:CGContextSaveGState],
-      [:CGContextConcatCTM, [:CGAffineTransform, 1.0, 0.0, 0.0, 1.0, 1.0, 1.0]],
+      [:CGContextBeginTransparencyLayer, nil],
+      [:CGContextSaveGState],
+      [:CGContextSetBlendMode, :KCGBlendModeDestinationIn],
+      [:CGContextBeginTransparencyLayer, nil],
+      [:CGContextBeginPath],
       [:CGContextAddRect, [:CGRect, 0.0, 0.0, 2.0, 2.0]],
+      [:CGContextSetRGBStrokeColor, 1.0, 0.0, 0.0, 1.0],
+      [:CGContextSetLineWidth, 7.0],
+      [:CGContextDrawPath, 2],
+      [:CGContextEndTransparencyLayer],
       [:CGContextRestoreGState],
-      [:CGContextClip],
+      [:CGContextEndTransparencyLayer],
+      [:CGContextRestoreGState],
 ]
 
-    assert_equal expected, draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(window)])))[1, 6]
+    assert_equal expected, draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(window)])))
   end
 
-  def test_words_and_images_cant_be_windows = [Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0), Image.new(png: "".b, x: 0.0, y: 0.0, width: 1.0, height: 1.0)].each do |window|
-    assert_raises(ArgumentError) { draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(window)]))) }
+  def test_a_window_takes_no_paint_from_the_look_around_it = assert_equal [[:CGContextSetRGBFillColor, 0.0, 0.0, 0.0, 1.0]], draw(Styled.new(Look.new(fill: RED, effects: [Clip.new(SQUARE)]), Group.new(pictures: []))).select { it.first == :CGContextSetRGBFillColor }
+
+  def test_words_and_images_can_be_windows
+    words = Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0)
+    image = Image.new(png: "png".b, x: 0.0, y: 0.0, width: 1.0, height: 1.0)
+
+    assert_equal %i[CTLineDraw CGContextDrawImage], draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(words), Clip.new(image)]))).map(&:first) & %i[CTLineDraw CGContextDrawImage]
   end
 
+  # A layer is in parentheses, after what it is drawn with: an opacity, a shadow,
+  # or a window's mode.
+  NESTING = { CGContextBeginTransparencyLayer: "(", CGContextEndTransparencyLayer: ")", CGContextSetAlpha: "opacity", CGContextSetShadowWithColor: "shadow", CGContextSetBlendMode: "window", CGContextDrawPath: "picture" }.freeze
+
+  { %i[shadow clip] => "(shadow(opacity(picture))window())", %i[clip shadow] => "shadow((opacity(picture)window()))", %i[shadow shadow] => "shadow(shadow(opacity(picture)))", %i[clip clip] => "((opacity(picture)window())window())" }.each do |kinds, nested|
+    define_method(:"test_a_#{kinds.join('_and_then_a_')}_go_round_the_picture_in_that_order") do
+      effects = { shadow: Shadow.new(color: RED), clip: Clip.new(Group.new(pictures: [])) }
+
+      assert_equal nested, draw(Styled.new(Look.new(opacity: 0.5, effects: kinds.map { effects.fetch(it) }), SQUARE)).filter_map { NESTING[it.first] }.join
+    end
+  end
+
+  # The offset and the blur of +shadow+.
+  private def cast(shadow) = draw(Group.new(pictures: [], look: Look.new(effects: [shadow]))).assoc(:CGContextSetShadowWithColor)[1, 2]
   private def camera = @camera ||= Rostrum::CoreGraphics::Camera.new(step: @step)
 
   private def shoot(*pictures, &frame)

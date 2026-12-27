@@ -13,6 +13,10 @@ module Rostrum
         @step.public_send(SETTERS.fetch(paint), @context, red, green, blue, alpha)
       end
 
+      def alpha(alpha) = @step.CGContextSetAlpha(@context, alpha)
+
+      def blend(mode) = @step.CGContextSetBlendMode(@context, @step.const_get(mode))
+
       def line_width(width) = @step.CGContextSetLineWidth(@context, width)
 
       def text_mode(mode) = @step.CGContextSetTextDrawingMode(@context, mode)

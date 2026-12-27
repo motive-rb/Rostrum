@@ -15,6 +15,9 @@ module Rostrum
       # Adds +rect+ to the path.
       def add_rect: (Rostrum::Rect rect) -> void
 
+      # Adds +path+'s steps to the path.
+      def add_path: (Rostrum::Path path) -> void
+
       # Starts a new outline at the step's point.
       def move: (Rostrum::command command) -> void
 
@@ -30,9 +33,6 @@ module Rostrum
 
       # Paints the path in +mode+, one of Core Graphics' drawing modes.
       def draw_path: (Integer mode) -> void
-
-      # Clips what follows to the path.
-      def clip: () -> void
 
       @step: _Step
 

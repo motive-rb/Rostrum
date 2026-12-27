@@ -24,7 +24,6 @@ module StandInStep
 
   ANSWERS = {
 CGBitmapContextGetData: Data_.new("\x7F".b),
-CGContextGetCTM: Matrix.new(2.0, 0.0, 0.0, -2.0, 0.0, 4.0),
 CTLineGetTypographicBounds: 30.0,
 CTFontGetAscent: 9.3,
 CTFontGetDescent: 2.4,
@@ -34,8 +33,13 @@ CGBitmapContextGetBytesPerRow: 16,
 CGBitmapContextGetHeight: 2,
 }.freeze
 
-  def self.new = Module.new do
+  # A frame drawn at twice its size, y growing up.
+  DOUBLED = Matrix.new(2.0, 0.0, 0.0, -2.0, 0.0, 4.0)
+
+  # +ctm+ is the context's matrix, whatever is concatenated to it.
+  def self.new(ctm = DOUBLED) = Module.new do
     extend StandInStep
+    answers[:CGContextGetCTM] = ctm
     %i[CGRect CGSize CGAffineTransform].each { const_set(it, Struct_.new(it)) }
     %i[NSData NSAttributedString].each { const_set(it, Class_.new(it)) }
     %i[
@@ -44,6 +48,7 @@ CGBitmapContextGetHeight: 2,
       KCGLineJoinRound
       KCGLineCapRound
       KCGInterpolationHigh
+      KCGBlendModeDestinationIn
       KCTFontAttributeName
       KCTForegroundColorFromContextAttributeName
       KCTKernAttributeName
@@ -56,9 +61,11 @@ CGBitmapContextGetHeight: 2,
 
   def calls = @calls ||= []
 
+  def answers = @answers ||= ANSWERS.dup
+
   def framework(name) = calls << [:framework, name]
 
-  def method_missing(name, *arguments) = name.start_with?("CG", "CT") ? (calls << [name, *arguments]) && ANSWERS.fetch(name, name) : super
+  def method_missing(name, *arguments) = name.start_with?("CG", "CT") ? (calls << [name, *arguments]) && answers.fetch(name, name) : super
 
   def respond_to_missing?(name, all) = name.start_with?("CG", "CT") || super
 

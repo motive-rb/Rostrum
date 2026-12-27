@@ -30,7 +30,7 @@ run = "bundle install"
 # under a task only when it runs the task, so bin/setup doesn't wait for them.
 [tasks.thorough]
 description = "Make the checks that are too slow for the gate"
-depends = ["cutter", "oldest_ruby"]
+depends = ["cutter", "oldest_ruby", "site"]
 
 # Keep Cutter the release that the workflows in .github/workflows/ pin, so that
 # the check goes by their rules.
@@ -63,6 +63,21 @@ run = [
   "bundle exec ruby -w tasks/run_tests.rb gems/projector",
   "bundle exec ruby -w tasks/run_tests.rb gems/rostrum",
 ]
+
+# .github/workflows/docs.yml publishes what this builds.
+[tasks.site]
+description = "Fail when RDoculous can't build the documentation site, as at a broken link"
+run = "ruby tasks/build_site.rb"
+
+[tasks.site.tools."github:setdef/RDoculous"]
+version = "0.12.4"
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "rdoculous-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "rdoculous-x86_64-linux.tar.gz"
+platforms.linux-arm64.asset_pattern = "rdoculous-aarch64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
 
 [tools]
 # pre-commit runs the gate before each commit (.pre-commit-config.yaml), in a

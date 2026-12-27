@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: 2026 setdef
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// The settings of rostrum-lota's docs, a part of the documentation site
+// (tasks/build_site.rb). RDoculous reads them from trunk's tip and applies them
+// to every release, so use a setting only once the release of RDoculous that
+// mise.toml pins has it.
+name "rostrum-lota"
+tags "rostrum-lota/v*"
+theme "folio"
+
+// A reader arrives at the newest release's docs, not at a list of versions.
+root "latest"
+
+// The site is for the people who use the gem, and the manifest is for RBS.
+exclude "sig/manifest.yaml"
+
+// Hidden rather than excluded, because a page can link to them, and a link to an
+// excluded page fails the build.
+hide "LICENSE*.txt"

@@ -242,6 +242,76 @@ url = "https://github.com/setdef/Cutter/releases/download/v2.12.3/cutter-x64-min
 url_api = "https://api.github.com/repos/setdef/Cutter/releases/assets/954056733"
 provenance = "github-attestations"
 
+[[tools."github:setdef/RDoculous"]]
+version = "0.12.4"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.12.4"]
+
+[tools."github:setdef/RDoculous".options]
+asset_pattern = "rdoculous-aarch64-linux.tar.gz"
+
+[tools."github:setdef/RDoculous"."platforms.linux-arm64"]
+checksum = "sha256:bcdddd61ebb26a74b4fa195737a80f9022d50e265b3029eeed47bdb0b5034c99"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.12.4/rdoculous-aarch64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/954057303"
+provenance = "github-attestations"
+
+[[tools."github:setdef/RDoculous"]]
+version = "0.12.4"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.12.4"]
+
+[tools."github:setdef/RDoculous".options]
+asset_pattern = "rdoculous-x86_64-linux.tar.gz"
+
+[tools."github:setdef/RDoculous"."platforms.linux-x64"]
+checksum = "sha256:1074cd9c84b2ff3a94a99d8b4b60210e937a7f757d508263f10ab0a50933c07f"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.12.4/rdoculous-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/954059911"
+provenance = "github-attestations"
+
+[[tools."github:setdef/RDoculous"]]
+version = "0.12.4"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.12.4"]
+
+[tools."github:setdef/RDoculous".options]
+asset_pattern = "rdoculous-arm64-darwin.tar.gz"
+
+[tools."github:setdef/RDoculous"."platforms.macos-arm64"]
+checksum = "sha256:b3beddad2149cf645e8a6875e9af62a86299be0a6667c10fb2a77d16dd748f98"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.12.4/rdoculous-arm64-darwin.tar.gz"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/954058411"
+provenance = "github-attestations"
+
+[[tools."github:setdef/RDoculous"]]
+version = "0.12.4"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.12.4"]
+
+[tools."github:setdef/RDoculous".options]
+asset_pattern = "rdoculous-aarch64-mingw-ucrt.zip"
+
+[tools."github:setdef/RDoculous"."platforms.windows-arm64"]
+checksum = "sha256:6badbe4ce154b2a72dba904f0703dafb8aa264ebdc1943b46547c5d1ea3cff8a"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.12.4/rdoculous-aarch64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/954058206"
+provenance = "github-attestations"
+
+[[tools."github:setdef/RDoculous"]]
+version = "0.12.4"
+backend = "github:setdef/RDoculous"
+specifiers = ["0.12.4"]
+
+[tools."github:setdef/RDoculous".options]
+asset_pattern = "rdoculous-x64-mingw-ucrt.zip"
+
+[tools."github:setdef/RDoculous"."platforms.windows-x64"]
+checksum = "sha256:81d268c60311bbc2d4e3b2002c9ed24241a142c33e604ac524c9d4e8de270624"
+url = "https://github.com/setdef/RDoculous/releases/download/v0.12.4/rdoculous-x64-mingw-ucrt.zip"
+url_api = "https://api.github.com/repos/setdef/RDoculous/releases/assets/954059658"
+provenance = "github-attestations"
+
 [[tools."http:outfit-ruby"]]
 version = "1.1.0"
 backend = "http:outfit-ruby"

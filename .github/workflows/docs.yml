@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# The documentation site, built from trunk's tip and from each release of each
+# gem (`mise run site`), and published to GitHub Pages. RDoculous has a workflow
+# that publishes a site, but only for a repository of one gem.
+#
+# The site has a workflow to itself, which the build cop doesn't watch:
+# publishing to GitHub Pages can fail for no commit's fault. checks.yml builds
+# the site for each push, so the build cop reverts a commit that stops the
+# build.
+
+name: Docs site
+
+# A push made with a run's token, such as Cutter's version commit, starts no
+# workflow, so ci.yml starts this one after a release.
+on:
+  push:
+    branches: [trunk]
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time, so that an older one can't publish last. A run waits while
+# another goes, and a newer one replaces it while it waits.
+concurrency:
+  group: docs-site
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      # Of mise.toml's tools, the site needs no others.
+      MISE_ENABLE_TOOLS: http:outfit-ruby,github:setdef/RDoculous
+    steps:
+      # Trunk's tip, even when a newer push arrived while this run waited, with
+      # every tag, which a checkout has only with the whole history.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: trunk
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          version: 2026.12.20
+          install: false
+
+      - name: Build the site
+        run: mise run site
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: tmp/site
+
+  publish:
+    name: Publish the site
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

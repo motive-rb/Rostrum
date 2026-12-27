@@ -117,19 +117,21 @@ jobs:
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
-  # Rostrum's documentation site, built by the release of RDoculous that this
-  # job pins: the workflow installs the release whose tag points at the
-  # commit pinned here, and builds trunk's docs from its tip. Each run for trunk
-  # deploys, whether or not it released a gem, so the site has trunk's docs as
-  # they are now. Only trunk may deploy to the github-pages environment. The
-  # job runs after the release job, so that the site has each release that the
-  # run published.
+  # GitHub starts no workflow for a tag that Cutter makes with the run's
+  # token, so a run that released starts docs.yml again, which then builds the
+  # release too. Nothing turns this job red, so that the build cop reverts no
+  # commit for it.
   docs:
-    name: Docs site
+    name: Start the docs site
     needs: release
-    if: ${{ github.ref == 'refs/heads/trunk' }}
-    uses: setdef/RDoculous/.github/workflows/github-pages.yml@8630f03e5fdf44c159633a99adea13d02e3764fb # v0.8.2
+    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    continue-on-error: true
     permissions:
-      contents: read
-      pages: write
-      id-token: write
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run docs.yml --ref trunk || echo "::warning title=Docs site not started::Start docs.yml by hand."

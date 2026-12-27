@@ -14,7 +14,7 @@ module Rostrum
 
       def blurred(blur) = even?(blur) ? blur * matrix.stretch : raise(ArgumentError, "Core Graphics can't blur a shadow further one way than the other, as the matrix over this one does. Put the shadow around the Placed picture instead of inside it")
 
-      private def even?(blur) = blur * lopsidedness <= HALF_A_PIXEL
+      private def even?(blur) = blur / 2.0 * lopsidedness <= HALF_A_PIXEL
 
       # Under a matrix that stretches alike both ways, down is right, turned a
       # quarter, or a quarter back when the matrix mirrors. How far down is from the

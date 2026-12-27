@@ -151,7 +151,7 @@ class CameraTest < Minitest::Test
   def test_a_shadow_is_moved_and_blurred_in_device_pixels
     shadow = Shadow.new(color: RED, right: 1.0, down: 2.0, blur: 3.0, opacity: 0.5)
 
-    assert_equal [[:CGColorCreateSRGB, 1.0, 0.0, 0.0, 0.5], [:CGContextSetShadowWithColor, [:CGSize, 2.0, -4.0], 12.0, :CGColorCreateSRGB]], draw(Group.new(pictures: [], look: Look.new(effects: [shadow])))[2, 2]
+    assert_equal [[:CGColorCreateSRGB, 1.0, 0.0, 0.0, 0.5], [:CGContextSetShadowWithColor, [:CGSize, 2.0, -4.0], 6.0, :CGColorCreateSRGB]], draw(Group.new(pictures: [], look: Look.new(effects: [shadow])))[2, 2]
   end
 
   # Turned a quarter clockwise on the frame, right is down, which is minus in a
@@ -159,7 +159,7 @@ class CameraTest < Minitest::Test
   def test_a_shadow_turns_and_grows_with_the_picture_it_is_on
     @step = StandInStep.new(StandInStep::Matrix.new(0.0, -2.0, -2.0, 0.0, 0.0, 0.0))
 
-    assert_equal [[:CGSize, 0.0, -100.0], 12.0], cast(Shadow.new(color: RED, right: 50.0, blur: 3.0))
+    assert_equal [[:CGSize, 0.0, -100.0], 6.0], cast(Shadow.new(color: RED, right: 50.0, blur: 3.0))
   end
 
   def test_a_shadow_with_no_blur_falls_under_any_matrix
@@ -174,17 +174,18 @@ class CameraTest < Minitest::Test
     assert_match(/can't blur a shadow .* one way than the other/, assert_raises(ArgumentError) { cast(Shadow.new(color: RED, blur: 3.0)) }.message)
   end
 
-  # Half a pixel, 0.5 * 1.0, is as far as the two ways may differ.
+  # The Gaussian deviates by 1.5 pixels one way and 1.0 the other, half a pixel
+  # apart, which is as far apart as the two may be.
   def test_a_blur_stretched_by_less_than_a_pixel_is_drawn
     @step = StandInStep.new(StandInStep::Matrix.new(1.5, 0.0, 0.0, -1.0, 0.0, 0.0))
 
-    assert_in_delta 2.0 * Math.sqrt(1.5), cast(Shadow.new(color: RED, blur: 1.0)).last
+    assert_in_delta 2.0 * Math.sqrt(1.5), cast(Shadow.new(color: RED, blur: 2.0)).last
   end
 
   def test_a_mirrored_blur_is_drawn
     @step = StandInStep.new(StandInStep::Matrix.new(-3.0, 0.0, 0.0, -3.0, 0.0, 0.0))
 
-    assert_in_delta 120.0, cast(Shadow.new(color: RED, blur: 20.0)).last
+    assert_in_delta 60.0, cast(Shadow.new(color: RED, blur: 20.0)).last
   end
 
   # What is inside, then in the same layer the window's own, which keeps as much

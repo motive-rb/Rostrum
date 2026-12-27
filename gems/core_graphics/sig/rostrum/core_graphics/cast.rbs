@@ -5,8 +5,8 @@ module Rostrum
   module CoreGraphics
     # Which way a shadow falls, and how far it blurs, under a matrix.
     class Cast < Data
-      # How many pixels further than the other way a blur may reach and still be
-      # drawn alike both ways.
+      # How much further one way than the other the Gaussian may deviate, in
+      # pixels, and still be drawn alike both ways.
       HALF_A_PIXEL: Float
 
       # Under +matrix+, from the shadow's lengths to device pixels.

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Fixed
+
+- The signatures say how far a `Rostrum::Shadow` blurs: its `blur` is twice the standard deviation of the Gaussian, as in CSS, and as the asobi camera draws it. They said it was the standard deviation, so a camera of your own that goes by them blurs twice as far as it should.
+
 ## [0.2.1] - 2026-12-27
 
 ### Added

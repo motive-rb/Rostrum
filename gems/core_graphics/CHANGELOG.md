@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Fixed
+
+- A shadow blurs half as far as it did, which is as far as the asobi camera blurs it.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

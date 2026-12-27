@@ -12,11 +12,9 @@ module Rostrum
         @cast = Cast.new(canvas.matrix)
       end
 
-      def cast = @canvas.shadow(offset, blur, color)
+      def cast = @canvas.shadow(offset, @cast.blurred(@shadow.blur), color)
 
       private def offset = @canvas.step.const_get(:CGSize)[*@cast.moved(@shadow.right, @shadow.down)]
-
-      private def blur = @cast.blurred(@shadow.blur) * 2
 
       private def color = shade.fractions.then { |red, green, blue, alpha| @canvas.step.CGColorCreateSRGB(red, green, blue, alpha) }
 

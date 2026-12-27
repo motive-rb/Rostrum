@@ -7,6 +7,10 @@ module Rostrum
     # player in Chrome, headless, and gives each frame as a PNG screenshot.
     # It is also a Rostrum::_Ruler: it measures type as asobi's player does
     # when it centers words, in the same Chrome.
+    #
+    # A picture outside the frame casts its shadow into the frame from as far
+    # away as a quarter of the frame's longer side, which is 480 pixels for a
+    # frame 1920 pixels wide. The player doesn't draw what is further out.
     class Camera
       # A camera that runs Chrome as +chrome+, a command and any arguments
       # before Chrome's own, such as

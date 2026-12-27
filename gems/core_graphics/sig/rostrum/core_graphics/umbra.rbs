@@ -4,8 +4,9 @@
 module Rostrum
   module CoreGraphics
     # A shadow in device pixels, as Core Graphics takes one: it applies the
-    # current matrix to neither the offset nor the blur, and its blur is a radius,
-    # taken here as twice the Gaussian's standard deviation.
+    # current matrix to neither the offset nor the blur. Its blur is twice the
+    # Gaussian's standard deviation, as Rostrum's is: measured on macOS, the edge
+    # of a shadow of blur 20 fades as a Gaussian of deviation 9.4.
     class Umbra
       # +shadow+ on +canvas+, under the canvas's current matrix.
       def initialize: (Canvas canvas, Rostrum::Shadow shadow) -> void
@@ -14,8 +15,6 @@ module Rostrum
       def cast: () -> void
 
       private def offset: () -> Object
-
-      private def blur: () -> Float
 
       private def color: () -> Object
 

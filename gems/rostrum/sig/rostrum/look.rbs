@@ -88,8 +88,9 @@ module Rostrum
   end
 
   # A shadow under the layer, the layer's shape in +color+, moved +right+
-  # and +down+, blurred by a Gaussian whose standard deviation is +blur+,
-  # and as opaque as +opacity+. With no move, it is a glow.
+  # and +down+, blurred by a Gaussian whose standard deviation is half of
+  # +blur+, as CSS and a browser's canvas blur one, and as opaque as +opacity+.
+  # With no move, it is a glow.
   class Shadow < Kept
     include Effect
 
@@ -108,7 +109,7 @@ module Rostrum
     # How far down it is moved.
     attr_reader down: Float
 
-    # The blur's standard deviation.
+    # How far it is blurred: twice the Gaussian's standard deviation.
     attr_reader blur: Float
 
     # Its color.

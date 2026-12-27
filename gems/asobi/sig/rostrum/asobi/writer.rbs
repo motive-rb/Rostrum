@@ -24,7 +24,7 @@ module Rostrum
       # A placed picture.
       def self?.placed: (Rostrum::Placed placed) -> untyped
 
-      # A styled picture, its look put on as asobi's words put one (Looks.around).
+      # A styled picture, its look put on as asobi's words put one (Dressing.around).
       def self?.styled: (Rostrum::Styled styled) -> untyped
 
       # A group.

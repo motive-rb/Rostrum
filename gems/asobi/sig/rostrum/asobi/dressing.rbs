@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Looks put on asobi's pictures.
+    module Dressing
+      # +art+ in +look+, as asobi's words put a look on where that draws the
+      # same.
+      def self?.around: (Rostrum::Look look, untyped art) -> untyped
+
+      # What the block makes with asobi's style for +look+ (Looks.write), in the
+      # effects that the style has no room for (Layers.over).
+      def self?.put: (Rostrum::Look look) { (Hash[Symbol, untyped] style) -> untyped } -> untyped
+
+      # +art+ in +style+: inside its moves, as asobi's words put a style, or
+      # around it when the style has effects, or when the art has a style, which
+      # asobi's words would replace.
+      def self?.dressed: (Hash[Symbol, untyped] style, untyped art) -> untyped
+
+      # +art+ with +style+ around it.
+      def self?.worn: (Hash[Symbol, untyped] style, untyped art) -> untyped
+
+      # Whether +art+ has a style, inside its moves.
+      def self?.dressed?: (untyped art) -> bool
+    end
+  end
+end

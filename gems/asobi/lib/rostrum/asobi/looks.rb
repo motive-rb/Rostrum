@@ -6,7 +6,7 @@
 module Rostrum
   module Asobi
     module Looks
-      FIELDS = { fill: Paints, stroke: Paints, stroke_width: Numbers, opacity: Numbers, effects: Effects }.freeze
+      FIELDS = { fill: Paints, stroke: Paints, stroke_width: Numbers, opacity: Numbers, effects: Layers }.freeze
 
       module_function def read(style)
         known!(unknown(style))
@@ -20,10 +20,6 @@ module Rostrum
       module_function def write(look) = translated(:write) { look.public_send(it) }.compact
 
       module_function def translated(way) = FIELDS.to_h { |name, kind| [name, kind.public_send(way, yield(name))] }
-
-      module_function def around(look, art) = dressed(write(look), art)
-
-      module_function def dressed(style, art) = style.key?(:effects) ? ::Asobi::Styled.new(art:, style:) : ::Asobi.restyle(art) { it.merge(style) }
     end
   end
 end

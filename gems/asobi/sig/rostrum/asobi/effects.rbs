@@ -21,9 +21,6 @@ module Rostrum
       # A clip.
       def self?.clip: (Hash[Symbol, untyped] entry) -> Rostrum::Clip
 
-      # +effects+ as asobi's style has them, by kind, or +nil+ for none.
-      def self?.write: (Array[Rostrum::effect] effects) -> Hash[Symbol, untyped]?
-
       # One effect, by its kind.
       def self?.entry: (Rostrum::effect effect) -> [Symbol, untyped]
 

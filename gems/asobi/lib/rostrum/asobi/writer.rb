@@ -18,9 +18,9 @@ module Rostrum
 
       module_function def placed(placed) = ::Asobi::Transformed.new(art(placed.picture), Matrices.write(placed.matrix))
 
-      module_function def styled(styled) = Looks.around(styled.look, art(styled.picture))
+      module_function def styled(styled) = Dressing.around(styled.look, art(styled.picture))
 
-      module_function def group(group) = ::Asobi::Many.new(items: arts(group.pictures), style: Looks.write(group.look))
+      module_function def group(group) = Dressing.put(group.look) { |style| ::Asobi::Many.new(items: arts(group.pictures), style:) }
 
       module_function def arts(pictures) = pictures.map { art(it) }
 

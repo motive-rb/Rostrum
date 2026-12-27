@@ -76,18 +76,27 @@ module Asobi
   class Transformed < Data
     # +art+ under +matrix+.
     def self.new: (untyped art, Affine matrix) -> instance
+
+    # The picture under it.
+    attr_reader art: untyped
   end
 
   # A picture of asobi's in a style.
   class Styled < Data
     # +art+ in +style+.
     def self.new: (art: untyped, style: Hash[Symbol, untyped]) -> instance
+
+    # The style.
+    attr_reader style: Hash[Symbol, untyped]
   end
 
   # Pictures of asobi's together.
   class Many < Data
     # +items+ in +style+.
     def self.new: (items: Array[untyped], style: Hash[Symbol, untyped]) -> instance
+
+    # The style.
+    attr_reader style: Hash[Symbol, untyped]
   end
 
   # The box a picture takes up.

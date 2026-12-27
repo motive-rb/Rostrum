@@ -16,8 +16,6 @@ module Rostrum
 
       module_function def clip(entry) = Rostrum::Clip.new(Reader.picture(entry[:window]))
 
-      module_function def write(effects) = effects.to_h { entry(it) }.then { it unless it.empty? }
-
       module_function def entry(effect) = effect.is_a?(Rostrum::Clip) ? [:clip, Writer.art(effect.window)] : [:shadow, shadow_style(effect)]
 
       module_function def shadow_style(shadow) = shadow.to_h.merge(color: Paints.css(shadow.color))

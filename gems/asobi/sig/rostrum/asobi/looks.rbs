@@ -17,19 +17,13 @@ module Rostrum
       # The keys of +style+ that a look can't hold.
       def self?.unknown: (Hash[Symbol, untyped] style) -> Array[Symbol]
 
-      # +look+ as asobi's style.
+      # +look+ as asobi's style, with as many of its effects as one style holds
+      # (Layers.write).
       def self?.write: (Rostrum::Look look) -> Hash[Symbol, untyped]
 
       # Each field through its translation, +way+ (<tt>:read</tt> or
       # <tt>:write</tt>), of the value the block gives for it.
       def self?.translated: (Symbol way) { (Symbol name) -> untyped } -> Hash[Symbol, untyped]
-
-      # +art+ in +look+, as asobi's words put a look on.
-      def self?.around: (Rostrum::Look look, untyped art) -> untyped
-
-      # +art+ in +style+: a style with effects around it, any other inside
-      # its moves, as asobi's words put one.
-      def self?.dressed: (Hash[Symbol, untyped] style, untyped art) -> untyped
     end
   end
 end

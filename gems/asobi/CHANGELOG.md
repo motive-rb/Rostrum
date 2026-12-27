@@ -9,6 +9,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ### Fixed
 
+- A look inside another keeps what it has: `Rostrum::Asobi::Writer` put an outer look's fill, line, and opacity in place of an inner one's, and faded a picture before the shadow inside the look was cast. An inner fill now stays, two opacities multiply, and an opacity around a shadow fades the picture and its shadow as one.
+- Each of a look's shadows is cast, and each of its clips cuts, where only the last of each kind did.
 - A film whose frames all draw nothing, such as one clipped by an empty window, is shot as empty frames, where the camera raised `NoMethodError`.
 
 ## [0.1.1] - 2026-12-27

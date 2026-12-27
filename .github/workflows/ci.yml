@@ -49,7 +49,7 @@ jobs:
   # releases only what this job named, and both jobs pin one commit of Cutter.
   version:
     name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    uses: setdef/Cutter/.github/workflows/version.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
     permissions:
       contents: read
 
@@ -158,7 +158,7 @@ jobs:
     name: Release
     needs: [version, gate, oldest-ruby, package]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@4ff2b4ec7fa53dabe8ef020033dd1f4c6c790522 # v0.10.13
+    uses: setdef/Cutter/.github/workflows/release.yml@245f05b4c758a70689a83c9ce91db830f723fba7 # v2.11.0
     permissions:
       contents: write
       actions: write

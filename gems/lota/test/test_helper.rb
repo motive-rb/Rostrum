@@ -7,4 +7,4 @@
 # themselves: in the gate, tasks/run_tests.rb has loaded it.
 require "minitest"
 require "rostrum/lota"
-require_relative "stand_in/marks"
+require_relative "stand_in/lota"

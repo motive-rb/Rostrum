@@ -3,18 +3,28 @@
 
 module Rostrum
   module Lota
-    # LÖVE's drawing calls.
+    # LÖVE's drawing calls, with an ink and a stencil.
     class Pen
-      # A pen drawing through +lota+.
+      # The last two rows of a 2D affine transform in 4 by 4.
+      DEPTH: Array[Float]
+
+      # +matrix+'s 4 by 4 rows, as LÖVE takes a transform.
+      def self.rows: (Rostrum::Matrix matrix) -> Array[Float]
+
+      # A pen drawing through +lota+, opaque and untinted.
       def initialize: (_Lota lota) -> void
 
       # Lota's graphics.
       attr_reader graphics: _Graphics
 
-      # The matrix it draws under.
-      attr_reader transforms: Transforms
+      # Yields with everything +opacity+ times as opaque. LÖVE has no layer,
+      # so overlapping parts show through each other.
+      def faded: [T] (Float opacity) { () -> T } -> T
 
-      # Sets the color to +color+.
+      # Yields with every color drawn in +color+.
+      def tinted: [T] (Rostrum::Color color) { () -> T } -> T
+
+      # Sets the color to +color+, in the ink.
       def ink: (Rostrum::Color color) -> void
 
       # Fills the polygon of +points+.
@@ -23,18 +33,24 @@ module Rostrum
       # Draws a line +width+ wide round the polygon of +points+.
       def outline: (Array[Float] points, Float width) -> void
 
-      # Yields the graphics, with no transforms, and puts all of their state
-      # back.
-      def afresh: [T] () { (_Graphics graphics) -> T } -> T
+      # Yields with +matrix+ applied.
+      def under: [T] (Rostrum::Matrix matrix) { () -> T } -> T
 
-      # Yields the graphics, drawing on +canvas+, with no transforms.
-      def on: [T] (_Texture canvas) { (_Graphics graphics) -> T } -> T
+      # Sets the stencil mode.
+      def stencil: (Symbol? mode) -> void
 
-      @graphics: _Graphics
+      # Yields, and turns the stencil off after if it was set.
+      def stencilled: [T] () { () -> T } -> T
+
+      private def transform: (Rostrum::Matrix matrix) -> _Transform
+
+      private def inked: [T] (Ink ink) { () -> T } -> T
 
       @math: _Math
 
-      @transforms: Transforms
+      @ink: Ink
+
+      @stencil: Symbol?
     end
   end
 end

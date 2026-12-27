@@ -3,34 +3,41 @@
 
 module Rostrum
   module Lota
-    # A look's opacity and effects, as cels, each laid on the next: what is
-    # inside, then its opacity, then each effect. Rostrum::_Layer.
+    # A look's opacity and effects: Rostrum::_Layer. A shadow is the layer
+    # drawn again first, in its color, moved, without a blur; a clip is the
+    # stencil.
     class Layer
-      # A layer of what the block draws, whose windows +painter+ paints.
-      def initialize: (Studio studio, Painter painter) { () -> void } -> void
+      # The move of +shadow+.
+      def self.offset: (Rostrum::Shadow shadow) -> Rostrum::Matrix
 
-      # Draws it in +look+, or as it is for a look that isn't a layer.
-      def draw: (Rostrum::Look look) -> void
+      # The color of +shadow+ at its opacity.
+      def self.shade: (Rostrum::Shadow shadow) -> Rostrum::Color
 
-      # Lays the layer so far over the +shadow+ it casts.
+      # The layer of +look+, drawn with +pen+.
+      def initialize: (Pen pen, Rostrum::Look look) -> void
+
+      # Draws the block's pictures as the layer.
+      def around: () { () -> void } -> void
+
+      # Draws +shadow+ under the layer.
       def shadow: (Rostrum::Shadow shadow) -> void
 
-      # Keeps as much of the layer so far as +clip+'s window covers.
+      # Clips the layer to +clip+'s window.
       def clip: (Rostrum::Clip clip) -> void
 
-      private def fade: (Float? opacity) -> void
+      private def passes: () { () -> void } -> void
 
-      private def cut: (^() -> void drawing, Rostrum::picture window) -> void
+      private def prepare: () -> void
 
-      private def cel: (^() -> void drawing) { (Cel cel) -> void } -> void
+      private def cast: (Rostrum::Shadow shadow) { () -> void } -> void
 
-      private def wrap: () { (^() -> void drawing) -> void } -> void
+      private def layer: () { () -> void } -> void
 
-      @studio: Studio
+      @pen: Pen
 
-      @painter: Painter
+      @look: Rostrum::Look
 
-      @drawing: ^() -> void
+      @shadows: Array[Rostrum::Shadow]
     end
   end
 end

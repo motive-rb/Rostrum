@@ -5,28 +5,32 @@
 
 module Rostrum
   module Lota
-    class Sheet
-      def self.canvas(graphics, stage, margin = 0)
-        width, height = Sheet.size(stage, margin * 2)
-        graphics.const_get(:Canvas).new(width, height, msaa: 8)
-      end
+    class Studio < Data.define(:typeface, :pictures)
+      def self.of(lota, typeface) = new(typeface, Pictures.new(lota))
+    end
 
-      def self.size(stage, wider) = [stage.width + wider, stage.height + wider]
+    class Sheet
+      def self.canvas(graphics, stage) = graphics.const_get(:Canvas).new(stage.width, stage.height, msaa: 8)
 
       def initialize(lota, stage, typeface)
+        @graphics = lota.const_get(:Graphics)
         @stage = stage
-        @studio = Studio.of(lota, stage, typeface)
-        @canvas = Sheet.canvas(graphics, stage)
+        @canvas = Sheet.canvas(@graphics, stage)
+        @painter = Painter.new(Pen.new(lota), Studio.of(lota, typeface))
       end
 
       def shot(picture)
-        draw(Rostrum::Group.new(pictures: [@stage.backdrop, picture]))
-        @stage.frame(:rgba, graphics.readback_texture(@canvas).string)
+        drawing { Rostrum::Group.new(pictures: [@stage.backdrop, picture]).draw(@painter) }
+        @stage.frame(:rgba, @graphics.readback_texture(@canvas).string)
       end
 
-      private def draw(picture) = @studio.pen.on(@canvas) { picture.draw(Painter.new(@studio)) }
-
-      private def graphics = @studio.pen.graphics
+      private def drawing
+        @graphics.push(:all)
+        @graphics.set_canvas(@canvas, depthstencil: true)
+        yield
+      ensure
+        @graphics.pop
+      end
     end
   end
 end

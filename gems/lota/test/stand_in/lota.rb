@@ -26,42 +26,19 @@ module StandInLota
   # A canvas, its options in a Hash after its size, as Lota takes them.
   Canvas = Struct.new(:width, :height, :options)
   Transform = Struct.new(:matrix)
-  # The matrix drawing goes under, as [a, b, c, d, e, f], and those kept.
-  Matrices = Struct.new(:now, :kept) do
-    def push = kept.push(now)
-    def pop = self.now = kept.pop
-    def origin = self.now = [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
-    def translate(right, down) = self.now = [*now.first(4), *point(right, down)]
-
-    def apply_transform(transform)
-      a, c, _, e, b, d, _, f = transform.matrix
-      self.now = [*point(a, b, 0.0), *point(c, d, 0.0), *point(e, f)]
-    end
-
-    def point(x, y, moved = 1.0) = [0, 1].map { (now[it] * x) + (now[it + 2] * y) + (now[it + 4] * moved) }
-  end
 
   # +dpi_scale+ is the screen's, which every font and rasterizer is made at.
   def self.new(dpi_scale: 1.0)
     calls = []
     made = []
-    matrices = Matrices.new(nil, []).tap(&:origin)
     graphics = Module.new do
       define_singleton_method(:calls) { calls }
       define_singleton_method(:made) { made }
       define_singleton_method(:method_missing) { |name, *arguments, **options| (calls << [name, *arguments, *(options.empty? ? [] : [options])]) && nil }
       define_singleton_method(:respond_to_missing?) { |*| true }
-      %i[push pop origin translate apply_transform].each do |name|
-        define_singleton_method(name) { |*arguments| calls << [name, *arguments] and matrices.public_send(name, *arguments.grep_v(Symbol)) }
-      end
-      define_singleton_method(:transform_point) { |x, y| matrices.point(x, y) }
       define_singleton_method(:readback_texture) { |canvas| Pixels.new("\x7F".b * (canvas.width * canvas.height * 4)) }
     end
-    graphics.const_set(:Canvas, Module.new { define_singleton_method(:new) { |*size, **options| Canvas.new(*size, options).tap { made << it } } })
-    graphics.const_set(:Shader, Class.new do
-      define_method(:initialize) { |code| made << code }
-      define_method(:send) { |name, value| calls << [:send, name, value] }
-    end)
+    graphics.const_set(:Canvas, Canvas)
     graphics.const_set(:Font, Module.new { define_singleton_method(:new) { |data, size| Font.new(data, size, dpi_scale).tap { made << it } } })
     graphics.const_set(:Image, Picture)
     lota = Module.new

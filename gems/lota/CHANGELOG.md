@@ -7,18 +7,6 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- **Breaking:** A clip shows its picture as much as its window is opaque, so a window's opacity, its colors' alpha, and its lines, at their width, count, and so do its words. A window that paints nothing shows nothing.
-- An opacity fades what is inside it as one, so parts that overlap don't show through each other.
-- A shadow blurs as far as its `blur` says, where it was always sharp.
-
-### Fixed
-
-- A clip holds for the whole group it is on, where it stopped after a picture in the group that had a look, and one clip inside another cuts by both.
-- A look's effects go on in their order: a shadow after a clip is the shadow of what the clip left, and falls outside the window.
-- The shadow of an image is its shape in the shadow's color, where it was the image tinted by that color.
-
 ## [0.1.1] - 2026-12-27
 
 ### Changed

@@ -3,12 +3,12 @@
 
 module Rostrum
   module Lota
-    # The Rostrum painter that draws a picture in a studio, each part in the look
-    # it inherits.
+    # The Rostrum painter that draws a picture with a pen, each part in the
+    # look it inherits.
     class Painter
-      # A painter drawing in +studio+, in +look+ (Rostrum::Look::AROUND unless
-      # given).
-      def initialize: (Studio studio, ?Rostrum::Look look) -> void
+      # A painter drawing with +pen+ and +studio+, in +look+
+      # (Rostrum::Look::AROUND unless given).
+      def initialize: (Pen pen, Studio studio, ?Rostrum::Look look) -> void
 
       # Fills and outlines +rect+.
       def rect: (Rostrum::Rect rect) -> void
@@ -33,11 +33,13 @@ module Rostrum
 
       private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
 
-      private def layer: (Array[Rostrum::picture] pictures, Painter painter) -> Layer
+      private def inside: (Rostrum::Look look) -> Painter
 
-      private def wearing: (Rostrum::Look look) -> Painter
+      private def draw: (Array[Rostrum::picture] pictures, Painter painter) -> void
 
       private def shape: (Array[Float] points) -> void
+
+      @pen: Pen
 
       @studio: Studio
 

@@ -32,6 +32,15 @@ RuboCop::RakeTask.new do |task|
   task.patterns = IO.popen(%w[git ls-files -z --cached --others --exclude-standard], &:read).split("\0")
 end
 
+# A doc comment in a package's lib/ belongs on its declaration in sig/. To
+# Conveyance, each package's folder is a separate project, and the flags say all
+# that a settings file would, so a gem added to gems/ is checked too. RDoc reads
+# each comment in a signature file as Markdown.
+desc "Fail when a doc comment is above a definition in a package's lib/"
+task :conveyance do
+  PACKAGES.each { sh "conveyance", "check", "rdoc", "--as=markdown", "-C", it.path }
+end
+
 # CrossLint lists the project's files with git, as RuboCop's task does, and
 # fetches the shared plugins that .config/crosslint/config.kdl lists into a
 # cache of the user's, outside the repository, the first time it needs them.

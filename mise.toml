@@ -92,6 +92,19 @@ platforms.linux-x64.asset_pattern = "crosslint-*-linux-x86_64.tar.gz"
 platforms.windows-x64.asset_pattern = "crosslint-*-windows-x86_64.zip"
 platforms.windows-arm64.asset_pattern = "crosslint-*-windows-x86_64.zip"
 
+# Conveyance fails the gate at each doc comment in a package's lib/ that
+# belongs on its declaration in sig/ (rake conveyance). It has no build for
+# Linux on ARM64.
+[tools."github:setdef/Conveyance"]
+version = "0.2.9"
+os = ["linux/x64", "macos", "windows"]
+strip_components = 1
+bin_path = "."
+platforms.macos-arm64.asset_pattern = "Conveyance-arm64-darwin.tar.gz"
+platforms.linux-x64.asset_pattern = "Conveyance-x86_64-linux.tar.gz"
+platforms.windows-x64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
+platforms.windows-arm64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
+
 # Ruby 4.1.0, which the gate runs on: Outfit's build of it, from the newest
 # release of outfit-rb/builds. The version is the release's, since mise installs
 # each version of a tool into one folder that every project on the computer

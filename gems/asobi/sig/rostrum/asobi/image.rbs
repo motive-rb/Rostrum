@@ -7,7 +7,9 @@ module Asobi
   class Image < Data
     include Art
 
-    # The PNG header and the size it gives.
+    # The PNG header and the size it gives. The size that a JPEG gives wouldn't
+    # do: Chrome 159, Firefox 162, and WebKit 27.2 turn a JPEG by its Exif
+    # orientation, and draw one stored as 40 x 20 with orientation 6 as 20 x 40.
     PNG: Regexp
 
     # The folder of asobi's own code, whose callers aren't sketches.

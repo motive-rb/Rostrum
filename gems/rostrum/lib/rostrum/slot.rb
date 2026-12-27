@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # What one member of a value takes, and the form it is kept in.
   class Slot < Data.define(:takes, :patterns, :form, :note)
     def self.found(value) = case value
     when NilClass, TrueClass, FalseClass, Symbol, Numeric then value.inspect

@@ -36,19 +36,17 @@ module Rostrum
 
         def wiring = pipes.each { it.close_on_exec = false }.then { { close_others: false } }
 
-        # Only Windows needs fiddle, so only this loads it.
         private def numbers
+          # Only Windows needs fiddle, so only this loads it.
           require "fiddle"
           pipes.map { number.call(it.fileno) }
         end
 
-        # Ruby has no method for a pipe's handle, so the C runtime is asked.
         private def number = Fiddle::Function.new(address, [Fiddle::TYPE_INT], Fiddle::TYPE_INTPTR_T)
 
         private def address = Fiddle.dlopen(library)[function]
       end
 
-      # By whether the system is Windows.
       WAYS = { true => Handles, false => Descriptors }.freeze
     end
   end

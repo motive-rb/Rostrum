@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
+  # Each kind of slot that the values list, by what it takes.
   class Slot < Data
     # A slot that takes what one of +patterns+ matches by <tt>===</tt>,
     # which +takes+ says in words, and keeps it as Kept::value does.

@@ -13,7 +13,9 @@ module Gate
     # folder a Git repository of them (as checks that list the project's files
     # with Git need), runs the command there, which prints its own output,
     # removes the folder, and returns whether the files were checked out and the
-    # command succeeded.
+    # command succeeded. The files are checked out of the index that Git names
+    # in the environment, which in a hook is the one the commit will be made
+    # from, whatever the commit's options select to stage.
     def run: () -> bool
 
     private def checked_out: (String folder) -> bool

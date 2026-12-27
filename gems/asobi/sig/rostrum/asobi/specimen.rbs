@@ -11,9 +11,12 @@ module Rostrum
       # The side of the page and of its tab, in pixels.
       SIDE: Integer
 
-      # The script that draws the text with the player's painter and gives
-      # what the painter measured: width, ascent, and descent, with the
-      # height of a capital H. +REEL+ stands where the reel goes.
+      # The script that draws the text with the player's painter, which
+      # measures a text as it centers it, and gives what the painter measured,
+      # from among the numbers it draws with: the width, and the ascent and
+      # descent rounded to whole pixels. The script adds the height of a
+      # capital H, which the painter doesn't measure. +REEL+ stands where the
+      # reel goes.
       MEASURE: String
 
       # A specimen of +text+ in +font+.

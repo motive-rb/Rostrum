@@ -5,7 +5,6 @@
 
 module Rostrum
   class Slot
-    # An Array, each of whose items fits one slot.
     class List < Data.define(:takes, :item)
       def keep(value, &place) = value.is_a?(Array) ? items(value, place) : raise(ArgumentError, "#{place.call} takes #{takes}, not #{Slot.found(value)}")
 

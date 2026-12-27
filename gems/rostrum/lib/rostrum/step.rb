@@ -4,9 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # One step of a path, read from a command that another gem made.
   class Step < Data.define(:name, :numbers)
-    # Each step, and how many numbers follow its name.
     COUNTS = { move: 2, line: 2, cubic: 6, close: 0 }.freeze
 
     def self.keep(commands) = Kept.value(all(commands))

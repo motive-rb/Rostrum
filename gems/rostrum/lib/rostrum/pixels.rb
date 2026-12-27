@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # Raw pixels, as a Frame holds them, on their way into an Image.
   class Pixels < Kept.define(:width, :height, :bytes)
     SLOTS = { width: Slot.side, height: Slot.side, bytes: Slot.bytes }.freeze
     private_constant :SLOTS

@@ -21,7 +21,9 @@ module Rostrum
 
       # How far below its middle a line of the font stands, at +scale+
       # pixels a unit: half the difference of its ascent and descent, each
-      # rounded to whole pixels, by Rostrum::Metrics#middle.
+      # rounded to whole pixels, by Rostrum::Metrics#middle. That method puts
+      # the middle of words at their baseline less this offset, so a baseline
+      # at 0 gives the offset negated, in pixels, which is scaled back to units.
       def middle: (Float scale) -> Float
 
       private def scaled: (Float scale) -> Rostrum::Metrics

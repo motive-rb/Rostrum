@@ -10,9 +10,6 @@ module Rostrum
 
       SIDE = 100
 
-      # Asobi's player measures a text as it centers it, in the painter's own `metrics`: it keeps the width, and the
-      # ascent and descent rounded to whole pixels, among the numbers it draws with. The page draws one text with that
-      # painter and reads them back, with the capital H's height beside them, which the painter doesn't measure.
       MEASURE = <<~JS
         (() => {
           const context = document.createElement("canvas").getContext("2d");

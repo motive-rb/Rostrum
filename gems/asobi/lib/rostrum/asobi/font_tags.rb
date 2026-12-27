@@ -8,8 +8,6 @@ require_relative "edits"
 module Asobi
   module FontTags
     WEIGHTS = { normal: 400, bold: 700 }.freeze
-    # Chrome 159, Firefox 162, and WebKit 27.2 skip a font name they can't find and
-    # use the next one, so a tag rides in the list of a text's font names.
     TAG = /asobi-(weight|spacing)-(-?[\d.]+), /
     SPACED = "text(\"ruby\", spacing: 2)"
     ATTRIBUTES = { "weight" => "font-weight", "spacing" => "letter-spacing" }.freeze

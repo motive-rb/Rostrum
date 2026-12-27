@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # Raw pixels as a PNG file of 8-bit RGBA in sRGB.
+  # Raw pixels as a PNG file of 8-bit RGBA in sRGB, which is what an image
+  # holds, since every camera can draw one. rostrum writes the file itself, with
+  # Zlib and a header, because a PNG gem would be its only dependency.
   class Png < Data
     # How every PNG file starts.
     SIGNATURE: String
@@ -27,10 +29,13 @@ module Rostrum
 
     private def chunks: () -> Hash[String, String]
 
+    # 8 bits a channel, red, green, blue, and alpha (color type 6), and not
+    # interlaced.
     private def header: () -> String
 
     private def compressed: () -> String
 
+    # Each row starts with the byte of the filter it has, which is none.
     private def filtered: () -> String
   end
 end

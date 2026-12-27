@@ -9,7 +9,8 @@ module Asobi
     # The weights by name.
     WEIGHTS: Hash[Symbol, Integer]
 
-    # A tag in a list of font names.
+    # A tag in a list of font names, where Chrome 159, Firefox 162, and WebKit
+    # 27.2 skip a name they can't find and use the next one.
     TAG: Regexp
 
     # The SVG attribute of each tag.

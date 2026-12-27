@@ -4,7 +4,9 @@
 module Rostrum
   # What each value a picture is made of is built on: it keeps what it is
   # given so that equal values are also eql? and have one hash, and none
-  # changes.
+  # changes. Data compares members with ==, but hashes them and tells them
+  # apart with eql?, for which 0 and 0.0 differ, so each number gets one form
+  # here.
   class Kept < Data
     # +value+ as it is kept: a number as a Float, an Array as a frozen
     # Array of kept values, and a String frozen, copied if it wasn't.
@@ -28,9 +30,12 @@ module Rostrum
     # Its members, for Marshal to write.
     def marshal_dump: () -> Hash[Symbol, untyped]
 
-    # Fills a copy that Marshal reads with +members+.
+    # Fills a copy that Marshal reads with +members+, through #initialize.
+    # Marshal fills a Data without calling it, and gives back Strings and Arrays
+    # that aren't frozen.
     def marshal_load: (Hash[Symbol, untyped] members) -> void
 
+    # A name that is no member's is left for Data to refuse.
     private def keep: (Symbol name, untyped value) -> untyped
 
     private def place: (Symbol name) -> String

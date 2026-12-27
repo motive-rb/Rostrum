@@ -5,7 +5,10 @@ module Gate
   # What Git puts in the environment of a hook.
   module GitHook
     # The environment that unsets each variable Git sets for a hook, for
-    # +Kernel#system+.
+    # +Kernel#system+. Alibi 0.5.3, run by a hook in a linked worktree, finds
+    # no project files when Git has set GIT_DIR (to the worktree's folder
+    # under .git/worktrees/) and GIT_WORK_TREE is unset or relative; each
+    # alibi file then fails with a glob that "matches no file in the project".
     VARIABLES: Hash[String, nil]
   end
 end

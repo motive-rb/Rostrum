@@ -17,8 +17,6 @@ module Asobi
 
     alias_method :to_s, :inspect
 
-    # Chrome 159, Firefox 162, and WebKit 27.2 turn a JPEG by its Exif orientation:
-    # they draw one stored as 40 x 20 with orientation 6 as 20 x 40.
     PNG = /\A\x89PNG\r\n\x1A\n.{4}IHDR(.{4})(.{4})/mn
     LIBRARY = File.dirname(Asobi.method(:show).source_location.to_a.first.to_s)
     EXAMPLE = "image(\"photo.png\", width: 200)"

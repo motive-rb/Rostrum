@@ -6,8 +6,6 @@
 %w[kinds slot slot/factories slot/list].each { require_relative it }
 
 module Rostrum
-  # Data compares members with ==, but hashes and tells them apart with
-  # eql?, for which 0 and 0.0 differ. So each number gets one form here.
   class Kept < Data
     def self.value(value) = value.is_a?(Numeric) ? Float(value) : unchanging(value)
 
@@ -23,11 +21,8 @@ module Rostrum
 
     def marshal_dump = to_h
 
-    # Marshal fills a Data without calling initialize, and gives back Strings
-    # and Arrays that aren't frozen.
     def marshal_load(members) = __send__(:initialize, **members)
 
-    # A name that is no member's is left for Data to refuse.
     private def keep(name, value) = (slot = slots[name]) ? slot.keep(value) { place(name) } : value
 
     private def place(name) = "#{self.class.to_s.delete_prefix('Rostrum::')}'s #{name}"

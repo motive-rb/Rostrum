@@ -4,7 +4,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # Each kind of slot that the values list, by what it takes.
   class Slot
     def self.one_of(takes, *patterns) = new(takes:, patterns:, form: Kept.method(:value), note: "")
 

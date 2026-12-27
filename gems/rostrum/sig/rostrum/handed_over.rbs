@@ -32,6 +32,8 @@ module Rostrum
 
     private def real: (Symbol name, untyped value) -> untyped
 
+    # Looked up apart from the call, so that a NoMethodError from inside a
+    # member, a fault in the other gem, is raised as it is.
     private def lookup: (Symbol name) -> Method
 
     private def refuse: (String found) -> bot

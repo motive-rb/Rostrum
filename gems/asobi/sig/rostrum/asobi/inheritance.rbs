@@ -99,6 +99,7 @@ module Rostrum
 
         private def numbers: () -> Array[Integer]
 
+        # Ruby has no method for a pipe's handle, so the C runtime is asked.
         private def number: () -> Fiddle::Function
 
         private def address: () -> Integer

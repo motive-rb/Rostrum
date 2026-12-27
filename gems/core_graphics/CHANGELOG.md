@@ -7,6 +7,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A shadow is part of the picture it is on, so a `Placed` picture's matrix moves the shadow inside it too: the shadow turns, grows, and is mirrored with the picture. A shadow inside a turn falls another way than it did. To keep it falling one way whichever way the picture turns, put the shadow around the `Placed` picture.
@@ -30,6 +32,7 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 - Shoot a film with Apple's Core Graphics and Core Text on macOS, and measure its type, with `Rostrum::CoreGraphics::Camera`. You give it Step, which the gem doesn't install.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.1.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.0
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.1.0

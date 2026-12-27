@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.version = "0.1.0"
   spec.authors = ["setdef"]
   spec.summary = "A camera for Rostrum that draws films with asobi in Chrome, and asobi's pictures as Rostrum's"
-  spec.homepage = "https://github.com/setdef/Rostrum"
+  spec.homepage = "https://github.com/motive-rb/Rostrum"
   spec.licenses = ["AGPL-3.0-or-later", "MIT-0"]
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSE*.txt"]

@@ -7,6 +7,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-27
+
 ### Changed
 
 - **Breaking:** A clip shows its picture as much as its window is opaque, so a window's opacity, its colors' alpha, and its lines, at their width, count, and so do its words. A window that paints nothing shows nothing.
@@ -31,6 +33,7 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Shoot a film inside a running Lota game, and measure its type, with `Rostrum::Lota::Camera`. You give it a font file for each family that the film uses.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.1.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.0...HEAD
+[0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.0
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.1.0

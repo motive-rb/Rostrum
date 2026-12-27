@@ -17,6 +17,11 @@ module Rostrum
 
     def inside(around) = with(**around.paints.merge(paints.compact))
 
+    def apply(layer)
+      layer.fade(opacity) if opacity
+      effects.each { it.apply(layer) }
+    end
+
     def layer? = [opacity, *effects].any?
 
     def fills? = fill.is_a?(Color)

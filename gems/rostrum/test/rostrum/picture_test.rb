@@ -76,5 +76,22 @@ class LookTest < Minitest::Test
     assert_equal [[:shadow, 2.0], [:clip, 3.0]], [Shadow.new(color: RED, blur: 2.0), Clip.new(Rect.new(3.0, 0.0, 1.0, 1.0))].map { it.apply(layer) && layer.got }
   end
 
+  # A layer that keeps what it is told, in order.
+  Told = Struct.new(:steps) do
+    def fade(opacity) = steps << [:fade, opacity]
+    def shadow(shadow) = steps << [:shadow, shadow.blur]
+    def clip(clip) = steps << [:clip, clip.window.x]
+  end
+
+  def test_a_look_puts_its_opacity_on_a_layer_and_then_its_effects_in_turn
+    clip = Clip.new(Rect.new(3.0, 0.0, 1.0, 1.0))
+    layer = Told.new([])
+    Look.new(opacity: 0.5, effects: [clip, Shadow.new(color: RED, blur: 2.0), clip]).apply(layer)
+
+    assert_equal [[:fade, 0.5], [:clip, 3.0], [:shadow, 2.0], [:clip, 3.0]], layer.steps
+  end
+
+  def test_a_look_puts_nothing_on_a_layer_unless_it_has_it = assert_empty(Told.new([]).tap { Look.new(fill: RED).apply(it) }.steps)
+
   def test_a_rect_is_its_corner_and_its_size = assert_equal [1.0, 2.0, 3.0, 4.0], Rect.new(1.0, 2.0, 3.0, 4.0).to_a
 end

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Look#apply` puts a look on a camera's layer in the order that every camera has to: the opacity, by the layer's `fade`, and then each effect. A camera of your own no longer works that order out.
+
 ## [0.2.2] - 2026-12-27
 
 ### Fixed

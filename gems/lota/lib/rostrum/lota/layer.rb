@@ -18,11 +18,11 @@ module Rostrum
         @drawing.call
       end
 
+      def fade(opacity) = opacity && wrap { |drawing| cel(drawing) { it.over(opacity) } }
+
       def shadow(shadow) = wrap { Umbra.new(@studio, shadow).under(it) }
 
       def clip(clip) = wrap { |drawing| cel(-> { cut(drawing, clip.window) }, &:over) }
-
-      private def fade(opacity) = opacity && wrap { |drawing| cel(drawing) { it.over(opacity) } }
 
       private def cut(drawing, window)
         drawing.call

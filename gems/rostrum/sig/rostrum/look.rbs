@@ -8,9 +8,13 @@ module Rostrum
   # Something done to a styled picture once it is drawn.
   type effect = Shadow | Clip
 
-  # What a camera puts effects on: one method for each kind of effect,
-  # which the effect's +apply+ calls.
+  # What a camera puts a look on, once it has drawn what is inside: one method
+  # for an opacity, and one for each kind of effect. The look's +apply+ calls
+  # them in the order that they go on in, each around all before it.
   interface _Layer
+    # Makes the layer +opacity+ times as opaque.
+    def fade: (Float opacity) -> void
+
     # Puts +shadow+ under the layer.
     def shadow: (Shadow shadow) -> void
 
@@ -81,6 +85,10 @@ module Rostrum
     # +around+'s where it has none. Its opacity and effects stay its own,
     # since each layer applies its own.
     def inside: (Look around) -> Look
+
+    # Puts its opacity on +layer+, when it has one, and then each of its effects,
+    # the first innermost.
+    def apply: (_Layer layer) -> void
 
     # Whether it draws what is inside it as one layer: when it has an
     # opacity or effects.

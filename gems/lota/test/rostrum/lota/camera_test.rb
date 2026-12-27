@@ -13,6 +13,11 @@ class CameraTest < Minitest::Test
 
   STAGE = Stage.new(4, 2, Color.new(red: 51, green: 0, blue: 255))
   RED = Color.new(red: 255, green: 0, blue: 0)
+  WHITE = Color.new(red: 255, green: 255, blue: 255)
+  # A blur of no way at all.
+  SHARP = { blur: [0.0, 0.0] }.freeze
+  # LÖVE's terms for what keeps a canvas by the alpha of what is laid on it.
+  WINDOW = %i[add add zero zero srcalpha srcalpha].freeze
   SQUARE = Rect.new(0.0, 0.0, 2.0, 2.0)
   FONT_FILE = File.join(Dir.mktmpdir("rostrum-lota-"), "Menlo.ttf").tap { File.binwrite(it, "font") }
   MENLO = Font.new(family: "Menlo", size: 46.0)
@@ -27,15 +32,17 @@ class CameraTest < Minitest::Test
     assert_equal [Frame.new(4, 2, :rgba, "\x7F".b * 32)] * 2, frames
   end
 
-  def test_a_frame_is_drawn_on_a_canvas_with_a_stencil_over_the_stages_backdrop
+  def test_a_frame_is_drawn_on_a_canvas_over_the_stages_backdrop
     expected = [
       [:push, :all],
-      [:set_canvas, StandInLota::Canvas.new(4, 2, msaa: 8), { depthstencil: true }],
+      [:origin],
+      [:canvas=, StandInLota::Canvas.new(4, 2, msaa: 8)],
       [:color=, [0.2, 0.0, 1.0, 1.0]],
       [:polygon, :fill, [0.0, 0.0, 4.0, 0.0, 4.0, 2.0, 0.0, 2.0]],
+      [:pop],
 ]
 
-    assert_equal expected, shoot(Group.new(pictures: [])).first(4)
+    assert_equal expected, shoot(Group.new(pictures: []))
   end
 
   def test_a_shape_is_filled_black_unless_told = assert_equal [[:color=, [0.0, 0.0, 0.0, 1.0]], [:polygon, :fill, [0.0, 0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 2.0]]], draw(SQUARE)
@@ -79,30 +86,100 @@ class CameraTest < Minitest::Test
     assert_equal expected, draw(Image.new(png: "png".b, x: 1.0, y: 2.0, width: 8.0, height: 4.0))
   end
 
-  def test_an_opacity_fades_each_part = assert_equal [:color=, [0.0, 0.0, 0.0, 0.5]], draw(Group.new(pictures: [SQUARE], look: Look.new(opacity: 0.5))).first
+  def test_an_opacity_fades_the_parts_as_one = assert_equal [[1, :fill], [1, :fill], [0, 1, { color: [0.5] * 4 }]], marks(Group.new(pictures: [SQUARE, SQUARE], look: Look.new(opacity: 0.5)))
 
-  def test_a_shadow_is_the_parts_again_in_its_color_moved
-    shadow = Shadow.new(color: RED, right: 3.0, down: 4.0, opacity: 0.5)
-    calls = draw(Group.new(pictures: [SQUARE], look: Look.new(effects: [shadow])))
+  # A canvas holds colors that are times their alpha already, so it is laid so.
+  def test_a_cel_is_clear_at_first_and_laid_where_it_was_drawn
+    cel = StandInLota::Canvas.new(4, 2, msaa: 8)
+    unmoved = StandInLota::Transform.new([1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0])
+    painted = [[:push, :all], [:origin], [:canvas=, cel], [:clear], [:translate, 0, 0], [:push], [:apply_transform, unmoved], [:pop], [:pop]]
+    laid = [[:push, :all], [:origin], [:blend_mode=, %i[alpha premultiplied]], [:color=, [0.5] * 4], [:draw, cel, 0.0, 0.0], [:pop]]
 
-    assert_equal [
-      [:push],
-      [:apply_transform, StandInLota::Transform.new([1.0, 0.0, 0.0, 3.0, 0.0, 1.0, 0.0, 4.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0])],
-      [:color=, [1.0, 0.0, 0.0, 0.5]],
-], calls.first(3)
+    assert_equal painted + laid, draw(in_look(Group.new(pictures: []), opacity: 0.5))
   end
 
-  def test_a_clip_draws_its_window_into_the_stencil_and_then_tests_it
-    triangle = Path.new(commands: [[:move, 0.0, 0.0], [:line, 1.0, 0.0], [:line, 0.0, 1.0], [:close]])
-    window = Group.new(pictures: [
-      Placed.new(Matrix.translation(1.0, 1.0), Styled.new(Look.new, SQUARE)),
-      Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0),
-      Image.new(png: "".b, x: 0.0, y: 0.0, width: 1.0, height: 1.0),
-      triangle,
-])
-    calls = draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(window)]))).map(&:first)
+  # The square on a cel as far beyond the frame as the shadow reaches, its alpha
+  # blurred along one way onto another, and that along the other way onto the
+  # frame, in the shadow's color, times its alpha.
+  def test_a_shadow_is_the_shape_of_the_cel_in_its_color_moved
+    shadow = Shadow.new(color: RED, right: 3.0, down: 4.0, blur: 2.0, opacity: 0.5)
+    expected = [
+      [1, :fill],
+      [2, 1, { blur: [1.0, 0.0] }],
+      [0, 2, { blur: [0.0, 1.0], color: [0.5, 0.0, 0.0, 0.5], at: [-61.0, -60.0] }],
+      [0, 1, { at: [-64.0, -64.0] }],
+]
 
-    assert_equal [:stencil_mode=, :push, :apply_transform, :polygon, :pop, :polygon, :polygon, :stencil_mode=, :stencil_mode=], calls
+    assert_equal expected, marks(in_look(SQUARE, effects: [shadow]))
+  end
+
+  def test_a_shadow_turns_and_grows_with_the_picture_it_is_on
+    turned = Placed.new(Matrix.new(0.0, 2.0, -2.0, 0.0, 10.0, 0.0), in_look(SQUARE, effects: [Shadow.new(color: RED, right: 50.0, blur: 2.0)]))
+
+    assert_equal [{ blur: [0.0, 2.0] }, { blur: [-2.0, 0.0], color: [1.0, 0.0, 0.0, 1.0], at: [-128.0, -28.0] }], marks(turned)[1, 2].map(&:last)
+  end
+
+  def test_a_blur_is_stretched_with_the_picture_it_is_on
+    stretched = Placed.new(Matrix.new(3.0, 0.0, 0.0, 0.5, 0.0, 0.0), in_look(SQUARE, effects: [Shadow.new(color: RED, blur: 4.0)]))
+
+    assert_equal [[6.0, 0.0], [0.0, 1.0]], marks(stretched)[1, 2].map { it.last.fetch(:blur) }
+  end
+
+  # Three deviations of 20, for each way of the frame, are 85 pixels.
+  def test_a_cel_reaches_as_far_beyond_the_frame_as_its_blur = assert_equal({ at: [-128.0, -128.0] }, marks(in_look(SQUARE, effects: [Shadow.new(color: RED, blur: 40.0)])).last.last)
+
+  def test_a_picture_is_as_far_from_the_corner_of_a_wider_cel_as_the_cel_is_wider
+    cast = Placed.new(Matrix.translation(5.0, 6.0), in_look(SQUARE, effects: [Shadow.new(color: RED, blur: 1.0)]))
+
+    assert_equal [[:translate, 64, 64], [:push], [:apply_transform, StandInLota::Transform.new([1.0, 0.0, 0.0, 5.0, 0.0, 1.0, 0.0, 6.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0])]], draw(cast).drop_while { it != [:translate, 64, 64] }.first(3)
+  end
+
+  def test_a_shadow_with_no_blur_is_drawn_as_sharp_as_its_shape = assert_equal [[0.0, 0.0]] * 2, marks(in_look(SQUARE, effects: [Shadow.new(color: RED)]))[1, 2].map { it.last.fetch(:blur) }
+
+  # The square, then the window's own cel, whose alpha keeps as much of the square.
+  def test_a_clip_keeps_the_cel_where_its_window_is_painted
+    window = Styled.new(Look.new(fill: :none, stroke: RED, stroke_width: 7.0), SQUARE)
+
+    assert_equal [[1, :fill], [2, :line], [1, 2, { blend: WINDOW }], [0, 1, {}]], marks(in_look(SQUARE, effects: [Clip.new(window)]))
+  end
+
+  def test_a_clip_holds_for_every_part_of_a_group_whatever_looks_they_have
+    parts = [in_look(SQUARE, fill: RED), in_look(SQUARE, opacity: 0.5), in_look(SQUARE, effects: [Clip.new(SQUARE)])]
+    on = marks(Group.new(pictures: parts, look: Look.new(effects: [Clip.new(SQUARE)]))).map(&:first)
+
+    assert_equal [1, 2, 1, 2, 3, 2, 1, 2, 1, 0], on
+  end
+
+  def test_words_and_images_can_be_windows
+    words = Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0)
+    image = Image.new(png: "png".b, x: 0.0, y: 0.0, width: 1.0, height: 1.0)
+
+    assert_equal [[2, "a"], [2, "image.png"]], marks(in_look(SQUARE, effects: [Clip.new(Group.new(pictures: [words, image]))]))[1, 2]
+  end
+
+  def test_a_window_takes_no_paint_from_the_looks_around_it = assert_equal [[1.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 1.0]], draw(in_look(in_look(SQUARE, effects: [Clip.new(SQUARE)]), fill: RED)).select { it.first == :color= }.first(2).map(&:last)
+
+  # Each effect has a cel round the one before it, and a cel is used again once it
+  # is laid.
+  def test_a_clip_after_a_shadow_cuts_the_shadow_too
+    expected = [[2, :fill], [3, 2, SHARP], [1, 3, SHARP], [1, 2, {}], [2, :fill], [1, 2, { blend: WINDOW }], [0, 1, {}]]
+
+    assert_equal expected, marks(in_look(SQUARE, effects: [Shadow.new(color: WHITE), Clip.new(SQUARE)]))
+  end
+
+  def test_a_shadow_after_a_clip_is_cast_by_what_the_clip_left
+    expected = [[2, :fill], [3, :fill], [2, 3, { blend: WINDOW }], [1, 2, {}], [2, 1, SHARP], [0, 2, SHARP], [0, 1, {}]]
+
+    assert_equal expected, marks(in_look(SQUARE, effects: [Clip.new(SQUARE), Shadow.new(color: WHITE)]))
+  end
+
+  def test_the_cels_of_one_frame_are_used_again_for_the_next
+    faded = in_look(SQUARE, opacity: 0.5, effects: [Shadow.new(color: RED, blur: 1.0), Shadow.new(color: RED, blur: 9.0)])
+    shoot(faded)
+    canvases = made(StandInLota::Canvas)
+    camera.shoot(STAGE, [faded] * 3) { nil }
+
+    assert_equal canvases * 2, made(StandInLota::Canvas)
   end
 
   def test_a_fonts_metrics_are_its_ascent_its_descent_below_the_baseline_and_the_height_of_its_capitals = assert_equal Metrics.new(ascent: 37.0, descent: 9.0, cap_height: 34.0), camera.metrics(MENLO)
@@ -127,7 +204,7 @@ class CameraTest < Minitest::Test
     camera.width("a", MENLO)
     shoot(Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0))
 
-    assert_equal [StandInLota::Font, StandInLota::Rasterizer], @lota.const_get(:Graphics).made.map(&:class)
+    assert_equal [1, 1], [StandInLota::Font, StandInLota::Rasterizer].map { made(it).size }
   end
 
   private def camera = @camera ||= Rostrum::Lota::Camera.new(lota: @lota, fonts: { "Menlo" => FONT_FILE })
@@ -138,5 +215,12 @@ class CameraTest < Minitest::Test
   end
 
   # The calls that drew +picture+: after the backdrop, before the frame is read.
-  private def draw(picture) = shoot(picture).drop(4)[0...-1]
+  private def draw(picture) = shoot(picture).drop(5)[0...-1]
+
+  private def in_look(picture, **look) = Styled.new(Look.new(**look), picture)
+
+  private def made(kind) = @lota.const_get(:Graphics).made.grep(kind)
+
+  # What drew +picture+.
+  private def marks(picture) = Marks.of(draw(picture))
 end

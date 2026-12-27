@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # How a cel is laid on another: in which color, and how far from its place.
+    class Placing < Data
+      # In place, and as it is.
+      WHOLE: Placing
+
+      # In place, +opacity+ times as opaque.
+      def self.faded: (Float opacity) -> Placing
+
+      # In +color+, moved by +offset+.
+      def self.tinted: (Rostrum::Color color, Way offset) -> Placing
+
+      # A color's fractions, as LÖVE takes them to lay a canvas: multiplied by
+      # its alpha.
+      def self.multiplied: ([Float, Float, Float, Float] fractions) -> Array[Float]
+
+      # In +color+, multiplied by its alpha already, moved by +offset+.
+      def self.new: (Array[Float] color, Way offset) -> instance
+
+      def initialize: (color: Array[Float], offset: Way) -> void
+
+      # What each of the cel's colors is multiplied by.
+      attr_reader color: Array[Float]
+
+      # How far it is moved.
+      attr_reader offset: Way
+
+      # Its left and its top, for a cel whose corner is at +corner+ both ways.
+      def from: (Integer corner) -> Array[Float]
+    end
+  end
+end

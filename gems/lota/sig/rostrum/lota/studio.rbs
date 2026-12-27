@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # What a painter draws one film with: an easel and its pen, typefaces,
+    # decoded pictures, and a blur.
+    class Studio < Data
+      # A studio for frames of +stage+, drawn through +lota+, with the fonts of
+      # +typeface+.
+      def self.of: (_Lota lota, Rostrum::Stage stage, Typeface typeface) -> Studio
+
+      # A studio of its four parts.
+      def self.new: (Easel easel, Typeface typeface, Pictures pictures, Blur blur) -> instance
+
+      def initialize: (easel: Easel, typeface: Typeface, pictures: Pictures, blur: Blur) -> void
+
+      # The easel.
+      attr_reader easel: Easel
+
+      # The typefaces.
+      attr_reader typeface: Typeface
+
+      # The decoded pictures.
+      attr_reader pictures: Pictures
+
+      # The blur.
+      attr_reader blur: Blur
+
+      # The easel's pen.
+      def pen: () -> Pen
+
+      # +words+, in their font.
+      def words: (Rostrum::Words words) -> Words
+    end
+  end
+end

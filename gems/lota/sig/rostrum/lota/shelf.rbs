@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The cels that aren't in use, so that a film's frames take turns with a few
+    # canvases.
+    class Shelf
+      # A shelf that has the block make a cel, given its margin, when none that
+      # goes so far beyond the frame is spare.
+      def initialize: () { (Integer margin) -> Cel } -> void
+
+      # Yields a cel that goes +margin+ pixels beyond the frame, and takes it back
+      # once the block ends.
+      def lend: (Integer margin) { (Cel cel) -> void } -> void
+
+      @making: ^(Integer margin) -> Cel
+
+      @spare: Hash[Integer, Array[Cel]]
+    end
+  end
+end

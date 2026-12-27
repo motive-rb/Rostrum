@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A Gaussian blur of a canvas's shape along one way. Two of them, one after
+    # the other along the two ways a matrix takes a picture's sides, blur the
+    # shape as the picture under that matrix is blurred.
+    class Blur
+      # The shader, in LÖVE's shading language, GLSL: the Gaussian along one way,
+      # sampled a pixel apart as far as three deviations. +way+ is a pixel along
+      # it, as shares of the canvas, and then the deviation. It reads alpha alone,
+      # since a shadow is one color.
+      SHADER: String
+
+      # A blur with a shader of +graphics+.
+      def initialize: (_Graphics graphics) -> void
+
+      # Lays +cel+ as +placing+ says, its shape blurred along +way+, as far as
+      # the Gaussian's standard deviation goes; a way that goes nowhere blurs
+      # nothing.
+      def smear: (Cel cel, Way way, ?Placing placing) -> void
+
+      private def along: (Way way, _Texture canvas) -> void
+
+      @graphics: _Graphics
+
+      @shader: _Shader
+
+      @uniform: Method
+    end
+  end
+end

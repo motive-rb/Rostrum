@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Where a matrix takes a pixel to the right and a pixel down, moves left out.
+    class Slant < Data
+      # +matrix+'s.
+      def self.of: (Rostrum::Matrix matrix) -> Slant
+
+      # The two ways.
+      def self.new: (Way right, Way down) -> instance
+
+      def initialize: (right: Way, down: Way) -> void
+
+      # Where a pixel to the right goes.
+      attr_reader right: Way
+
+      # Where a pixel down goes.
+      attr_reader down: Way
+
+      # Where +across+ to the right and +along+ down goes.
+      def toward: (Float across, Float along) -> Way
+
+      # How far the two go together, at right angles.
+      def length: () -> Float
+    end
+  end
+end

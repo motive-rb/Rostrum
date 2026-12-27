@@ -16,7 +16,9 @@ module Rostrum
   # film's frames never have to be in memory at once. A camera may read
   # all of the pictures before it yields the first frame, as one that
   # draws a whole film in a browser does. Every frame is +stage+'s width
-  # by its height, filled with its background under the picture.
+  # by its height, filled with its background under the picture. A camera
+  # that can't draw a look raises ArgumentError, and doesn't draw it another
+  # way.
   interface _Camera
     # Shoots each of +pictures+ on +stage+, and yields each frame in turn.
     def shoot: (Stage stage, Enumerable[picture] pictures) { (Frame frame) -> void } -> void

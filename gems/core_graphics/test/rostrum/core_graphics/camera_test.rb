@@ -212,7 +212,7 @@ class CameraTest < Minitest::Test
     assert_equal expected, draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(window)])))
   end
 
-  def test_a_window_takes_no_paint_from_the_look_around_it = assert_equal [[:CGContextSetRGBFillColor, 0.0, 0.0, 0.0, 1.0]], draw(Styled.new(Look.new(fill: RED, effects: [Clip.new(SQUARE)]), Group.new(pictures: []))).select { it.first == :CGContextSetRGBFillColor }
+  def test_a_window_takes_no_paint_from_the_looks_around_it = assert_equal [[:CGContextSetRGBFillColor, 0.0, 0.0, 0.0, 1.0]], draw(Styled.new(Look.new(fill: RED), Styled.new(Look.new(effects: [Clip.new(SQUARE)]), Group.new(pictures: [])))).select { it.first == :CGContextSetRGBFillColor }
 
   def test_words_and_images_can_be_windows
     words = Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0)

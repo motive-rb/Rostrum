@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A shadow, drawn as the shape of a cel blurred one way onto another cel, and
+    # that the other way onto what lies under it, in its color.
+    class Umbra
+      # +shadow+, under the studio's current matrix.
+      def initialize: (Studio studio, Rostrum::Shadow shadow) -> void
+
+      # Draws the shadow under what +drawing+ draws, and that over it.
+      def under: (^() -> void drawing) -> void
+
+      private def cast: (Cel shape) -> void
+
+      private def cel: (^() -> void drawing) { (Cel cel) -> void } -> void
+
+      @easel: Easel
+
+      @blur: Blur
+
+      @cast: Cast
+    end
+  end
+end

@@ -27,6 +27,18 @@ module Rostrum
   # layer: its parts, then the opacity, which fades the layer whole, so
   # overlapping parts never show through each other, then each effect in
   # turn, the first innermost.
+  #
+  # A look is part of the picture it is on. A Placed picture is that picture,
+  # moved, whatever is in it, so a matrix turns and stretches the shadows,
+  # lines, and windows inside it too. What is around the Placed picture stays
+  # as it is:
+  #
+  #   Rostrum::Styled.new(shadow, Rostrum::Placed.new(turn, paper))   # the shadow falls one way, however the paper turns
+  #   Rostrum::Placed.new(turn, Rostrum::Styled.new(shadow, sticker)) # the shadow turns with the sticker
+  #
+  # Cameras draw a look alike, but for a fraction of a pixel where an edge
+  # crosses one, as along a curve, and a few levels of color in a blur. A
+  # camera raises ArgumentError at a look it can't draw.
   class Look < Kept
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]
@@ -124,8 +136,12 @@ module Rostrum
     private def slots: () -> Hash[Symbol, untyped]
   end
 
-  # A window: only the parts of the layer inside the window's shapes
-  # show, with smooth edges. The window's colors don't matter.
+  # A window: the layer shows where the window's picture is, and as much as
+  # that is opaque, with smooth edges. A window's lines count, at their width,
+  # and so do its words, its images, and the look on it, such as a shadow,
+  # whose blur gives a soft edge. Its colors don't matter, but their alpha
+  # does. It is painted as a picture with nothing around it, filled unless it
+  # says otherwise, and one that draws nothing shows nothing.
   class Clip < Kept
     include Effect
 
@@ -138,7 +154,7 @@ module Rostrum
 
     def initialize: (window: picture) -> void
 
-    # The picture whose shapes the layer shows through.
+    # The picture that the layer shows through.
     attr_reader window: picture
 
     # Hands it to +layer+'s +clip+.

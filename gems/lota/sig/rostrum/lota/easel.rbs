@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # What holds the cel that is being drawn on, and makes cels to lay on it.
+    class Easel
+      # How many pixels a margin grows by at a time, so that a blur that grows
+      # from frame to frame doesn't take a canvas of another size for each.
+      STEP: Integer
+
+      # An easel for frames of +stage+, drawn with +pen+.
+      def initialize: (Pen pen, Rostrum::Stage stage) -> void
+
+      # The pen.
+      attr_reader pen: Pen
+
+      # How many pixels beyond the frame, on each side, the cel goes that is
+      # being drawn on; 0 for the frame itself.
+      attr_reader margin: Integer
+
+      # Yields a cel with what +drawing+ draws, to lay on what is being drawn
+      # on. The cel goes at least +reach+ pixels further beyond the frame than
+      # that does, on each side, so that what is out there can cast a shadow or
+      # blur into it. The cel is for the block alone, and is used again after.
+      def cel: (^() -> void drawing, ?Float reach) { (Cel cel) -> void } -> void
+
+      private def beyond: (Float reach) -> Integer
+
+      private def paint: (Cel cel) { () -> void } -> void
+
+      private def on: (Integer margin) { (Integer further) -> void } -> void
+
+      @pen: Pen
+
+      @margin: Integer
+
+      @shelf: Shelf
+    end
+  end
+end

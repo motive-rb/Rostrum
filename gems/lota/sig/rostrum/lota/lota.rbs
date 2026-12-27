@@ -23,6 +23,8 @@ module Rostrum
                    | (:Font name) -> _FontClass
                    # Lota::Graphics::Image.
                    | (:Image name) -> _ImageClass
+                   # Lota::Graphics::Shader.
+                   | (:Shader name) -> _ShaderClass
 
       # Saves the graphics state, all of it with <tt>:all</tt>.
       def push: (?Symbol stack) -> void
@@ -30,11 +32,30 @@ module Rostrum
       # Restores the state last saved.
       def pop: () -> void
 
-      # Draws on +canvas+, with a depth and stencil buffer.
-      def set_canvas: (Object canvas, depthstencil: bool) -> void
+      # Undoes every transform until the state is restored.
+      def origin: () -> void
+
+      # Moves what follows +right+ and +down+.
+      def translate: (Integer right, Integer down) -> void
+
+      # Draws on +canvas+.
+      def canvas=: (_Texture canvas) -> void
+
+      # Makes the whole canvas transparent.
+      def clear: () -> void
 
       # Sets the color, red, green, blue, and alpha from 0 to 1.
       def color=: (Array[Float] color) -> void
+
+      # Sets how what is drawn mixes with what is there: a mode, and whether
+      # its colors are multiplied by their alpha.
+      def blend_mode=: (Array[Symbol] mode) -> void
+
+      # Sets the operations and the factors of that, for color and alpha.
+      def blend_state=: (Array[Symbol] state) -> void
+
+      # Sets the shader that draws what comes next.
+      def shader=: (_Shader shader) -> void
 
       # Draws a polygon of +points+, <tt>:fill</tt> or <tt>:line</tt>.
       def polygon: (Symbol mode, Array[Float] points) -> void
@@ -45,24 +66,46 @@ module Rostrum
       # Applies +transform+ to what follows.
       def apply_transform: (_Transform transform) -> void
 
+      # Where the transforms so far take the point +x+, +y+.
+      def transform_point: (Float x, Float y) -> [Float, Float]
+
       # Prints +text+ in +font+ with its top left at +left+, +top+.
       def print: (String text, _Font font, Float left, Float top) -> void
 
       # Draws +picture+ at a place: left, top, turn, and stretch across and
       # down.
-      def draw: (_Picture picture, *Float place) -> void
-
-      # Sets the stencil mode, or turns the stencil off with +nil+.
-      def stencil_mode=: (Symbol? mode) -> void
+      def draw: (_Picture | _Texture picture, *Float place) -> void
 
       # The pixels of +canvas+.
-      def readback_texture: (Object canvas) -> _ImageData
+      def readback_texture: (_Texture canvas) -> _ImageData
     end
 
     # Lota::Graphics::Canvas.
     interface _CanvasClass
       # A canvas +width+ by +height+ pixels, multisampled +msaa+ times.
-      def new: (Integer width, Integer height, msaa: Integer) -> Object
+      def new: (Integer width, Integer height, msaa: Integer) -> _Texture
+    end
+
+    # A canvas, which Lota::Graphics::Canvas makes as a texture.
+    interface _Texture
+      # How many pixels wide it is.
+      def width: () -> Integer
+
+      # How many pixels tall it is.
+      def height: () -> Integer
+    end
+
+    # Lota::Graphics::Shader.
+    interface _ShaderClass
+      # A shader of +code+, in LÖVE's shading language.
+      def new: (String code) -> _Shader
+    end
+
+    # A Lota shader.
+    interface _Shader
+      # The method #send, which gives a uniform, by its name, a value: Lota's
+      # method of that name, not Ruby's.
+      def method: (:send name) -> Method
     end
 
     # Lota::Font, the module of fonts' rasterizers.

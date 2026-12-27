@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 ### Fixed
 
 - A look inside another keeps what it has: `Rostrum::Asobi::Writer` put an outer look's fill, line, and opacity in place of an inner one's, and faded a picture before the shadow inside the look was cast. An inner fill now stays, two opacities multiply, and an opacity around a shadow fades the picture and its shadow as one.
@@ -28,6 +30,7 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.1.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.1.2...HEAD
+[0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.0

@@ -1,8 +1,16 @@
 // SPDX-FileCopyrightText: 2026 setdef
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// CrossLint's shared plugin that checks every relative link in the project's
-// Markdown, anchors included. Keep it at the commit of the release that
-// mise.toml pins: the owner of a tag can move it, and a plugin's code runs with
-// your rights.
+// CrossLint's shared plugins check every relative link in the project's
+// Markdown, anchors included, and that every AGENTS.md has a CLAUDE.md that
+// imports it. Keep them at the commit of the release that mise.toml pins:
+// the owner of a tag can move it, and a plugin's code runs with your rights.
+// The local plugin checks that every file of a package's lib/ has its
+// signature.
 plugin "https://github.com/setdef/CrossLint" ref="5c32ac01516653f46933af2ae073d94d13d47c25" path="plugins/markdown-links" // v0.5.0
+plugin "https://github.com/setdef/CrossLint" ref="5c32ac01516653f46933af2ae073d94d13d47c25" path="plugins/agents-md" // v0.5.0
+plugin ".config/crosslint/signatures"
+
+// CrossLint warns of a rule that finds nothing to check, which means that it
+// looks in the wrong place, so warnings fail the check.
+warnings "error"

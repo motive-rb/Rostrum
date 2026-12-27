@@ -1,0 +1,25 @@
+// SPDX-FileCopyrightText: 2026 setdef
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Every Ruby file of a package's lib/ has its signature, with its doc
+// comments, at the matching path of the package's sig/. Each gem's folder is in
+// gems/, and the tooling's is tasks/.
+artifact "gem-file" {
+  primary "gems/{name}/lib/{path}.rb"
+  piece "signature" "gems/{name}/sig/{path}.rbs"
+}
+
+artifact "tooling-file" {
+  primary "tasks/lib/{path}.rb"
+  piece "signature" "tasks/sig/{path}.rbs"
+}
+
+policy "gem-has-signature" {
+  applies-to "gem-file"
+  rule "piece-exists" piece="signature"
+}
+
+policy "tooling-has-signature" {
+  applies-to "tooling-file"
+  rule "piece-exists" piece="signature"
+}

@@ -15,6 +15,10 @@ locked = true
 # The systems that `mise lock` writes a download and a SHA-256 for.
 lockfile_platforms = ["linux-arm64", "linux-x64", "macos-arm64", "windows-arm64", "windows-x64"]
 
+# Bundler compiles fiddle against the libffi under [tools], where there is one.
+[env]
+BUNDLE_BUILD__FIDDLE = { value = "{% if tools['github:libffi/libffi'] is defined %}--with-libffi-dir={{ tools['github:libffi/libffi'].path }}/built{% endif %}", tools = true }
+
 # mise run installs the tools under [tools] before it runs a task, so setup is
 # only what is left.
 [tasks.setup]
@@ -104,6 +108,18 @@ platforms.macos-arm64.asset_pattern = "Conveyance-arm64-darwin.tar.gz"
 platforms.linux-x64.asset_pattern = "Conveyance-x86_64-linux.tar.gz"
 platforms.windows-x64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
 platforms.windows-arm64.asset_pattern = "Conveyance-x64-mingw-ucrt.zip"
+
+# The bundle's fiddle, which rostrum-asobi's tests load, needs libffi to compile,
+# and a Linux computer with a C compiler may lack it. The release is source code,
+# which mise builds once, when it installs it. Apple's command line tools have
+# libffi beside the compiler, and so does RubyInstaller's development kit.
+[tools."github:libffi/libffi"]
+version = "3.8.3"
+os = ["linux"]
+strip_components = 1
+platforms.linux-x64.asset_pattern = "libffi-*.tar.gz"
+platforms.linux-arm64.asset_pattern = "libffi-*.tar.gz"
+postinstall = 'cd "$MISE_TOOL_INSTALL_PATH" && ./configure --prefix="$PWD/built" --disable-shared --with-pic --disable-docs && make install'
 
 # Ruby 4.1.0, which the gate runs on: Outfit's build of it, from the newest
 # release of outfit-rb/builds. The version is the release's, since mise installs

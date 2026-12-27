@@ -2,6 +2,26 @@
 
 lockfile_version = 5
 
+[[tools."github:libffi/libffi"]]
+version = "3.8.3"
+backend = "github:libffi/libffi"
+specifiers = ["3.8.3"]
+
+[tools."github:libffi/libffi".options]
+asset_pattern = "libffi-*.tar.gz"
+
+[tools."github:libffi/libffi"."platforms.linux-arm64"]
+checksum = "sha256:ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+checksum_source = "mise-versions"
+url = "https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz"
+url_api = "https://api.github.com/repos/libffi/libffi/releases/assets/832232988"
+
+[tools."github:libffi/libffi"."platforms.linux-x64"]
+checksum = "sha256:ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2"
+checksum_source = "mise-versions"
+url = "https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz"
+url_api = "https://api.github.com/repos/libffi/libffi/releases/assets/832232988"
+
 [[tools."github:setdef/Alibi"]]
 version = "0.5.3"
 backend = "github:setdef/Alibi"

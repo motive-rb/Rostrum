@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 ### Changed
 
 - A picture keeps frozen copies of the `String`s and `Array`s it is made from, so changing one of those leaves the picture as it was, and changing what a picture gives back, such as a path's `commands` or a group's `pictures`, raises `FrozenError`.
@@ -30,6 +32,7 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.1.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.1.2...HEAD
+[0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.1.0

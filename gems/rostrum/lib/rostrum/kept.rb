@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-%w[kinds slot slot/list].each { require_relative it }
+%w[kinds slot slot/factories slot/list].each { require_relative it }
 
 module Rostrum
   # Data compares members with ==, but hashes and tells them apart with

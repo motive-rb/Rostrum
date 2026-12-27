@@ -59,6 +59,11 @@ module Rostrum
     SLOTS = { png: Slot.bytes, x: Slot.number, y: Slot.number, width: Slot.number, height: Slot.number }.freeze
     private_constant :SLOTS
 
+    def self.of(*pixels, **place)
+      image = self #: untyped
+      image.new(**Pixels.of(*pixels).image_members, **place)
+    end
+
     def draw(painter) = painter.image(self)
 
     private def slots = SLOTS

@@ -20,6 +20,12 @@ module Rostrum
     # What #object answers to +name+. Raises ArgumentError when it lacks it.
     def member: (Symbol name) -> untyped
 
+    # What #object answers to each of +names+, in order.
+    def members: (Array[Symbol] names) -> Array[untyped]
+
+    # What #object answers to each of +names+, in order, each a real number.
+    def numbers: (Array[Symbol] names) -> Array[untyped]
+
     # What #object answers to +name+, a real number. Raises ArgumentError
     # when it lacks it, or when it isn't one.
     def number: (Symbol name) -> untyped

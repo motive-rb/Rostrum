@@ -23,8 +23,9 @@
 # kept, and sent to another process without the gem that made its parts.
 # Each of them raises ArgumentError for anything else when it is made,
 # saying which member got what, and what it takes. Nothing is converted
-# unasked: make a path from another gem's shape with Path.of, and a matrix
-# from another gem's with Matrix.of.
+# unasked: make a path from another gem's shape with Path.of, a matrix
+# from another gem's with Matrix.of, and an image from raw pixels with
+# Image.of.
 module Rostrum
   # Anything a frame can show: a shape, words, or an image, or pictures
   # arranged.

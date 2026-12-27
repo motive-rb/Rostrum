@@ -140,8 +140,28 @@ module Rostrum
     private def slots: () -> Hash[Symbol, untyped]
   end
 
+  # What Image.of takes whole, such as a Frame a camera shot as
+  # <tt>:rgba</tt>.
+  interface _Pixels
+    # How many pixels wide.
+    def width: () -> Integer
+
+    # How many pixels tall.
+    def height: () -> Integer
+
+    # Red, green, blue, and alpha for each pixel, row by row from the top,
+    # not premultiplied.
+    def bytes: () -> String
+  end
+
   # A PNG image, stretched to fill the rectangle whose top left corner
   # is at #x, #y. A look's fill and line don't tint it.
+  #
+  # Drawn at its own size, on whole pixels, an image's opaque pixels reach
+  # the frame as they are. At another size, the camera smooths it. The
+  # asobi and Lota cameras shade evenly from each of its pixels to the
+  # next, and the Core Graphics camera changes faster halfway between them
+  # and slower near each.
   class Image < Kept
     include Upright
     include Drawable
@@ -153,6 +173,29 @@ module Rostrum
     def self.new: (png: String, x: Float, y: Float, width: Float, height: Float) -> instance
 
     def initialize: (png: String, x: Float, y: Float, width: Float, height: Float) -> void
+
+    # The image of raw pixels, its top left corner at +x+, +y+: +width+
+    # pixels across and +height+ down, and +rgba+, their red, green, blue,
+    # and alpha, a byte each, row by row from the top, not premultiplied,
+    # as a Frame of format <tt>:rgba</tt> holds them. Anything that answers
+    # +width+, +height+, and +bytes+ can be handed over whole in place of
+    # the three. It is drawn as wide and as tall as it has pixels, unless
+    # given +width+ and +height+ to draw it at.
+    #
+    #   white_and_black = "\xFF\xFF\xFF\xFF\x00\x00\x00\xFF".b
+    #   Rostrum::Image.of(2, 1, white_and_black, x: 0.0, y: 0.0)
+    #   Rostrum::Image.of(frame, x: 0.0, y: 0.0, width: 512.0, height: 512.0)
+    #
+    # The image holds the pixels as a PNG file, in sRGB, which #png reads
+    # back. Making it compresses the pixels, so make a picture that stays
+    # the same once, rather than for every frame.
+    #
+    # Raises ArgumentError when the sides aren't whole numbers above 0, when
+    # the bytes aren't as many as they take, and when what is handed over
+    # lacks one of the three.
+    def self.of: (Integer width, Integer height, String rgba, x: Float, y: Float, ?width: Float, ?height: Float) -> Image
+              | (_Pixels pixels, x: Float, y: Float, ?width: Float, ?height: Float) -> Image
+              | (*untyped pixels, **untyped place) -> Image
 
     # The PNG file's bytes, a binary String.
     attr_reader png: String

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Image.of` makes an image from raw pixels, so a texture or a map of light worked out in Ruby needs no PNG encoder: from a width, a height, and four bytes a pixel, or from anything that answers those three, such as a `Rostrum::Frame` that a camera shot as `:rgba`.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

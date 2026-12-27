@@ -26,6 +26,12 @@ module Rostrum
     # A slot for a real number, kept as Kept::count keeps it.
     def self.count: () -> Slot
 
+    # A slot for how many pixels a side has, kept as an Integer.
+    def self.side: () -> Slot
+
+    # Whether +value+ can be how many pixels a side has.
+    def self.side?: (untyped value) -> boolish
+
     # A slot for a String.
     def self.text: () -> Slot
 

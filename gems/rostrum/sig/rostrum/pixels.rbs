@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Raw pixels, as a Frame holds them, on their way into an Image.
+  class Pixels < Kept
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    # The names of the three.
+    def self.members: () -> Array[Symbol]
+
+    # The pixels that the one argument answers as its +width+, +height+, and
+    # +bytes+, or the pixels of those three. Raises ArgumentError when what
+    # is handed over lacks one of them.
+    def self.of: (*untyped given) -> Pixels
+
+    private def self.handed: (untyped shape) -> Pixels
+
+    # Raises ArgumentError when the sides aren't whole numbers above 0, or
+    # +bytes+ isn't a String of four bytes for each pixel.
+    def self.new: (width: untyped, height: untyped, bytes: untyped) -> instance
+                | (*untyped members) -> instance
+
+    def initialize: (width: untyped, height: untyped, bytes: untyped) -> void
+
+    # How many pixels wide.
+    attr_reader width: Integer
+
+    # How many pixels tall.
+    attr_reader height: Integer
+
+    # Four bytes for each pixel.
+    attr_reader bytes: String
+
+    # What an Image of them has: its PNG file, and their width and height.
+    def image_members: () -> Hash[Symbol, untyped]
+
+    # Its rows of pixels, from the top.
+    def rows: () -> Array[untyped]
+
+    private def stride: () -> Integer
+
+    private def size: () -> Integer
+
+    private def whole: () -> boolish
+
+    private def mismatch: () -> String
+
+    private def slots: () -> Hash[Symbol, untyped]
+
+    private def place: (Symbol name) -> String
+  end
+end

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Raw pixels as a PNG file of 8-bit RGBA in sRGB.
+  class Png < Data
+    # How every PNG file starts.
+    SIGNATURE: String
+
+    # The byte that says a row has no filter.
+    UNFILTERED: String
+
+    # The chunk of +type+, four letters, that holds +data+: its length, its
+    # type, +data+, and the CRC of the last two.
+    def self.chunk: (String type, String data) -> String
+
+    # The file of +pixels+.
+    def self.new: (Pixels pixels) -> instance
+
+    def initialize: (Pixels pixels) -> void
+
+    # What it is a file of.
+    attr_reader pixels: Pixels
+
+    # The bytes of the file.
+    def file: () -> String
+
+    private def chunks: () -> Hash[String, String]
+
+    private def header: () -> String
+
+    private def compressed: () -> String
+
+    private def filtered: () -> String
+  end
+end

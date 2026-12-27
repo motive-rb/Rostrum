@@ -9,7 +9,9 @@ inherit_from:
   - .rubocop_baseline.yml
 
 AllCops:
-  TargetRubyVersion: "4.1"
+  # The oldest Ruby that the gemspecs allow, so that RuboCop reads the code as
+  # that Ruby does.
+  TargetRubyVersion: "4.0"
   # RuboCop's tip about extensions is no finding of the gate's, and a gem it
   # suggests would be another dependency.
   SuggestExtensions: false

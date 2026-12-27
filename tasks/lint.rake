@@ -6,9 +6,9 @@
 require "rubocop/rake_task"
 require_relative "lib/gate/alibi"
 
-desc "Lint the shell scripts under bin/"
+desc "Lint the shell scripts under bin/ and .githooks/"
 task :shellcheck do
-  scripts = Dir["bin/*"].select { File.open(it, &:readline).match?(/\A#!.*\b(ba)?sh\b/) }
+  scripts = Dir["bin/*", ".githooks/*"].select { File.open(it, &:readline).match?(/\A#!.*\b(ba)?sh\b/) }
   sh "shellcheck", *scripts
 end
 

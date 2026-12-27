@@ -14,9 +14,10 @@ path = ["AGENTS.md", "CHANGELOG.md", "gems/*/CHANGELOG.md", "CLAUDE.md", "CONTRI
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
-# Bundler writes Gemfile.lock, in a format that has no comments.
+# Bundler writes Gemfile.lock, and mise writes mise.lock and .mise/locks/, so a
+# header added by hand would be lost.
 [[annotations]]
-path = "Gemfile.lock"
+path = ["Gemfile.lock", "mise.lock", ".mise/locks/**"]
 SPDX-FileCopyrightText = "2026 setdef"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 

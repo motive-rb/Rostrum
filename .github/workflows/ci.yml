@@ -63,11 +63,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         env:
           LOCKS: ${{ hashFiles('Gemfile.lock') }}
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
           cache_save_post: true
           cache_key: "{{default}}-{{env.LOCKS}}"
@@ -79,8 +79,8 @@ jobs:
         run: mise x -- bundle exec rake
 
   # The gems' tests on Ruby 4.0, the oldest the gemspecs allow, since the gate
-  # runs on the Ruby that mise.toml pins. MISE_ENABLE_TOOLS leaves out the
-  # other tools of mise.toml, that Ruby included, but node, which
+  # runs on the newer one that mise.toml pins. MISE_ENABLE_TOOLS leaves out the
+  # tools of mise.toml's [tools], that Ruby included, but node, which
   # rostrum-asobi's tests run.
   oldest-ruby:
     name: Tests on Ruby 4.0
@@ -93,19 +93,13 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
           install: false
 
-      - name: Install the bundle
-        run: mise x ruby@4.0.10 -- bundle install
-
       - name: Run the gems' tests
-        run: |
-          for gem in gems/*/; do
-            mise x ruby@4.0.10 -- bundle exec rake "test:$(basename "${gem}")"
-          done
+        run: mise run oldest_ruby
 
   # The gems a release publishes, each in the folder of the artifact named by
   # its tag prefix, such as release/rostrum-asobi/, so that a run for trunk
@@ -125,9 +119,9 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
-          version: 2026.12.7
+          version: 2026.12.20
 
       - name: Build the gems
         run: |

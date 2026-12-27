@@ -11,19 +11,24 @@ Dir.glob("gems/*/*.gemspec", base: __dir__).each { gemspec path: File.dirname(it
 
 gem "rake", "~> 13.0"
 
-# The gems that only the checks use.
-group :check do
+# What the gems' tests need, on the oldest Ruby too, where nothing else of the
+# bundle but Rake and the gems is installed (mise run oldest_ruby).
+group :test do
   gem "minitest", "~> 6.0"
   gem "simplecov", "~> 1.3"
+  # rostrum-asobi loads fiddle on Windows alone, and doesn't list it, so that no
+  # other system installs it. Ruby 4 has it as a bundled gem, which a bundle
+  # holds only when listed.
+  gem "fiddle", "~> 1.1"
+end
 
+# The gems that only the other checks use.
+group :check do
   gem "rubocop", "~> 1.93"
   gem "rubycritic", "~> 5.0"
   # RubyCritic loads virtus, which requires ostruct without listing it, and
-  # Ruby 4 has ostruct as a bundled gem, which a bundle holds only when listed.
+  # Ruby 4 has ostruct as a bundled gem too.
   gem "ostruct", "~> 0.6.3"
-  # rostrum-asobi loads fiddle on Windows alone, and doesn't list it, so that no
-  # other system installs it. Ruby 4 has it as a bundled gem too.
-  gem "fiddle", "~> 1.1"
   # Flog's scores move between releases, and the gate's limit is a score.
   gem "flog", "4.10.0"
   gem "flay", "~> 2.14"

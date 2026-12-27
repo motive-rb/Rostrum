@@ -2,5 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // CrossLint's shared plugin that checks every relative link in the project's
-// Markdown, anchors included, at the release that mise.toml pins.
-plugin "https://github.com/setdef/CrossLint" ref="v0.4.5" path="plugins/markdown-links"
+// Markdown, anchors included. Keep it at the commit of the release that
+// mise.toml pins: the owner of a tag can move it, and a plugin's code runs with
+// your rights.
+plugin "https://github.com/setdef/CrossLint" ref="5c32ac01516653f46933af2ae073d94d13d47c25" path="plugins/markdown-links" // v0.5.0

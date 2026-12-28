@@ -7,6 +7,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-28
+
 ### Fixed
 
 - A film of any length can have another image in every frame. The camera kept every image of the film on the graphics card until it had shot the last frame, and now frees one once a frame doesn't have it.
@@ -49,7 +51,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Shoot a film inside a running Lota game, and measure its type, with `Rostrum::Lota::Camera`. You give it a font file for each family that the film uses.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.3...HEAD
+[0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.0

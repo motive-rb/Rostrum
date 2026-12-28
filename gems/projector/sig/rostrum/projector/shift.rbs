@@ -28,10 +28,18 @@ module Rostrum
       # block answers.
       def photograph: () { (Rostrum::Film film) -> Shot } -> Array[String]
 
+      # Yields the film, without its score rendered, and writes the video and the
+      # score of the stretch that the block answers.
+      def record: () { (Rostrum::Film film) -> Stretch } -> Rostrum::Film
+
       private def keep: (Shot shot) -> Array[String]
 
+      private def shoot: (Stretch stretch) -> Rostrum::Film
+
+      private def scored: (Stretch stretch) -> Rostrum::Film
+
       # The files of the moments that +made+ has.
-      private def files: (Shot made) -> Output
+      private def files: (Shot | Stretch made) -> Output
     end
   end
 end

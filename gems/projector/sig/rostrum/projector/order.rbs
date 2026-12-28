@@ -41,6 +41,8 @@ module Rostrum
 
       # Does the job with +feature+'s film and a camera from +catalog+.
       def carry_out: (Feature feature, Cameras catalog) -> void
+
+      private def booth: (Feature feature, Cameras catalog) -> Booth
     end
   end
 end

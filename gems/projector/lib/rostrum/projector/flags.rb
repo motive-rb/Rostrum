@@ -8,18 +8,22 @@ module Rostrum
     class Flags
       HELP = %w[-h --help].freeze
       USAGE = <<~TEXT.chomp
-        Usage: %<command>s [--render | --still SECONDS | --sheet SECONDS,...] [--camera NAME] [--output DIR] [--chrome PATH]
+        Usage: %<command>s [--render [--from SECONDS] [--to SECONDS] | --still SECONDS | --sheet SECONDS,...]
+               [--camera NAME] [--output DIR] [--chrome PATH]
 
         Examples:
-          %<command>s                          Shows the film in asobi's live view, which follows each save of its code
-          %<command>s --render                 Writes the whole film
-          %<command>s --still 7.25             Writes the frame that is on the screen at 7.25 seconds
-          %<command>s --sheet 0.5,3,7.25,12    Writes those four frames side by side in one picture
+          %<command>s                                Shows the film in asobi's live view, which follows each save of its code
+          %<command>s --render                       Writes the whole film
+          %<command>s --render --from 12 --to 14.5   Writes only that stretch of the film, with its score
+          %<command>s --still 7.25                   Writes the frame that is on the screen at 7.25 seconds
+          %<command>s --sheet 0.5,3,7.25,12          Writes those four frames side by side in one picture
 
         Options:
       TEXT
       MAKERS = [
         ["--render", "Writes the film's files: its score, and the asobi camera's video and page, or another camera's video"],
+        ["--from SECONDS", "Where --render starts in the film (its start unless given)"],
+        ["--to SECONDS", "Where --render ends in the film (its end unless given)"],
         ["--still SECONDS", "Writes a PNG of the film at that time"],
         ["--sheet SECONDS,...", "Writes one PNG, as large as the film, of the film at each of those times"],
 ].freeze

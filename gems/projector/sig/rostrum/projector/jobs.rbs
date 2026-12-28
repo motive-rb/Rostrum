@@ -11,15 +11,24 @@ module Rostrum
 
     # The jobs that a command's flags can ask for.
     class Jobs < Data
-      # What makes the job of each flag that says what to make, given the flag's
-      # value.
-      KINDS: Hash[Symbol, ^(untyped typed) -> _Job]
+      # What makes the job of each flag that says what to make, given the options.
+      KINDS: Hash[Symbol, ^(Hash[Symbol, untyped] options) -> _Job]
+
+      # The message for more than one flag that says what to make.
+      MANY: String
+
+      # The message for --from or --to without --render.
+      APART: String
 
       # The message for --camera without a flag that says what to make.
       ALONE: String
 
-      # The message for more than one such flag.
-      MANY: String
+      # The job of --render with +options+: the whole film's files, or those of the
+      # part that --from and --to give.
+      def self.render: (Hash[Symbol, untyped] options) -> _Job
+
+      # Whether --from or --to is among +options+.
+      def self.part?: (Hash[Symbol, untyped] options) -> bool
 
       # The jobs of +options+, which Flags#read read.
       def self.new: (Hash[Symbol, untyped] options) -> instance
@@ -29,14 +38,20 @@ module Rostrum
       # The options, by each flag's long name.
       attr_reader options: Hash[Symbol, untyped]
 
-      # The one job that the options ask for. Raises Refusal for a flag that
-      # goes with another job, and for flags that ask for two.
+      # The one job that the options ask for. Raises Refusal for a #fault.
       def chosen: () -> _Job
+
+      # The message for flags that don't go together, or +nil+.
+      def fault: () -> String?
+
+      private def many?: () -> bool
+
+      private def apart?: () -> bool
+
+      private def alone?: () -> bool
 
       # Each job that a flag asks for.
       private def asked: () -> Array[_Job]
-
-      private def show: () -> _Job
     end
 
     # Shows the film in asobi's live view.

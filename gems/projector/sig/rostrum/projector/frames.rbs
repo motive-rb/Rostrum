@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # When the frames of a film are on the screen: each from its time to the next
+    # one's, and the last until the film ends.
+    class Frames < Data
+      # The frames of +film+.
+      def self.new: (Rostrum::Film film) -> instance
+
+      def initialize: (film: Rostrum::Film) -> void
+
+      # The film.
+      attr_reader film: Rostrum::Film
+
+      # Whether one is on the screen at +seconds+.
+      def any_at?: (Float seconds) -> bool
+
+      # Whether one can be on the screen up to +seconds+, as the last one is up to
+      # the film's end.
+      def any_by?: (Float seconds) -> bool
+
+      # The time of the frame that is on the screen at +seconds+: the last one that
+      # isn't later.
+      def showing: (Float seconds) -> Float
+
+      # The time when the frame that is on the screen up to +seconds+ is over.
+      def over: (Float seconds) -> Float
+
+      private def later: (Float seconds) -> Float?
+    end
+  end
+end

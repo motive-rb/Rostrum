@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Times in seconds, as a person types and reads them.
+    module Seconds
+      # What a time looks like: digits, with or without a point among them. A
+      # minus sign is read too, so that the message is about the film's length.
+      NUMBER: Regexp
+
+      # Whether +typed+ looks like a time.
+      def self?.number?: (String typed) -> bool
+
+      # +seconds+ to the microsecond, as short as a person writes them: 7, or 7.25.
+      def self?.text: (Float seconds) -> String
+
+      # How long +film+ is, for the end of a message.
+      def self?.length: (Rostrum::Film film) -> String
+    end
+  end
+end

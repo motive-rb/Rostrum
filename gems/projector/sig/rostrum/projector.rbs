@@ -4,8 +4,8 @@
 module Rostrum
   # The command for a film: shows it in asobi's live view while its code is
   # edited, or writes its score, its page, and its video, or some of its
-  # moments, shot by a camera chosen by name. A film's executable makes a projector and runs it with
-  # its arguments.
+  # moments, shot by a camera chosen by name. A film's executable makes a
+  # projector and runs it with its arguments.
   class Projector
     # What a projector shoots a film with: a camera that measures type, so
     # that the film can place its words by the camera's measurements.
@@ -36,25 +36,34 @@ module Rostrum
     def initialize: (name: String, score: _Composer, ?cameras: Hash[String, _Loader]) { (camera camera) -> Rostrum::Film } -> void
 
     # Runs the command with +arguments+, such as +ARGV+, and prints the path
-    # of each file it writes. Without --render, it shows the film in asobi's
-    # live view, measured with rostrum-asobi's camera, with its score from the
-    # WAVE file in the output folder, which it writes only when it's missing.
-    # With --render, it writes the score's WAVE file and the video shot by
-    # the camera that --camera names (+asobi+ unless given), and with the
-    # +asobi+ camera, the page. With --still and a time in seconds, it writes a
-    # PNG of the frame that is on the screen then, NAME-SECONDS.png, or
-    # NAME-CAMERA-SECONDS.png with another camera, and renders neither the score
-    # nor a video, so it doesn't need ffmpeg. With --sheet and times with commas
-    # between them, it writes the frames of all of them side by side in one PNG as
-    # large as the film, NAME-SECONDS-SECONDS.png. When the times take more than 80
-    # characters, the name has the first, the last, and how many there are, as in
-    # NAME-0.5-12-of-40.png. -h or --help prints the help and exits 0.
+    # of each file it writes. Without a flag that says what to make, it shows the
+    # film in asobi's live view, measured with rostrum-asobi's camera, with its
+    # score from the WAVE file in the output folder, which it writes only when it's
+    # missing.
+    #
+    # Three flags say what to make, and a command has one of them:
+    #
+    # * --render writes the score's WAVE file and the video, and with the +asobi+
+    #   camera, the page. --from and --to keep it to the stretch between two times,
+    #   without the page: NAME-FROM-TO.wav has that part of the score, and
+    #   NAME-FROM-TO.mp4 the whole film's frames, from the one on the screen at
+    #   --from to the last one before --to.
+    # * --still writes a PNG of the frame that is on the screen at one time,
+    #   NAME-SECONDS.png.
+    # * --sheet writes the frames at several times, with commas between them, side by
+    #   side in one PNG as large as the film, NAME-SECONDS-SECONDS.png. When the times
+    #   take more than 80 characters, the name has the first, the last, and how many
+    #   there are, as in NAME-0.5-12-of-40.png.
+    #
+    # A time is in seconds from the film's start. --still and --sheet don't render
+    # the score, and don't need ffmpeg. --camera chooses the camera that
+    # shoots, by its name (+asobi+ unless given). Another camera's name goes after the
+    # film's in the name of a video or a PNG. -h or --help prints the help and exits 0.
+    #
     # Exits 1 with a message on standard error for a flag, a camera, or an
-    # argument it doesn't know, for a time that the film doesn't have, for
-    # more than one of --render, --still, and --sheet, for --camera without any of
-    # them, for a camera
-    # whose library won't load, and when it can't find Chrome for the +asobi+
-    # camera.
+    # argument it doesn't know, for flags that don't go together, for a time that the
+    # film doesn't have, for a camera whose library won't load, and when it can't
+    # find Chrome for the +asobi+ camera.
     def run: (Array[String] arguments) -> void
 
     # Writes the score's WAVE file and the video NAME-AS.mp4, shot by

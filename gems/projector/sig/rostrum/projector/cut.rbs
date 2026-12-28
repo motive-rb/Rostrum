@@ -1,0 +1,56 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Writes the video and the score of a part of the film.
+    class Cut < Data
+      # The job for the part from the moment +from+ to the moment +to+, or to the
+      # film's end for +nil+.
+      def self.new: (from: String, to: String?) -> instance
+
+      def initialize: (from: String, to: String?) -> void
+
+      # Where the part starts, as someone typed it.
+      attr_reader from: String
+
+      # Where it ends, as someone typed it, or +nil+.
+      attr_reader to: String?
+
+      # Writes them from +booth+, shot by the camera named +camera+. Raises Refusal
+      # when the film doesn't have the part.
+      def carry_out: (Booth booth, String camera) -> void
+
+      private def ending: (Rostrum::Film film) -> Moment
+    end
+
+    # A part of a film, in whole frames.
+    class Stretch < Data
+      # The part of +film+ from the frame on the screen at +first+ to the end of the
+      # last one on it before +last+. Raises Refusal when the film doesn't have one
+      # of them, or +first+ isn't before +last+.
+      def self.read: (Rostrum::Film film, Moment first, Moment last) -> Stretch
+
+      # The part of +film+ from +from+ to +to+, with +label+ in the names of its
+      # files.
+      def self.new: (Rostrum::Film film, Float from, Float to, String label) -> instance
+
+      def initialize: (film: Rostrum::Film, from: Float, to: Float, label: String) -> void
+
+      # The whole film.
+      attr_reader film: Rostrum::Film
+
+      # When its first frame is.
+      attr_reader from: Float
+
+      # When its last frame is over.
+      attr_reader to: Float
+
+      # Which moments it is between, for its files' names.
+      attr_reader label: String
+
+      # The part, with that part of +score+, the whole film's.
+      def scored: (Rostrum::_Score score) -> Rostrum::Film
+    end
+  end
+end

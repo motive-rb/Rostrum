@@ -12,7 +12,7 @@ module Rostrum
       # can type, and an example of each thing to do.
       USAGE: String
 
-      # The flags that say what to make, as OptionParser takes them.
+      # The flags that say what to make of the film, as OptionParser takes them.
       MAKERS: Array[Array[String]]
 
       # The flags after --camera, as OptionParser takes them.

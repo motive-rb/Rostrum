@@ -8,7 +8,13 @@ module Rostrum
     class Shift < Data.define(:feature, :output, :camera, :tag)
       def photograph = keep(yield(feature.shot_by(camera)))
 
+      def record = shoot(yield(feature.shot_by(camera)))
+
       private def keep(shot) = files(shot).keep(shot.png(camera), tag)
+
+      private def shoot(stretch) = files(stretch).record(scored(stretch), camera, tag)
+
+      private def scored(stretch) = stretch.scored(feature.wave)
 
       private def files(made) = output.part(made.label)
     end

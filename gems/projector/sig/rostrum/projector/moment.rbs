@@ -5,19 +5,9 @@ module Rostrum
   class Projector
     # A time that someone typed for a film.
     class Moment < Data
-      # What a time looks like: digits, with or without a point among them. A
-      # minus sign is read too, so that the message is about the film's length.
-      NUMBER: Regexp
-
       # The moment of +film+ that +typed+ says. Raises Refusal when it isn't a
       # number.
       def self.read: (Rostrum::Film film, String typed) -> Moment
-
-      # How long +film+ is, for the end of a message.
-      def self.length: (Rostrum::Film film) -> String
-
-      # +seconds+ as a person writes them, to the microsecond: 7, or 7.25.
-      def self.text: (Float seconds) -> String
 
       # The moment of +film+ at +seconds+.
       def self.new: (Rostrum::Film film, Float seconds) -> instance
@@ -33,19 +23,23 @@ module Rostrum
       # The film's frame then. Raises Refusal when the film doesn't have the moment.
       def shot: () -> Shot
 
-      # The time of the frame that is on the screen then: the last one that isn't
-      # later. Raises Refusal when the film doesn't have the moment.
+      # The time of the frame that is on the screen then. Raises Refusal when the film doesn't have the moment.
       def shown: () -> Float
+
+      # The time when the frame that is on the screen up to then is over. The film's
+      # end counts as a moment here. Raises Refusal when the film doesn't have the
+      # moment.
+      def passed: () -> Float
+
+      # Whether it is earlier than +other+.
+      def before?: (Moment other) -> bool
 
       # The moment as a file's name has it.
       def to_s: () -> String
 
-      private def there?: () -> bool
+      private def refuse: () -> bot
 
-      # When the last frame that isn't later is.
-      private def frame: () -> Float
-
-      private def before: () -> Enumerator::Lazy[Float, void]
+      private def frames: () -> Frames
     end
   end
 end

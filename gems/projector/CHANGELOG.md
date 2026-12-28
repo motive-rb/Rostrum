@@ -7,6 +7,10 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Added
+
+- `--from 12 --to 14.5` keeps `--render` to that stretch of the film, with its part of the score, so you can watch one scene without waiting for those before it. Leave either out for the film's start or its end. The page shows the whole film, so a stretch comes without it.
+
 ## [0.1.3] - 2026-12-28
 
 ### Added

@@ -6,25 +6,21 @@
 module Rostrum
   class Projector
     class Moment < Data.define(:film, :seconds)
-      NUMBER = /\A-?(\d+\.?\d*|\.\d+)\z/
-
-      def self.read(film, typed) = typed.match?(NUMBER) ? new(film, typed.to_f) : raise(Refusal, "#{typed.inspect} isn't a time in seconds, such as 7 or 7.25: #{length(film)}")
-
-      def self.length(film) = "the film is #{text(film.seconds)} seconds long."
-
-      def self.text(seconds) = format("%.6f", seconds).sub(/\.?0+\z/, "")
+      def self.read(film, typed) = Seconds.number?(typed) ? new(film, typed.to_f) : raise(Refusal, "#{typed.inspect} isn't a time in seconds, such as 7 or 7.25: #{Seconds.length(film)}")
 
       def shot = Shot.new(film, shown, to_s)
 
-      def shown = there? ? frame : raise(Refusal, "There's no moment at #{self}: #{Moment.length(film)}")
+      def shown = frames.any_at?(seconds) ? frames.showing(seconds) : refuse
 
-      def to_s = Moment.text(seconds)
+      def passed = frames.any_by?(seconds) ? frames.over(seconds) : refuse
 
-      private def there? = seconds >= 0 && seconds < film.seconds
+      def before?(other) = seconds < other.seconds
 
-      private def frame = [0.0, *before].max
+      def to_s = Seconds.text(seconds)
 
-      private def before = film.times.take_while { it <= seconds }
+      private def refuse = raise(Refusal, "There's no moment at #{self}: #{Seconds.length(film)}")
+
+      private def frames = Frames.new(film)
     end
   end
 end

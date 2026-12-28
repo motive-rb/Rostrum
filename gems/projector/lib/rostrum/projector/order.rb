@@ -3,6 +3,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+require_relative "jobs"
+
 module Rostrum
   class Projector
     class Refusal < StandardError; end
@@ -20,7 +22,9 @@ module Rostrum
 
       def shooter = camera || "asobi"
 
-      def carry_out(feature, catalog) = job.carry_out(feature.booth(folder, catalog.lineup(chrome)), shooter)
+      def carry_out(feature, catalog) = job.carry_out(booth(feature, catalog), shooter)
+
+      private def booth(feature, catalog) = feature.booth(folder, catalog.lineup(chrome))
     end
   end
 end

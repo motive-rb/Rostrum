@@ -6,6 +6,11 @@ module Rostrum
   # and Rostrum's written as asobi's, so that a picture drawn with asobi's
   # words draws the same either way. Each kind of value has a translation
   # that reads asobi's form into Rostrum's and writes it back.
+  #
+  # It takes asobi 0.5.1 and any later 0.5. It edits a few passages of asobi's
+  # player, so that the player draws type and looks as Rostrum has them. With a
+  # release where one of the passages differs, the camera, the ruler, and the
+  # pages raise Asobi::Edits::Moved, which names it, and draw nothing.
   module Asobi
   end
 end

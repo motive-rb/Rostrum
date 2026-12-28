@@ -13,6 +13,6 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSE*.txt"]
   spec.add_dependency "rostrum-asobi", "~> 0.1"
-  spec.add_dependency "rostrum", "~> 0.1"
+  spec.add_dependency "rostrum", "~> 0.2", ">= 0.2.11"
   spec.metadata["rubygems_mfa_required"] = "true"
 end

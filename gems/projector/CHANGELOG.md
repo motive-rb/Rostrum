@@ -10,7 +10,12 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 ### Added
 
 - `--still 7.25` writes a PNG of the frame that's on the screen at 7.25 seconds, without rendering the score or a video, so it takes only as long as one frame does, and doesn't need ffmpeg.
+- `--sheet 0.5,3,7.25,12` writes one PNG that has the frame at each of those times, side by side, so that you can check many moments in one look. It's as large as one frame, however many there are.
 - `--help` shows an example of each thing that the command can do.
+
+### Changed
+
+- The gem needs `rostrum` 0.2.11 or a later 0.2.
 
 ## [0.1.1] - 2026-12-27
 

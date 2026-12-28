@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Moments that someone typed for a film, in order.
+    class Moments < Data
+      # The most characters that the moments take in a file's name. A folder can
+      # hold a name of 255 bytes, and the film's name and the camera's are in it
+      # too.
+      LONGEST: Integer
+
+      # The moments of +film+ that +typed+ lists, with commas between them. Raises
+      # Refusal for one that isn't a number.
+      def self.read: (Rostrum::Film film, String typed) -> Moments
+
+      # Each time in +typed+, without the spaces around it. Where a time is missing,
+      # it's an empty String, and so it is for the whole of an empty String, which
+      # String#split alone would answer nothing for.
+      def self.times: (String typed) -> Array[String]
+
+      # The moments +list+ of +film+.
+      def self.new: (Rostrum::Film film, Array[Moment] list) -> instance
+
+      def initialize: (film: Rostrum::Film, list: Array[Moment]) -> void
+
+      # The film.
+      attr_reader film: Rostrum::Film
+
+      # The moments, in order.
+      attr_reader list: Array[Moment]
+
+      # One frame that has each of them. Raises Refusal when the film doesn't have
+      # one.
+      def shot: () -> Shot
+
+      # The moments as a file's name has them: every one, or the first, the last,
+      # and how many there are when they're longer than LONGEST.
+      def to_s: () -> String
+
+      private def every: () -> String
+
+      private def ends: () -> String
+
+      private def sheet: () -> Rostrum::picture
+    end
+
+    # A scene that is one picture at any time.
+    class Held < Data
+      # The scene of +picture+.
+      def self.new: (Rostrum::picture picture) -> instance
+
+      def initialize: (picture: Rostrum::picture) -> void
+
+      # What it shows.
+      attr_reader picture: Rostrum::picture
+
+      # The picture, whatever the time is.
+      def at: (Float _time) -> Rostrum::picture
+    end
+  end
+end

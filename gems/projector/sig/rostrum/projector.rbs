@@ -3,8 +3,8 @@
 
 module Rostrum
   # The command for a film: shows it in asobi's live view while its code is
-  # edited, or writes its score, its page, and its video, or one frame of it,
-  # shot by a camera chosen by name. A film's executable makes a projector and runs it with
+  # edited, or writes its score, its page, and its video, or some of its
+  # moments, shot by a camera chosen by name. A film's executable makes a projector and runs it with
   # its arguments.
   class Projector
     # What a projector shoots a film with: a camera that measures type, so
@@ -44,10 +44,15 @@ module Rostrum
     # +asobi+ camera, the page. With --still and a time in seconds, it writes a
     # PNG of the frame that is on the screen then, NAME-SECONDS.png, or
     # NAME-CAMERA-SECONDS.png with another camera, and renders neither the score
-    # nor a video, so it doesn't need ffmpeg. -h or --help prints the help and exits 0.
+    # nor a video, so it doesn't need ffmpeg. With --sheet and times with commas
+    # between them, it writes the frames of all of them side by side in one PNG as
+    # large as the film, NAME-SECONDS-SECONDS.png. When the times take more than 80
+    # characters, the name has the first, the last, and how many there are, as in
+    # NAME-0.5-12-of-40.png. -h or --help prints the help and exits 0.
     # Exits 1 with a message on standard error for a flag, a camera, or an
     # argument it doesn't know, for a time that the film doesn't have, for
-    # --render and --still together, for --camera without either, for a camera
+    # more than one of --render, --still, and --sheet, for --camera without any of
+    # them, for a camera
     # whose library won't load, and when it can't find Chrome for the +asobi+
     # camera.
     def run: (Array[String] arguments) -> void

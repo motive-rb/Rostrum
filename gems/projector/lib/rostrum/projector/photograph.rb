@@ -5,8 +5,8 @@
 
 module Rostrum
   class Projector
-    class Still < Data.define(:typed)
-      def carry_out(booth, camera) = booth.shift(camera).photograph { Moment.read(it, typed).shot }
+    class Photograph < Data.define(:reader, :typed)
+      def carry_out(booth, camera) = booth.shift(camera).photograph { reader.read(it, typed).shot }
     end
 
     class Shot < Data.define(:film, :time, :label)

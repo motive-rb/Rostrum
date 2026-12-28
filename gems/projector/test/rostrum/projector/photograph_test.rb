@@ -7,7 +7,7 @@ require "test_helper"
 
 # The pictures the command writes of a film's moments, with a camera that notes
 # what it is asked to shoot.
-class StillTest < Minitest::Test
+class PhotographTest < Minitest::Test
   include Projection
 
   # A film of 14.5 seconds that shows a rectangle as wide as the time.
@@ -58,7 +58,7 @@ class StillTest < Minitest::Test
     assert_equal %w[7 7 10 0.5 7.25].map { "out/night-plain-#{it}.png\n" }, paths
   end
 
-  def test_asobis_camera_isnt_in_the_name = in_folder { assert_equal "out/night-7.png\n", capture_io { Rostrum::Projector::Still.new("7").carry_out(booth({ "asobi" => -> { @camera } }), "asobi") }.first }
+  def test_asobis_camera_isnt_in_the_name = in_folder { assert_equal "out/night-7.png\n", capture_io { Rostrum::Projector::Photograph.new(Rostrum::Projector::Moment, "7").carry_out(booth({ "asobi" => -> { @camera } }), "asobi") }.first }
 
   def test_the_order_of_the_flags_doesnt_matter = in_folder { assert_equal "clips/night-plain-7.png\n", run_command("--output", "clips", "--still", "7").first }
 
@@ -70,7 +70,27 @@ class StillTest < Minitest::Test
     assert_equal ["", 1, "#{time.inspect} isn't a time in seconds, such as 7 or 7.25: the film is 14.5 seconds long.\n", []], [*run_command("--still", time), @camera.pictures]
   end
 
-  def test_two_things_to_make_exit_1 = assert_equal ["", 1, "--render and --still each say what to make, so a command has one of them.\n"], run_command("--still", "7", "--render")
+  def test_a_sheet_has_each_frame_in_the_order_given = in_folder do
+    out, = run_command("--sheet", "7.26, 0.5,3")
+
+    assert_equal ["out/night-plain-7.26-0.5-3.png\n", [film(nil).sheet(7.25, 0.5, 3.0)]], [out, @camera.pictures]
+  end
+
+  def test_a_sheet_of_many_moments_is_named_for_the_first_the_last_and_how_many = in_folder { assert_equal "out/night-plain-0.5-12-of-40.png\n", run_command("--sheet", [0.5, *1..38, 12].map { it.clamp(0, 14) }.join(",")).first }
+
+  def test_a_sheet_is_named_for_every_moment_up_to_80_characters = in_folder do
+    names = [16, 17].map { |count| run_command("--sheet", (["1.25"] * count).join(",")).first }
+
+    assert_equal ["out/night-plain-#{(['1.25'] * 16).join('-')}.png\n", "out/night-plain-1.25-1.25-of-17.png\n"], names
+  end
+
+  def test_a_sheet_with_a_moment_the_film_doesnt_have_exits_1_before_it_draws = in_folder do
+    assert_equal ["", 1, "There's no moment at 20: the film is 14.5 seconds long.\n", [], 0], [*run_command("--sheet", "1,20,3"), @camera.pictures, @score.calls]
+  end
+
+  def test_a_sheet_with_a_time_missing_exits_1 = ["", "1,", "1,,2"].each { assert_equal ["", 1, "\"\" isn't a time in seconds, such as 7 or 7.25: the film is 14.5 seconds long.\n"], run_command("--sheet", it) }
+
+  def test_two_things_to_make_exit_1 = assert_equal ["", 1, "--render, --still, and --sheet each say what to make, so a command has one of them.\n"], run_command("--still", "7", "--render")
 
   private def film(_camera) = Rostrum::Film.new(seconds: 14.5, stage: STAGE, scene: Growing.new)
 

@@ -3,18 +3,33 @@
 
 module Rostrum
   class Projector
-    # Writes the film's frame at one moment.
-    class Still < Data
-      # The job for the moment +typed+.
-      def self.new: (String typed) -> instance
+    # What a command writes one picture of.
+    interface _Shown
+      # The frame to shoot of it. Raises Refusal when the film doesn't have it.
+      def shot: () -> Shot
+    end
 
-      def initialize: (typed: String) -> void
+    # What reads what someone typed: Moment, or Moments.
+    interface _Reader
+      # What +typed+ says of +film+. Raises Refusal for what isn't a number.
+      def read: (Rostrum::Film film, String typed) -> _Shown
+    end
 
-      # The moment, as someone typed it.
+    # Writes one picture of the film.
+    class Photograph < Data
+      # The job for what +reader+ reads in +typed+.
+      def self.new: (_Reader reader, String typed) -> instance
+
+      def initialize: (reader: _Reader, typed: String) -> void
+
+      # What reads it.
+      attr_reader reader: _Reader
+
+      # When the picture is, as someone typed it.
       attr_reader typed: String
 
-      # Writes the frame from +booth+, shot by the camera named +camera+. Raises
-      # Refusal when the film doesn't have the moment.
+      # Writes the picture from +booth+, shot by the camera named +camera+. Raises
+      # Refusal when the film doesn't have what someone typed.
       def carry_out: (Booth booth, String camera) -> void
     end
 

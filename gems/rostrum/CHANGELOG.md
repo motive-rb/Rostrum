@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.12] - 2026-12-28
+
 ### Changed
 
 - `Rostrum::Color.of_light` keeps more of the color of light that is too bright to show. Candlelight at twice as bright as can be shown is 255, 238, 221, where it was 255, 247, 238, and very bright light still turns white. More light never looks darker, and light that can be shown comes out as before.
@@ -117,7 +119,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.11...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.12...HEAD
+[0.2.12]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.12
 [0.2.11]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.11
 [0.2.10]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.10
 [0.2.9]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.9

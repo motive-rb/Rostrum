@@ -36,7 +36,7 @@ module Rostrum
 
       private def wearing(look) = Painter.new(@studio, look)
 
-      private def shape(outlines, rule) = Brush.new(@studio.pen, @look).paint(Inside.new(outlines, rule))
+      private def shape(outlines, rule) = Brush.new(@studio.pen, @look).paint(outlines, rule)
     end
   end
 end

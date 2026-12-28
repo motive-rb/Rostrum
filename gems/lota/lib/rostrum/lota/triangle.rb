@@ -8,10 +8,9 @@ module Rostrum
     class Triangle < Data.define(:hub, :from, :to)
       TURNS = { 1 => :right, -1 => :left }.freeze #: Hash[Integer?, Rostrum::Lota::turn]
 
-      def self.fan(outline)
-        hub = outline.first #: Way
-        sides = outline.each_cons(2).drop(1) #: Array[[Way, Way]]
-        sides.map { |from, to| new(hub, from, to) }
+      def self.fan(corners)
+        hub = corners.first #: Way
+        Side.along(corners).drop(1).map { new(hub, it.from, it.to) }
       end
 
       def turn = TURNS[area <=> 0.0]

@@ -16,7 +16,7 @@ module Rostrum
 
       def ink(color) = @graphics.color = color.fractions
 
-      def fill(marks) = @stencil.paint(marks)
+      def paint(marks) = @stencil.paint(marks)
 
       def outline(corners, width)
         @graphics.line_width = width

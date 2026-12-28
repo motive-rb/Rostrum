@@ -17,8 +17,8 @@ module Rostrum
       # Sets the color to +color+.
       def ink: (Rostrum::Color color) -> void
 
-      # Fills the shape that +marks+ mark.
-      def fill: (marks marks) -> void
+      # Paints the shape that +marks+ mark.
+      def paint: (marks marks) -> void
 
       # Draws a line +width+ wide round the polygon of +corners+.
       def outline: (Array[Way] corners, Float width) -> void

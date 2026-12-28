@@ -8,7 +8,9 @@ module Rostrum
     class Inside < Data.define(:outlines, :rule)
       COUNTS = { nonzero: { right: :incrementwrap, left: :decrementwrap }, evenodd: { right: :invert, left: :invert } }.freeze #: Hash[Symbol, Hash[Rostrum::Lota::turn, Symbol]]
 
-      def marks = fans.group_by { count.fetch(it.turn) }
+      def marks = counted.transform_values { it.map(&:points) }
+
+      private def counted = fans.group_by { count.fetch(it.turn) }
 
       private def fans = outlines.flat_map { Fan.each_of(it) }
 

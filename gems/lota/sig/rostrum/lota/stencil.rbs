@@ -3,16 +3,10 @@
 
 module Rostrum
   module Lota
-    # A polygon that a stencil is marked with.
-    interface _Blot
-      # Its corners, across and down in turn, which LÖVE fills as a fan from the
-      # first.
-      def points: () -> Array[Float]
-    end
-
     # The polygons that mark a shape, by LÖVE's name for what they do to the
-    # stencil buffer. The shape is where they leave it other than 0.
-    type marks = Hash[Symbol, Array[_Blot]]
+    # stencil buffer. The shape is where they leave it other than 0. Each is its
+    # corners, across and down in turn, which LÖVE fills as a fan from the first.
+    type marks = Hash[Symbol, Array[Array[Float]]]
 
     # Paints a shape that polygons cover more than once, or leave holes in, as
     # one: the polygons mark a stencil buffer first, and then color goes once
@@ -25,10 +19,10 @@ module Rostrum
       # How many numbers the corners of a quadrilateral are.
       QUADRILATERAL: Integer
 
-      # Whether +blots+ cover no point twice, and so need no stencil: they are
+      # Whether +polygons+ cover no point twice, and so are drawn without a stencil: they are
       # one, of at most four corners. A Fan's two triangles go the same way
       # round, so they are on either side of the line that they share.
-      def self.simple?: (Array[_Blot] blots) -> bool
+      def self.simple?: (Array[Array[Float]] polygons) -> bool
 
       # A stencil for what +graphics+ draws.
       def initialize: (_Graphics graphics) -> void
@@ -46,7 +40,7 @@ module Rostrum
 
       private def mark: (marks marks) -> void
 
-      private def draw: (Array[_Blot] blots) -> void
+      private def draw: (Array[Array[Float]] polygons) -> void
 
       @graphics: _Graphics
 

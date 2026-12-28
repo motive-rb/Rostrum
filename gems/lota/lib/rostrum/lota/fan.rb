@@ -6,9 +6,9 @@
 module Rostrum
   module Lota
     class Fan < Data.define(:turn, :triangles)
-      def self.each_of(outline)
+      def self.each_of(corners)
         # A triangle with no area has nil for its turn, and chunk leaves it out.
-        runs = Triangle.fan(outline).chunk(&:turn).to_a #: Array[[turn, Array[Triangle]]]
+        runs = Triangle.fan(corners).chunk(&:turn).to_a #: Array[[turn, Array[Triangle]]]
         runs.map { |turn, triangles| new(turn, triangles) }
       end
 

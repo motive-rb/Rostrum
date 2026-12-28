@@ -9,7 +9,7 @@ module Rostrum
       MARKED = [:zero, :notequal, 0].freeze #: Array[Symbol | Integer]
       QUADRILATERAL = 8
 
-      def self.simple?(blots) = blots.one? && blots.first.points.size <= QUADRILATERAL
+      def self.simple?(polygons) = polygons.one? && polygons.first.size <= QUADRILATERAL
 
       def initialize(graphics)
         @graphics = graphics
@@ -22,9 +22,9 @@ module Rostrum
       end
 
       def paint(marks)
-        blots = marks.values.flatten
-        painting = -> { draw(blots) }
-        Stencil.simple?(blots) ? painting.call : through(marks, &painting)
+        polygons = marks.values.flatten(1)
+        painting = -> { draw(polygons) }
+        Stencil.simple?(polygons) ? painting.call : through(marks, &painting)
       end
 
       private def buffer(width, height) = @buffers[[width, height]] ||= @graphics.const_get(:Canvas).new(width, height, msaa: Sheet::SAMPLES, format: :stencil8)
@@ -41,13 +41,13 @@ module Rostrum
 
       private def mark(marks)
         @graphics.color_mask = [false] * 4
-        marks.each do |action, blots|
+        marks.each do |action, polygons|
           @graphics.stencil_state = [action, :always, 1]
-          draw(blots)
+          draw(polygons)
         end
       end
 
-      private def draw(blots) = blots.each { @graphics.polygon(:fill, it.points) }
+      private def draw(polygons) = polygons.each { @graphics.polygon(:fill, it) }
     end
   end
 end

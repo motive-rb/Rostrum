@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A straight line between two corners of an outline.
+    class Side < Data
+      # The sides from each of +corners+ to the next.
+      def self.along: (Array[Way] corners) -> Array[Side]
+
+      # The side between two corners.
+      def self.new: (Way from, Way to) -> instance
+
+      def initialize: (from: Way, to: Way) -> void
+
+      # Where it starts.
+      attr_reader from: Way
+
+      # Where it ends.
+      attr_reader to: Way
+    end
+  end
+end

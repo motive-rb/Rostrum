@@ -25,6 +25,8 @@ module Rostrum
       # What a stencil paints it by.
       def marks: () -> marks
 
+      private def counted: () -> Hash[Symbol, Array[Fan]]
+
       private def fans: () -> Array[Fan]
 
       private def count: () -> Hash[turn, Symbol]

@@ -11,15 +11,15 @@ module Rostrum
         @look = look
       end
 
-      def paint(inside)
-        fill(inside) if @look.fills?
-        stroke(inside.outlines) if @look.strokes?
+      def paint(outlines, rule)
+        fill(Inside.new(outlines, rule)) if @look.fills?
+        stroke(outlines) if @look.strokes?
       end
 
       private def fill(inside)
         color = @look.fill #: Rostrum::Color
         @pen.ink(color)
-        @pen.fill(inside.marks)
+        @pen.paint(inside.marks)
       end
 
       private def stroke(outlines)

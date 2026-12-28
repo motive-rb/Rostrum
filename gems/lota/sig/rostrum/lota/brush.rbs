@@ -8,8 +8,8 @@ module Rostrum
       # A brush in +look+.
       def initialize: (Pen pen, Rostrum::Look look) -> void
 
-      # Fills +inside+, and outlines it.
-      def paint: (Inside inside) -> void
+      # Fills what is inside +outlines+ by +rule+, and draws a line along them.
+      def paint: (Array[Array[Way]] outlines, Symbol rule) -> void
 
       private def fill: (Inside inside) -> void
 

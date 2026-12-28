@@ -5,4 +5,4 @@
 
 require "rostrum"
 require_relative "lota/tracking"
-%w[polygons curve pictures way slant transforms triangle fan inside stencil pen typeface face placing cast shelf cel easel blur umbra layer words brush studio painter sheet camera].each { require_relative "lota/#{it}" }
+%w[polygons curve pictures way slant transforms side triangle fan inside stencil pen typeface face placing cast shelf cel easel blur umbra layer words brush studio painter sheet camera].each { require_relative "lota/#{it}" }

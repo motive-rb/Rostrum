@@ -6,8 +6,8 @@ module Rostrum
     # Triangles of one outline, side by side, that all go the same way round.
     # LÖVE fills a polygon as such a fan, so it draws one in a single call.
     class Fan < Data
-      # The fans that make up +outline+.
-      def self.each_of: (Array[Way] outline) -> Array[Fan]
+      # The fans that make up the outline of +corners+.
+      def self.each_of: (Array[Way] corners) -> Array[Fan]
 
       # A fan of +triangles+, which go round by +turn+.
       def self.new: (turn turn, Array[Triangle] triangles) -> instance

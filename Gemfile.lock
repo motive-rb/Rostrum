@@ -25,14 +25,14 @@ GIT
 PATH
   remote: gems/asobi
   specs:
-    rostrum-asobi (0.3.1)
+    rostrum-asobi (0.3.2)
       asobi (~> 0.5.1)
       rostrum (~> 0.1)
 
 PATH
   remote: gems/core_graphics
   specs:
-    rostrum-core_graphics (0.2.4)
+    rostrum-core_graphics (0.2.5)
       rostrum (~> 0.2, >= 0.2.3)
 
 PATH
@@ -320,8 +320,8 @@ CHECKSUMS
   regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
   rostrum (0.2.13)
-  rostrum-asobi (0.3.1)
-  rostrum-core_graphics (0.2.4)
+  rostrum-asobi (0.3.2)
+  rostrum-core_graphics (0.2.5)
   rostrum-lota (0.2.5)
   rostrum-projector (0.1.5)
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684

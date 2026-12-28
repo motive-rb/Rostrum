@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-28
+
 ### Changed
 
 - `Rostrum::Asobi::Camera#shoot` asks for each picture as it shoots it, where it asked for a minute's pictures at a time, and gives a picture the same pixels whatever it shot before. Along the edges of shapes, a few pixels are a shade lighter or darker than they were.
@@ -57,7 +59,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.2.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.2.2...HEAD
+[0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.2.0
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.1.2

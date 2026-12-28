@@ -12,15 +12,17 @@ module Rostrum
 
     def initialize(output:, fps:, sound: nil) = super
 
-    def command(frame) = [*output.ffmpeg, *QUIET, *frames(frame), *score, *output.options, output.path]
+    def command(frame) = [*output.ffmpeg, *arguments(frame)]
 
-    def open(frame) = IO.popen(command(frame), "wb")
+    def open(frame) = Ffmpeg.new(output.ffmpeg).pipe(arguments(frame))
 
     def close(pipe)
       pipe.close
       status = Process.last_status #: Process::Status
       raise IOError, "ffmpeg couldn't write #{output.path}: #{status}" unless status.success?
     end
+
+    private def arguments(frame) = [*QUIET, *frames(frame), *score, *output.options, output.path]
 
     private def frames(frame) = [*Encoder.input(frame), "-framerate", fps.to_s, "-i", "pipe:0"]
 

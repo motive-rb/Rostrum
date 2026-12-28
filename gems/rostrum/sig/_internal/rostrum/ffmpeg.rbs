@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # ffmpeg, as the command that runs it. Whatever starts it here raises the same
+  # IOError, which says where to get ffmpeg, when the command can't be run.
+  class Ffmpeg < Data
+    # The ffmpeg that +command+ runs, a command and any arguments before
+    # ffmpeg's own.
+    def self.new: (Array[String] command) -> instance
+
+    attr_reader command: Array[String]
+
+    # Raises IOError unless it can be run, by running it with <tt>-version</tt>.
+    def check: () -> void
+
+    # Starts it with +arguments+, and answers the pipe to its standard input.
+    def pipe: (Array[String] arguments) -> IO
+
+    private def running: [T] () { () -> T } -> T
+
+    # The message for a command that can't be run.
+    private def absence: () -> String
+  end
+end

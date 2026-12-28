@@ -9,15 +9,17 @@ module Rostrum
     def initialize: (Encoder encoder) -> void
 
     # Has +camera+ shoot every frame of +film+, writes each as it comes,
-    # and waits for ffmpeg to finish.
+    # and waits for ffmpeg to finish. Raises IOError as #<< does.
     def record: (Film film, _Camera camera) -> void
 
-    # Writes +frame+ alone, and waits for ffmpeg to finish.
+    # Writes +frame+ alone, and waits for ffmpeg to finish. Raises IOError as
+    # #<< does.
     def close_after: (Frame frame) -> void
 
     # Writes +frame+'s bytes to ffmpeg, starting it at the first frame. Raises
-    # IOError when ffmpeg has stopped, as it does at once when it can't write
-    # the output.
+    # IOError when ffmpeg can't be run, with Print#check_ffmpeg's message, and
+    # when ffmpeg has stopped, as it does at once when it can't write the
+    # output.
     def <<: (Frame frame) -> Integer
 
     # Waits for ffmpeg to finish; raises IOError when it fails, and

@@ -3,6 +3,9 @@
 
 module Rostrum
   class Encoder
+    # ffmpeg's arguments for writing the output from frames like +frame+.
+    private def arguments: (Frame frame) -> Array[String]
+
     private def frames: (Frame frame) -> Array[String]
 
     private def score: () -> Array[String]

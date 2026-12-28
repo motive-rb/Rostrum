@@ -33,7 +33,8 @@ module Rostrum
     def command: (Frame frame) -> Array[String]
 
     # Starts ffmpeg for frames like +frame+, and answers the pipe to
-    # write each frame's bytes to.
+    # write each frame's bytes to. Raises IOError, with Print#check_ffmpeg's
+    # message, when ffmpeg can't be run.
     def open: (Frame frame) -> IO
 
     # Closes +pipe+, which waits for ffmpeg to finish; raises IOError when

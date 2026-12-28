@@ -87,6 +87,15 @@ class PrintTest < Minitest::Test
 
   def test_a_video_without_an_extension_gets_a_wave_file_beside_it = assert_equal "out/film.wav", Print.new(path: "out/film").wave
 
+  def test_without_ffmpeg_an_encoder_and_a_recording_raise_what_a_print_does
+    command = File.join(__dir__, "no", "ffmpeg")
+    encoder = Encoder.new(output: Print.new(path: "film.mp4", ffmpeg: [command]), fps: 60)
+    frame = Frame.new(1, 1, :rgba, "\xFF\0\0\xFF".b)
+    ways = [-> { encoder.open(frame) }, -> { Recording.new(encoder) << frame }, -> { Recording.new(encoder).close_after(frame) }, -> { Recording.new(encoder).record(film, Plain.new(:rgba)) }]
+
+    assert_equal ["Writing a video takes ffmpeg, and #{command} can't be run. Install ffmpeg from https://ffmpeg.org, or give the path of the one you have."] * 4, ways.map { assert_raises(IOError, &it).message }
+  end
+
   private def ffmpeg(folder, film, camera: Plain.new(:rgba))
     Print.new(path: File.join(folder, "film.mp4"), ffmpeg: FFMPEG).make(film, camera)
     JSON.parse(File.read(File.join(folder, "film.mp4")))
@@ -155,6 +164,15 @@ class StillTest < Minitest::Test
     Film.new(seconds: 9.0, stage: Stage.new(1, 1, Color::BLACK), scene: Data.define { def at(time) = time }.new).still(camera, 4.5)
 
     assert_equal [4.5], camera.shot
+  end
+
+  def test_without_ffmpeg_on_the_path_a_still_says_where_to_get_it = Dir.mktmpdir("rostrum-") do |folder|
+    before, ENV["PATH"] = ENV.fetch("PATH"), ""
+    error = assert_raises(IOError) { Still.new(path: File.join(folder, "still.png")).make(Frame.new(1, 1, :rgba, "\xFF\0\0\xFF".b)) }
+
+    assert_equal ["Writing a video takes ffmpeg, and there's no ffmpeg on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.", []], [error.message, Dir.children(folder)]
+  ensure
+    ENV["PATH"] = before
   end
 
   def test_a_still_goes_to_ffmpeg_as_one_frame = Dir.mktmpdir("rostrum-") do |folder|

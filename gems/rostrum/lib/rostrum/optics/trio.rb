@@ -15,12 +15,16 @@ module Rostrum
 
       def map = Trio.new(yield(first), yield(second), yield(third))
 
+      def cut(most) = map { [it, most].min }
+
       def sum(weights) = weights.call(first, second, third)
 
       def mix(other, amount)
         pairs = to_a.zip(other.to_a) #: Array[[Float, Float]]
         Trio.of(pairs.map { |from, to| Weights.part(from, to, amount) })
       end
+
+      def max = [first, second, third].max
 
       def to_a = [first, second, third]
     end

@@ -20,7 +20,13 @@ module Rostrum
 
       def mix(other, amount) = Seen.new(cones.mix(other.cones, amount))
 
-      private def gray = Seen.new(Trio.all(cones.sum(LIGHTNESS)))
+      def lightness = cones.sum(LIGHTNESS)
+
+      def lack = 1.0 - lightness
+
+      def whiter(share) = Seen.new(cones.map { Weights.part(it, 1.0, share) })
+
+      private def gray = Seen.new(Trio.all(lightness))
 
       private def cubes = cones.map { it * it * it }
     end

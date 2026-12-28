@@ -24,15 +24,15 @@ module Sight
 
   def assert_same_hue(one, other, delta) = assert_in_delta 0.0, ((hue(one).first - hue(other).first + 180) % 360) - 180, delta
 
-  def luminance(light) = (0.2126 * light[0]) + (0.7152 * light[1]) + (0.0722 * light[2])
+  def lightness(light) = oklab(light).first
 end
 
 class LightTest < Minitest::Test
   include Rostrum
   include Sight
 
-  # Half a level of the brightest of green, which rounding can take away.
-  ROUNDING = 0.0045
+  # How much lightness rounding each amount to a whole level can add or take away.
+  ROUNDING = 0.002
 
   def test_every_level_survives_the_trip = (0..255).each { |level| assert_equal Color.new(level, 255 - level, level), Color.of_light(*Color.new(level, 255 - level, level).light) }
 
@@ -66,7 +66,7 @@ class LightTest < Minitest::Test
     assert_refused("Color.of_light's blue takes a finite number, not NaN") { Color.of_light(0, 0, Float::NAN) }
   end
 
-  BRIGHT = { "red" => [1.0, 0.0, 0.0], "green" => [0.0, 1.0, 0.0], "blue" => [0.0, 0.0, 1.0], "yellow" => [1.0, 1.0, 0.0], "orange" => [1.0, 0.2, 0.0], "sky" => [0.1, 0.4, 1.0], "rose" => [1.0, 0.1, 0.3] }.freeze
+  BRIGHT = { "red" => [1.0, 0.0, 0.0], "green" => [0.0, 1.0, 0.0], "blue" => [0.0, 0.0, 1.0], "yellow" => [1.0, 1.0, 0.0], "orange" => [1.0, 0.2, 0.0], "sky" => [0.1, 0.4, 1.0], "rose" => [1.0, 0.1, 0.3], "candlelight" => [1.0, 0.45, 0.12] }.freeze
 
   BRIGHT.each do |name, light|
     define_method(:"test_#{name}_thats_too_bright_keeps_its_hue_and_its_strongest_level") do
@@ -78,29 +78,60 @@ class LightTest < Minitest::Test
       end
     end
 
-    define_method(:"test_#{name}_thats_too_bright_lacks_less_of_whites_luminance_the_brighter_it_is") do
-      [1.1, 1.5, 2, 3, 10].each do |times|
+    define_method(:"test_#{name}_thats_too_bright_is_as_light_as_its_amounts_cut_off_at_1_and_then_nearer_to_white") do
+      [1.1, 1.5, 2, 3, 9, 25].each do |times|
         amounts = light.map { it * times }
-        lack = (1 - luminance(amounts.map { it.clamp(0.0, 1.0) })) / times
+        below_white = (1 - lightness(amounts.map { it.clamp(0.0, 1.0) })) * 8 / (7 + times)
 
-        assert_in_delta 1 - lack, luminance(Color.of_light(*amounts).light), ROUNDING
+        assert_in_delta 1 - below_white, lightness(Color.of_light(*amounts).light), ROUNDING
       end
     end
+
+    define_method(:"test_#{name}_is_nearer_to_white_the_brighter_it_is") do
+      colorful = [1, 1.5, 2, 4, 8, 100].map { |times| hue(Color.of_light(*light.map { it * times }).light).last }
+
+      assert_equal colorful.sort.reverse, colorful
+      assert_operator colorful.last, :<, 0.1 * colorful.first
+    end
+  end
+
+  def test_candlelight_thats_too_bright_still_shows_its_color
+    colorful = [1, 1.5, 2].map { |times| hue(Color.of_light(*BRIGHT.fetch("candlelight").map { it * times }).light).last }
+
+    assert_operator colorful[1], :>=, 0.5 * colorful[0]
+    assert_operator colorful[2], :>=, 0.2 * colorful[0]
   end
 
   def test_a_little_too_bright_is_a_little_whiter = [Color.of_light(1, 0.5, 0), Color.of_light(1.001, 0.5, 0)].map { it.to_h.values }.transpose.each { |shown, brighter| assert_in_delta shown, brighter, 5 }
 
   def test_white_light_is_white_however_bright = assert_equal [Color.new(255, 255, 255)] * 3, [Color.of_light(1.5, 1.5, 1.5), Color.of_light(1e300, 1e300, 1e300), Color.of_light(1e9, 0, 0)]
 
-  def test_more_light_never_looks_darker
-    random = Random.new(33)
+  def test_another_lamp_never_makes_a_place_look_darker
+    random = Random.new(42)
     1000.times do
       less = Array.new(3) { random.rand(3.0) }
-      more = less.map { it + (random.rand * random.rand(2)) }
-      darker, lighter = [less, more].map { luminance(Color.of_light(*it).light) }
-
-      assert_operator lighter, :>=, darker - (2 * ROUNDING), "#{less} and then #{more}"
+      assert_no_darker less, less.map { it + (random.rand * random.rand(2)) }
     end
+  end
+
+  # Where a rule that goes by luminance darkens a place the most: the lamp that is
+  # added has another hue, and colors of the same luminance aren't all as light.
+  def test_a_lamp_of_another_hue_never_makes_a_place_look_darker
+    assert_no_darker [0.124, 1.575, 1.576], [0.124, 1.575, 2.359]
+    assert_no_darker [2.635, 2.636, 0], [3.556, 2.636, 0]
+    assert_no_darker [0.994, 1.001, 1.001], [0.994, 1.001, 1.97]
+  end
+
+  def test_turning_a_lamp_up_never_makes_a_place_look_darker
+    lamps = BRIGHT.values.map { |light| (1..60).map { |tenths| light.map { it * tenths / 10 } } }
+
+    lamps.each { |steps| steps.each_cons(2) { |less, more| assert_no_darker less, more } }
+  end
+
+  private def assert_no_darker(less, more)
+    darker, lighter = [less, more].map { lightness(Color.of_light(*it).light) }
+
+    assert_operator lighter, :>=, darker - (2 * ROUNDING), "#{less} and then #{more}"
   end
 
   private def srgb(value) = (value <= 0.04045) ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
@@ -165,7 +196,7 @@ class MixTest < Minitest::Test
   def test_a_mix_is_the_same_on_every_system
     mixes = (0..255).step(15).flat_map { |level| [Color.new(level, 90, 255 - level).mix(Color.new(200, level, 30), 0.3), Color.of_light(level / 50.0, 0.7, 0.1)] }
 
-    assert_equal "ee912b137cf5c471d1ee1ab5fc801ed840c98b43b7454ce8cf2a8912c7319870", Digest::SHA256.hexdigest(mixes.flat_map { it.to_h.values }.pack("E*"))
+    assert_equal "2f748c7a2dbba7299138178980ab2b2d4b12ea76b9b122b4b9985ab3f0024e93", Digest::SHA256.hexdigest(mixes.flat_map { it.to_h.values }.pack("E*"))
   end
 
   # The C library of each system can answer a cube root that differs in its last

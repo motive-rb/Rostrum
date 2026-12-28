@@ -8,7 +8,7 @@ module Rostrum
     SLOTS = { red: Slot.count, green: Slot.count, blue: Slot.count, alpha: Slot.number }.freeze
     private_constant :SLOTS
 
-    def self.of_light(red, green, blue) = Optics::Glare.handed(red, green, blue).shown.color(1.0)
+    def self.of_light(red, green, blue) = Optics::Glare.new(Optics::Amounts.light(red, green, blue)).shown.color(1.0)
 
     def initialize(red:, green:, blue:, alpha: 1.0) = super
 

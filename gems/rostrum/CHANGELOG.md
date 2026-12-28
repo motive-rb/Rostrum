@@ -7,6 +7,11 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Changed
+
+- `Rostrum::Color.of_light` keeps more of the color of light that is too bright to show. Candlelight at twice as bright as can be shown is 255, 238, 221, where it was 255, 247, 238, and very bright light still turns white. More light never looks darker, and light that can be shown comes out as before.
+- `Rostrum::Color.of_light` takes less than a third as long as it did for light that is too bright to show, and `Rostrum::Color#mix` about two thirds as long.
+
 ## [0.2.11] - 2026-12-28
 
 ### Added

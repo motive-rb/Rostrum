@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # The amounts of light that someone hands to Color.of_light.
+    module Amounts
+      # The slot of an amount of light.
+      SLOT: Slot
+
+      # The light of the three amounts, where one below 0 is none. Raises ArgumentError
+      # for what isn't a finite number.
+      def self?.light: (untyped red, untyped green, untyped blue) -> Light
+
+      # The amount +given+ for +name+, or none when it is below 0.
+      def self?.kept: (String name, untyped given) -> Float
+    end
+  end
+end

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # The way from a color to white, as people see it, searched for the light that has a
+    # lightness once its largest amount is brought to 1. All of the way has the hue of
+    # the color.
+    class Fade < Data
+      # The way to white from +from+, searched for the lightness +goal+.
+      def self.new: (Seen from, Float goal) -> instance
+
+      def initialize: (Seen from, Float goal) -> void
+
+      # Where it starts. Even white lacks a trace of lightness, by the rounding of
+      # Oklab's numbers, so there is always some way to go.
+      attr_reader from: Seen
+
+      # The lightness to find.
+      attr_reader goal: Float
+
+      # The light found, before its largest amount is brought to 1. How far on the way
+      # it is depends on its largest amount, which depends on how far it is, so each
+      # try goes by the largest amount of the one before. The tries close in, because
+      # the lightness only rises on the way.
+      def light: () -> Light
+
+      # The light found, tried again from +light+ on until two tries agree.
+      private def settled: (Light light) -> Light
+
+      # The light on the way that has the lightness if its largest amount is +peak+.
+      private def faded: (Float peak) -> Light
+
+      # The lightness that comes to the one to find once a largest amount of +peak+ is
+      # brought to 1, which divides the lightness by the cube root of +peak+.
+      private def dimmed: (Float peak) -> Float
+
+      # How far on the way +lightness+ is.
+      private def share: (Float lightness) -> Float
+    end
+  end
+end

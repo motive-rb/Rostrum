@@ -6,7 +6,6 @@
 module Rostrum
   module Optics
     class Light < Data.define(:amounts)
-      LUMINANCE = Weights.sum(0.2126, 0.7152, 0.0722)
       TRACE = 1e-5
 
       def self.of(color) = of_levels(color.red, color.green, color.blue)
@@ -18,13 +17,11 @@ module Rostrum
         Color.new(red, green, blue, alpha)
       end
 
-      def lack = 1.0 - amounts.sum(LUMINANCE)
+      def peak = amounts.max
 
-      def peak = amounts.to_a.max
+      def full = peak.then { |most| Light.new(amounts.map { it / most }) }
 
-      def cut = Light.new(amounts.map { it.clamp(0.0, 1.0) })
-
-      def full = Light.new(amounts.map { it / peak })
+      def as_bright?(other) = (peak - other.peak).abs < TRACE
 
       def shows? = amounts.to_a.all? { it.between?(-TRACE, 1.0 + TRACE) }
 

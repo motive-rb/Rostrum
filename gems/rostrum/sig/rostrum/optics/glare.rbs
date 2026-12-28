@@ -5,48 +5,41 @@ module Rostrum
   module Optics
     # Light that may be too bright to show, and what is shown for it.
     class Glare < Data
-      # White, as people see it.
-      WHITE: Seen
-
-      # The slot of an amount of light.
-      AMOUNT: Slot
+      # How slowly light turns white as it gets brighter: #share is a half once the
+      # largest amount is this much and 2 more. With less, candlelight that is a
+      # little too bright would lose more of its color. With more, red light would
+      # have to be brighter still to look white.
+      REACH: Float
 
       # What +light+ comes to on a screen.
-      def self.of: (Light light) -> Glare
+      def self.new: (Light light) -> instance
 
-      # What the light of the three amounts that Color.of_light got comes to,
-      # where one below 0 is none. Raises ArgumentError for what isn't a finite
-      # number.
-      def self.handed: (untyped red, untyped green, untyped blue) -> Glare
-
-      # The amount +given+ for +name+, or none when it is below 0.
-      def self.amount: (String name, untyped given) -> Float
-
-      # +light+, shown so that it lacks +lack+ of white's luminance.
-      def self.new: (Light light, Float lack) -> instance
-
-      def initialize: (Light light, Float lack) -> void
+      def initialize: (Light light) -> void
 
       # The light.
       attr_reader light: Light
-
-      # How much of white's luminance is lacking from what is shown. That is what the
-      # light lacks once its amounts are cut off at 1, divided by its largest amount.
-      # Neither grows when an amount does, so more light never makes it darker.
-      attr_reader lack: Float
 
       # The light itself, when a screen shows it. Otherwise it is as bright as it can
       # be at its hue, and nearer to white by as much as #lack takes.
       def shown: () -> Light
 
-      # The first light on the way to white that lacks no more than #lack, which is
-      # at the light's hue. Dimmed or brightened, it keeps that hue.
       private def eased: () -> Light
 
-      # The way to white from the light at its brightest.
-      private def whiter: () -> Search
+      # How much of white's lightness is lacking from what is shown. Neither what the
+      # light lacks once its amounts are cut off at 1 nor #share grows when an amount
+      # does, so more light never makes it darker. No more than the first can be
+      # lacking, or some light would be darker than less light that can be shown.
+      private def lack: () -> Float
 
-      private def white_enough?: (Light light) -> bool
+      # How the light looks at the brightest that can be shown.
+      private def full: () -> Seen
+
+      # How the light looks once its amounts are cut off at 1.
+      private def cut: () -> Seen
+
+      # How much of what is lacking stays: all of it for light that can just be shown,
+      # and less the brighter it is, so that very bright light is white.
+      private def share: () -> Float
     end
   end
 end

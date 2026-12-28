@@ -44,6 +44,15 @@ module Rostrum
       # The color that looks +amount+ of the way to +other+.
       def mix: (Seen other, Float amount) -> Seen
 
+      # How light it looks, from 0 for black to 1 for white.
+      def lightness: () -> Float
+
+      # How much of white's lightness it lacks.
+      def lack: () -> Float
+
+      # The color that looks +share+ of the way to white, whose cube roots are all 1.
+      def whiter: (Float share) -> Seen
+
       # The gray of the same lightness.
       private def gray: () -> Seen
 

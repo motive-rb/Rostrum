@@ -29,11 +29,17 @@ module Rostrum
       # The trio of what the block makes of each number.
       def map: () { (Float number) -> Float } -> Trio
 
+      # The trio with each number cut off at +most+.
+      def cut: (Float most) -> Trio
+
       # The sum of its numbers, each times one of +weights+.
       def sum: (Weights::sum weights) -> Float
 
       # The trio that is +amount+ of the way to +other+.
       def mix: (Trio other, Float amount) -> Trio
+
+      # The largest of its numbers.
+      def max: () -> Float
 
       # The three numbers in an array.
       def to_a: () -> [Float, Float, Float]

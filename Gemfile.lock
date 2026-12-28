@@ -45,7 +45,7 @@ PATH
   remote: gems/projector
   specs:
     rostrum-projector (0.1.4)
-      rostrum (~> 0.2, >= 0.2.11)
+      rostrum (~> 0.2, >= 0.2.13)
       rostrum-asobi (~> 0.1)
 
 PATH

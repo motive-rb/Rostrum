@@ -38,7 +38,7 @@ class ProjectorTest < Minitest::Test
   def test_a_camera_whose_library_wont_load_exits_1_with_the_reason
     broken = { "metal" => -> { raise LoadError, "cannot load such file -- metal" } }
 
-    assert_equal [1, "The metal camera won't load: cannot load such file -- metal\n"], command("--render", "--camera", "metal", cameras: broken).drop(1)
+    on_path { assert_equal [1, "The metal camera won't load: cannot load such file -- metal\n"], command("--render", "--camera", "metal", cameras: broken).drop(1) }
   end
 
   def test_a_film_cant_add_a_camera_by_a_name_the_projector_has
@@ -90,10 +90,28 @@ class ProjectorTest < Minitest::Test
   end
 
   def test_render_without_ffmpeg_exits_1_with_what_to_install = in_folder do
-    skip "Fails until issue 15 is fixed: https://github.com/motive-rb/Rostrum/issues/15"
     message = "Writing a video takes ffmpeg, and there's no ffmpeg on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.\n"
 
-    on_path({}) { assert_equal [1, message], command("--render", "--camera", "plain", cameras: { "plain" => -> { Camera.new } }).drop(1) }
+    made = 0
+    cameras = { "plain" => -> { (made += 1) && Camera.new } }
+    on_path({}) do
+      [%w[--render --camera plain], %w[--render], %w[--render --from 0 --camera plain]].each { assert_equal [1, message], command(*it, cameras:).drop(1) }
+    end
+
+    assert_equal [0, 0, []], [made, @score.calls, Dir.children(".")]
+  end
+
+  def test_render_from_ruby_raises_without_ffmpeg_before_the_score_is_rendered = in_folder do
+    error = on_path({}) { assert_raises(IOError) { projector.render(Camera.new, as: "lota") } }
+
+    assert_equal [true, 0, []], [error.message.start_with?("Writing a video takes ffmpeg"), @score.calls, Dir.children(".")]
+  end
+
+  def test_a_still_and_a_sheet_need_no_ffmpeg = in_folder do
+    cameras = { "plain" => -> { Camera.new } }
+    on_path({}) { capture_io { [%w[--still 0], %w[--sheet 0,0.02]].each { projector(cameras).run([*it, "--camera", "plain"]) } } }
+
+    assert_equal %w[film-plain-0-0.02.png film-plain-0.png], Dir.children("out").sort
   end
 
   private def projector(cameras = {}) = Rostrum::Projector.new(name: "film", score: @score, cameras:) { film(it) }

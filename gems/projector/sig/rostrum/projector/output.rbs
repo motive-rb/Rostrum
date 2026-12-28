@@ -24,6 +24,10 @@ module Rostrum
       # The path of the score's WAVE file.
       def wave: () -> String
 
+      # Raises IOError, as Rostrum::Print#check_ffmpeg does, when #ffmpeg
+      # can't be run.
+      def check_ffmpeg: () -> void
+
       # Writes +feature+'s score to #wave, and prints its path, unless the
       # file is there.
       def write_once: (Feature feature) -> untyped
@@ -42,9 +46,7 @@ module Rostrum
       # Writes the page of +screening+, and prints its path.
       def save: (Rostrum::Asobi::Screening screening) -> Array[String]
 
-      private def shoot: (Rostrum::Film film, camera camera, String video) -> void
-
-      private def film_print: (String video) -> Rostrum::Print
+      private def press: () -> Press
 
       # Makes the folder, yields the last of +paths+ to write it, and prints
       # each of +paths+.

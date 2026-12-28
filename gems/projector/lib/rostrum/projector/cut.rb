@@ -6,7 +6,10 @@
 module Rostrum
   class Projector
     class Cut < Data.define(:from, :to)
-      def carry_out(booth, camera) = booth.shift(camera).record { Stretch.read(it, Moment.read(it, from), ending(it)) }
+      def carry_out(booth, camera)
+        booth.require_ffmpeg
+        booth.shift(camera).record { Stretch.read(it, Moment.read(it, from), ending(it)) }
+      end
 
       private def ending(film) = to ? Moment.read(film, to) : Moment.new(film, film.seconds)
     end

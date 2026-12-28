@@ -45,13 +45,15 @@ class CutTest < Minitest::Test
     assert_equal [12.0, 12.016667, 12.033333, 12.05], times
   end
 
-  def test_what_the_film_doesnt_have_exits_1_before_the_score_is_rendered = {
+  def test_what_the_film_doesnt_have_exits_1_before_the_score_is_rendered = on_path do
+    {
     %w[--from 14.5] => "There's no moment at 14.5: the film is 14.5 seconds long.",
     %w[--to 14.6] => "There's no moment at 14.6: the film is 14.5 seconds long.",
     %w[--to noon] => "\"noon\" isn't a time in seconds, such as 7 or 7.25: the film is 14.5 seconds long.",
     %w[--from 14 --to 12] => "There's nothing from 14 to 12: --from has to be before --to, and the film is 14.5 seconds long.",
     %w[--from 12 --to 12] => "There's nothing from 12 to 12: --from has to be before --to, and the film is 14.5 seconds long.",
-  }.each { |flags, message| assert_equal [message, 0], [refusal("--render", *flags), @score.calls] }
+    }.each { |flags, message| assert_equal [message, 0], [refusal("--render", *flags), @score.calls] }
+  end
 
   def test_from_and_to_go_with_render = [%w[--from 12], %w[--to 12], %w[--still 7 --to 12]].each do |flags|
     assert_equal "--from and --to keep --render to a stretch of the film, so they go with --render.", refusal(*flags)

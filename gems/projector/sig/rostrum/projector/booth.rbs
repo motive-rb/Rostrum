@@ -24,13 +24,19 @@ module Rostrum
       def show: () -> untyped
 
       # Writes the score's WAVE file and the video of the camera named
-      # +name+, and the page, for the asobi camera.
+      # +name+, and the page, for the asobi camera. Refuses first, as
+      # #require_ffmpeg does, before the camera is made.
       def shoot: (String name) -> void
+
+      # Raises Refusal when ffmpeg, which writes videos, can't be run.
+      def require_ffmpeg: () -> void
 
       # A shift of the camera named +name+.
       def shift: (String name) -> Shift
 
       # Writes the score's WAVE file, and NAME-AS.mp4, shot by +camera+.
+      # Raises IOError, before the score is rendered, when ffmpeg can't be
+      # run.
       def render: (camera camera, as: String) -> Rostrum::Film
 
       # Writes the score's WAVE file, NAME.mp4, shot by the asobi camera, and

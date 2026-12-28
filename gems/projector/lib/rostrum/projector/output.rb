@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "names"
+require_relative "press"
 
 module Rostrum
   class Projector
@@ -14,19 +15,22 @@ module Rostrum
 
       def wave = names.wave
 
+      def check_ffmpeg = press.check(names.video(nil))
+
       def write_once(feature) = File.exist?(wave) || write(feature.wave)
 
       def write(score) = written(wave) { File.binwrite(it, score.encoded) }
 
-      def record(film, camera, name) = film.tap { written(wave, names.video(name)) { shoot(film, camera, it) } }
+      def record(film, camera, name)
+        written(wave, names.video(name)) { press.shoot(film, camera, it) }
+        film
+      end
 
       def keep(bytes, camera) = written(names.picture(camera)) { File.binwrite(it, bytes) }
 
       def save(screening) = written(names.page) { screening.save(it) }
 
-      private def shoot(film, camera, video) = film_print(video).make(film, Meter.around(camera, film, video))
-
-      private def film_print(video) = Rostrum::Print.new(path: video, wave:, ffmpeg:)
+      private def press = Press.new(ffmpeg:, wave:)
 
       private def written(*paths)
         names.make_folder

@@ -62,13 +62,17 @@ module Rostrum
     #
     # Exits 1 with a message on standard error for a flag, a camera, or an
     # argument it doesn't know, for flags that don't go together, for a time that the
-    # film doesn't have, for a camera whose library won't load, and when it can't
-    # find Chrome for the +asobi+ camera.
+    # film doesn't have, for a camera whose library won't load, when it can't
+    # find Chrome for the +asobi+ camera, and, with --render, when it can't run
+    # ffmpeg. It looks for ffmpeg before it renders the score, makes a camera, or
+    # writes a file. Nothing but --render needs ffmpeg.
     def run: (Array[String] arguments) -> void
 
     # Writes the score's WAVE file and the video NAME-AS.mp4, shot by
     # +camera+, to the folder +output+ (+out+ unless given), and prints their
-    # paths, for a program, such as a Lota game, that has its own camera.
+    # paths, for a program, such as a Lota game, that has its own camera. Raises
+    # IOError, before the score is rendered or a file is written, when ffmpeg
+    # can't be run, so that the program can rescue it and carry on.
     def render: (camera camera, as: String, ?output: String) -> void
 
     # Prints the help, and exits 0.

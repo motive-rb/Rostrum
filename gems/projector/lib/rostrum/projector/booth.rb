@@ -11,11 +11,23 @@ module Rostrum
         screening(preview).show
       end
 
-      def shoot(name) = (name == "asobi") ? print_with_page : render(lineup.camera(name), as: name)
+      def shoot(name)
+        require_ffmpeg
+        (name == "asobi") ? print_with_page : take(lineup.camera(name), name)
+      end
+
+      def require_ffmpeg
+        output.check_ffmpeg
+      rescue IOError => error
+        raise Refusal, error.message
+      end
 
       def shift(name) = Shift.new(feature:, output:, camera: lineup.camera(name), tag: (name unless name == "asobi"))
 
-      def render(camera, as:) = take(camera, as)
+      def render(camera, as:)
+        output.check_ffmpeg
+        take(camera, as)
+      end
 
       def print_with_page = output.save(screening(take(asobi)))
 

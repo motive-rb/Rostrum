@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # What makes a film's videos, with ffmpeg.
+    class Press < Data
+      # A press that runs ffmpeg as +ffmpeg+, and writes each film's score to
+      # the WAVE file +wave+.
+      def self.new: (ffmpeg: Array[String], wave: String) -> instance
+
+      def initialize: (ffmpeg: Array[String], wave: String) -> void
+
+      # The command that runs ffmpeg.
+      attr_reader ffmpeg: Array[String]
+
+      # Where the score goes.
+      attr_reader wave: String
+
+      # Raises IOError, as Rostrum::Print#check_ffmpeg does, when ffmpeg can't
+      # be run to write +video+.
+      def check: (String video) -> void
+
+      # Writes +film+'s score to #wave and the video to +video+, shot by
+      # +camera+, with the count of frames on standard error when that's a
+      # terminal.
+      def shoot: (Rostrum::Film film, camera camera, String video) -> void
+
+      private def film_print: (String video) -> Rostrum::Print
+    end
+  end
+end

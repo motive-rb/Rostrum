@@ -7,6 +7,14 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Changed
+
+- The gem needs `rostrum` 0.2.13 or a later 0.2.
+
+### Fixed
+
+- Without ffmpeg, `--render` says what to install and exits 1, before it renders the score, starts a camera, or writes a file. It ended with a backtrace after the camera had started drawing. `Projector#render` raises `IOError` with the same message.
+
 ## [0.1.4] - 2026-12-28
 
 ### Added

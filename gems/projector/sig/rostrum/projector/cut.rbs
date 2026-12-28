@@ -18,7 +18,8 @@ module Rostrum
       attr_reader to: String?
 
       # Writes them from +booth+, shot by the camera named +camera+. Raises Refusal
-      # when the film doesn't have the part.
+      # when ffmpeg can't be run, before the camera is made, and when the film
+      # doesn't have the part.
       def carry_out: (Booth booth, String camera) -> void
 
       private def ending: (Rostrum::Film film) -> Moment

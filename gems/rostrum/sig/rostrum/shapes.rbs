@@ -63,9 +63,13 @@ module Rostrum
   # Outlines made of lines and curves. Where outlines overlap, the fill
   # rule says what is inside: <tt>:nonzero</tt> or <tt>:evenodd</tt>, as
   # in SVG.
+  #
+  # The first command is a move, as in SVG's path data. A path without commands
+  # draws nothing.
   class Path < Data
     # A path of +commands+, filled by +fill_rule+ (<tt>:nonzero</tt>
-    # unless given).
+    # unless given). Raises ArgumentError for a command that isn't one of the
+    # four, and for commands that don't start with a move.
     def self.new: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> instance
 
     def initialize: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> void

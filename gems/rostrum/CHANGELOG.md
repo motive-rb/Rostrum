@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** `Rostrum::Path` raises `ArgumentError` for commands that don't start with a `[:move, x, y]`, and so does `Rostrum::Path.of`. An empty path still draws nothing.
+
 ## [0.3.2] - 2026-12-28
 
 ### Fixed

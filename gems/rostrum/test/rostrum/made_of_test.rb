@@ -19,7 +19,7 @@ class MadeOfTest < Minitest::Test
   # Each value a picture is made of, with what makes one that fits.
   FITTING = {
     Rect => { x: 0.0, y: 0.0, width: 1.0, height: 1.0 },
-    Path => { commands: [[:close]], fill_rule: :evenodd },
+    Path => { commands: [[:move, 0, 0]], fill_rule: :evenodd },
     Words => { text: "$", font: FONT, x: 0.0, y: 0.0 },
     Image => { png: "png", x: 0.0, y: 0.0, width: 1.0, height: 1.0 },
     Placed => { matrix: Matrix.translation(1.0, 1.0), picture: SQUARE },
@@ -85,6 +85,11 @@ class MadeOfTest < Minitest::Test
   def test_a_path_takes_its_four_steps_alone
     assert_refused("command 1 is [:quad, 1, 2, 3, 4]") { Path.new(commands: [[:move, 0, 0], [:quad, 1, 2, 3, 4]]) }
     assert_refused("Path's fill_rule takes :nonzero or :evenodd, not :winding") { Path.new(commands: [], fill_rule: :winding) }
+  end
+
+  def test_a_path_starts_with_a_move
+    assert_refused("A path starts with [:move, x, y], and this one starts with [:line, 1, 1]") { Path.new(commands: [[:line, 1, 1], [:line, 5, 5]]) }
+    assert_refused("this one starts with [:close]") { Path.of(Shape.new([[:close]])) }
   end
 
   def test_a_copy_with_a_stranger_is_refused_too = assert_refused("Rect's x takes a real number") { SQUARE.with(x: nil) }

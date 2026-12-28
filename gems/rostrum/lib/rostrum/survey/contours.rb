@@ -10,7 +10,7 @@ module Rostrum
 
       def initialize
         @contours = [] #: Array[Array[Curve]]
-        @start = @at = nil
+        @start = @at = Complex(0)
       end
 
       def move(start)
@@ -20,7 +20,6 @@ module Rostrum
       end
 
       def line(*points)
-        move(points.first) unless @at
         @contours.last << Curve.new([@at, *points])
         @at = points.last
       end
@@ -28,8 +27,6 @@ module Rostrum
       def cubic(*points) = line(*points)
 
       def close
-        return unless @start
-
         line(@start)
         move(@start)
       end

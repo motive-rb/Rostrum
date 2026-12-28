@@ -14,8 +14,7 @@ module Rostrum
       # Starts an outline at +start+.
       def move: (Complex start) -> void
 
-      # Goes on to the last of +points+, curved by those before it. A path that
-      # doesn't start with a move starts at the first of them.
+      # Goes on to the last of +points+, curved by those before it.
       def line: (*Complex points) -> void
 
       # Goes on as #line does.

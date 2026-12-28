@@ -58,8 +58,6 @@ class BoundsTest < Minitest::Test
 
   def test_a_line_goes_on_from_where_an_outline_was_closed = assert_reaches [-2, -2, 34, 14], Styled.new(LINE, Path.new(commands: [[:move, 0, 0], [:line, 10, 0], [:line, 10, 10], [:close], [:line, 30, 0]]))
 
-  def test_a_path_that_starts_without_a_move_starts_at_its_first_point = assert_reaches [5, 5, 10, 10], Path.new(commands: [[:line, 5, 5], [:line, 15, 5], [:line, 15, 15]])
-
   {
     "an_empty_group" => NOTHING,
     "no_paint" => Styled.new(Look.new(fill: :none), SQUARE),
@@ -68,7 +66,6 @@ class BoundsTest < Minitest::Test
     "no_opacity" => Styled.new(Look.new(opacity: 0), SQUARE),
     "a_matrix_that_flattens" => Placed.new(Matrix.rotation(30) * Matrix.new(1, 0, 0, 0, 0, 0), Styled.new(LINE, SQUARE)),
     "the_inside_of_a_straight_line" => Path.new(commands: [[:move, 0.1, 0.1], [:line, 0.7, 0.3], [:line, 1.3, 0.5]]),
-    "a_path_that_only_closes" => Styled.new(LINE, Path.new(commands: [[:close]])),
     "a_rectangle_of_no_width" => Rect.new(10, 10, 0, 50),
     "an_empty_path" => Styled.new(LINE, Path.new(commands: [])),
     "an_image_of_no_height" => Image.new(png: "png", x: 0, y: 0, width: 10, height: 0),

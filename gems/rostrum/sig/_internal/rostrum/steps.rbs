@@ -4,7 +4,8 @@
 module Rostrum
   # A path's commands, each read as a step.
   module Steps
-    # +commands+ as a path keeps them, when each is a step of a path.
+    # +commands+ as a path keeps them, when each is a step of a path and the
+    # first is a move.
     def self?.keep: (untyped commands) -> untyped
 
     # +commands+, when each is a step of a path. Raises ArgumentError for
@@ -13,5 +14,12 @@ module Rostrum
 
     # Raises ArgumentError when +command+, the one at +index+, isn't a step.
     def self?.check: (untyped command, Integer index) -> bool
+
+    # +commands+, when they start with a move or there are none. Raises
+    # ArgumentError otherwise.
+    def self?.started: (Array[untyped] commands) -> Array[untyped]
+
+    # Raises ArgumentError when +command+, the first, isn't a move.
+    def self?.check_opening: (Array[untyped] command) -> bool
   end
 end

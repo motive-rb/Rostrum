@@ -80,6 +80,8 @@ class CameraTest < Minitest::Test
     assert_equal [:CGContextConcatCTM, [:CGAffineTransform, 1.0, 0.0, 0.0, -1.0, 85.0, 53.5]], words[1]
   end
 
+  def test_a_canvas_says_how_much_its_matrix_stretches = assert_in_delta 2.0, Rostrum::CoreGraphics::Canvas.new(@step, :context).scale
+
   def test_filled_words_are_drawn_filled_from_their_own_origin
     expected = [[:CGContextSetRGBFillColor, 0.0, 0.0, 0.0, 1.0], [:CGContextSetTextDrawingMode, 0], [:CGContextSetTextPosition, 0.0, 0.0]]
 

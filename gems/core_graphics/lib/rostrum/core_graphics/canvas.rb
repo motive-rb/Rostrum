@@ -41,6 +41,8 @@ module Rostrum
 
       def upright(left, bottom, &) = under(Rostrum::Matrix.new(1.0, 0.0, 0.0, -1.0, left, bottom), &)
 
+      def scale = matrix.stretch
+
       def matrix = Canvas.matrix(@step.CGContextGetCTM(@context))
 
       def self.matrix(transform) = Rostrum::Matrix.new(a: transform.a, b: transform.b, c: transform.c, d: transform.d, e: transform.tx, f: transform.ty)

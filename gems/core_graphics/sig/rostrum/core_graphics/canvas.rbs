@@ -37,6 +37,9 @@ module Rostrum
       # draws images and Core Text draws type upright.
       def upright: [T] (Float left, Float bottom) { () -> T } -> T
 
+      # How much the current matrix stretches lengths, to pixels.
+      def scale: () -> Float
+
       # The current matrix, to pixels, across and up.
       def matrix: () -> Rostrum::Matrix
 

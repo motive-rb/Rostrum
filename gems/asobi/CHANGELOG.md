@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-28
+
 ### Fixed
 
 - Words move with the shapes beside them as a picture slides up or down, or zooms, in films, on pages, and in the live view. They stood still, and then jumped by up to a pixel. Words at rest look the same where their baseline is on a whole pixel. Between two pixels, they stand where the picture has them, with softer edges; put their baseline on a whole pixel to keep them sharp, with `Rostrum::Metrics#middle`.
@@ -98,7 +100,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.3.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.3.3...HEAD
+[0.3.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.3
 [0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.0

@@ -12,7 +12,7 @@ module Rostrum
 
       def wave = score.call
 
-      def booth(folder, lineup) = Booth.new(feature: self, output: Output.new(folder:, name:), lineup:)
+      def booth(folder, lineup) = Booth.new(feature: self, output: Output.new(names: Names.new(folder:, name:)), lineup:)
     end
   end
 end

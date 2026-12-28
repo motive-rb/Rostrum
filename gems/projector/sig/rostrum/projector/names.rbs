@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Where a film's files go, each named for the film, for the camera, unless it's
+    # the asobi camera, and for the moments of the film it has, unless it has them
+    # all.
+    class Names < Data
+      # The names of the files in +folder+ of the film named +name+, or only of
+      # +moments+ of it.
+      def self.new: (folder: String, name: String, ?moments: String?) -> instance
+
+      def initialize: (folder: String, name: String, ?moments: String?) -> void
+
+      # The folder.
+      attr_reader folder: String
+
+      # The film's name.
+      attr_reader name: String
+
+      # Which moments the files have, or +nil+ for the whole film.
+      attr_reader moments: String?
+
+      # The path of the score's WAVE file, NAME.wav, or NAME-MOMENTS.wav.
+      def wave: () -> String
+
+      # The path of the page, NAME.html.
+      def page: () -> String
+
+      # The path of the video shot by the camera named +camera+,
+      # NAME-CAMERA-MOMENTS.mp4, without what is +nil+.
+      def video: (String? camera) -> String
+
+      # The path of the picture shot by the camera named +camera+,
+      # NAME-CAMERA-MOMENTS.png, without what is +nil+.
+      def picture: (String? camera) -> String
+
+      # Makes the folder, unless it's there.
+      def make_folder: () -> void
+
+      private def file: (String kind, ?String? camera) -> String
+    end
+  end
+end

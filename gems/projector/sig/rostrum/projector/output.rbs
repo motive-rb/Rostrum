@@ -3,37 +3,26 @@
 
 module Rostrum
   class Projector
-    # A film's files in one folder, each named for the film: its score, its
-    # page, and its videos.
+    # What writes a film's files: its score, its page, its videos, and its
+    # pictures.
     class Output < Data
-      # The files of the film named +name+ in +folder+, whose videos ffmpeg
-      # writes, run as +ffmpeg+ (<tt>["ffmpeg"]</tt> unless given).
-      def self.new: (folder: String, name: String, ?ffmpeg: Array[String]) -> instance
+      # The files named by +names+, whose videos ffmpeg writes, run as +ffmpeg+
+      # (<tt>["ffmpeg"]</tt> unless given).
+      def self.new: (names: Names, ?ffmpeg: Array[String]) -> instance
 
-      def initialize: (folder: String, name: String, ?ffmpeg: Array[String]) -> void
+      def initialize: (names: Names, ?ffmpeg: Array[String]) -> void
 
-      # The folder.
-      attr_reader folder: String
-
-      # The film's name.
-      attr_reader name: String
+      # Where the files go.
+      attr_reader names: Names
 
       # The command that runs ffmpeg.
       attr_reader ffmpeg: Array[String]
 
-      # The path of the score's WAVE file, NAME.wav.
+      # The files that have only +moments+ of the film.
+      def part: (String moments) -> Output
+
+      # The path of the score's WAVE file.
       def wave: () -> String
-
-      # The path of the page, NAME.html.
-      def page: () -> String
-
-      # The path of the video shot by the camera named +camera+,
-      # NAME-CAMERA.mp4, or NAME.mp4 without one.
-      def video: (?String? camera) -> String
-
-      # The path of the picture of +moments+ shot by the camera named +camera+,
-      # NAME-CAMERA-MOMENTS.png, or NAME-MOMENTS.png for +nil+.
-      def picture: (String moments, String? camera) -> String
 
       # Writes +feature+'s score to #wave, and prints its path, unless the
       # file is there.
@@ -42,24 +31,24 @@ module Rostrum
       # Writes +score+ to #wave, and prints its path.
       def write: (Rostrum::_Score score) -> Array[String]
 
-      # Writes +bytes+ to the #picture of +moments+ shot by the camera named
-      # +camera+, and prints its path.
-      def keep: (String bytes, String moments, String? camera) -> Array[String]
+      # Writes +film+'s score to #wave and the video of the camera named +name+,
+      # shot by +camera+, and prints their paths. Answers +film+.
+      def record: (Rostrum::Film film, camera camera, String? name) -> Rostrum::Film
 
-      # Writes +film+'s score to #wave and the video +video+, shot by
-      # +camera+, and prints their paths. Answers +film+.
-      def record: (Rostrum::Film film, camera camera, String video) -> Rostrum::Film
+      # Writes +bytes+ to the picture of the camera named +camera+, and prints its
+      # path.
+      def keep: (String bytes, String? camera) -> Array[String]
 
       # Writes the page of +screening+, and prints its path.
       def save: (Rostrum::Asobi::Screening screening) -> Array[String]
+
+      private def shoot: (Rostrum::Film film, camera camera, String video) -> void
 
       private def film_print: (String video) -> Rostrum::Print
 
       # Makes the folder, yields the last of +paths+ to write it, and prints
       # each of +paths+.
       private def written: (*String paths) { (String path) -> void } -> Array[String]
-
-      private def file: (String base) -> String
     end
   end
 end

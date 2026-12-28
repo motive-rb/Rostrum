@@ -40,8 +40,9 @@ module Rostrum
       # A screening of +film+ with the score's WAVE file.
       def screening: (Rostrum::Film film) -> Rostrum::Asobi::Screening
 
-      # Writes the score's WAVE file and +video+, shot by +camera+.
-      private def take: (camera camera, ?String video) -> Rostrum::Film
+      # Writes the score's WAVE file and the video of the camera named +name+, shot
+      # by +camera+.
+      private def take: (camera camera, ?String? name) -> Rostrum::Film
 
       # The film, measured with the asobi camera.
       private def preview: () -> Rostrum::Film

@@ -29,6 +29,9 @@ module Rostrum
       def photograph: () { (Rostrum::Film film) -> Shot } -> Array[String]
 
       private def keep: (Shot shot) -> Array[String]
+
+      # The files of the moments that +made+ has.
+      private def files: (Shot made) -> Output
     end
   end
 end

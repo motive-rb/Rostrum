@@ -59,5 +59,5 @@ class BoothTest < Minitest::Test
     order.job.carry_out(Rostrum::Projector::Booth.new(feature:, output:, lineup: Rostrum::Projector::Lineup.new(cameras)), order.shooter)
   end
 
-  private def output = Rostrum::Projector::Output.new(folder: "out", name: "film", ffmpeg: FFMPEG)
+  private def output = Rostrum::Projector::Output.new(names: Rostrum::Projector::Names.new(folder: "out", name: "film"), ffmpeg: FFMPEG)
 end

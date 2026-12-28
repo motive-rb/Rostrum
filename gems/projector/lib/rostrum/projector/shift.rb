@@ -8,7 +8,9 @@ module Rostrum
     class Shift < Data.define(:feature, :output, :camera, :tag)
       def photograph = keep(yield(feature.shot_by(camera)))
 
-      private def keep(shot) = output.keep(shot.png(camera), shot.label, tag)
+      private def keep(shot) = files(shot).keep(shot.png(camera), tag)
+
+      private def files(made) = output.part(made.label)
     end
   end
 end

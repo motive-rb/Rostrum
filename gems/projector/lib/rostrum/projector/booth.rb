@@ -15,13 +15,13 @@ module Rostrum
 
       def shift(name) = Shift.new(feature:, output:, camera: lineup.camera(name), tag: (name unless name == "asobi"))
 
-      def render(camera, as:) = take(camera, output.video(as))
+      def render(camera, as:) = take(camera, as)
 
       def print_with_page = output.save(screening(take(asobi)))
 
       def screening(film) = Rostrum::Asobi::Screening.new(film:, score: output.wave)
 
-      private def take(camera, video = output.video) = output.record(feature.scored(camera), camera, video)
+      private def take(camera, name = nil) = output.record(feature.scored(camera), camera, name)
 
       private def preview = feature.shot_by(asobi)
 

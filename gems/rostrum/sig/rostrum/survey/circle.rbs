@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # A circle around the frame's corner, which holds the steps that are no longer than
+    # its radius.
+    class Circle < Data
+      include _Region[Circle]
+
+      # A circle of +radius+.
+      def self.new: (Float radius) -> instance
+
+      def initialize: (Float radius) -> void
+
+      # How long a step it holds.
+      attr_reader radius: Float
+
+      # How much longer than its radius the longest of +points+ is.
+      private def beyond: (Array[Complex] points) -> Float
+    end
+  end
+end

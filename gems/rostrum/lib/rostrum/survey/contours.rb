@@ -34,6 +34,8 @@ module Rostrum
         move(@start)
       end
 
+      def curves = @contours.flatten(1)
+
       def box = Box.union(to_a.map(&:box))
 
       def inside = Box.union(to_a.reject(&:flat?).map(&:box))

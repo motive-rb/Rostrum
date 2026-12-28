@@ -20,7 +20,7 @@ module Rostrum
 
       private def tracer: () -> _Tracer
 
-      private def mark: (Path? path, ?Setting around) -> void
+      private def mark: (untyped thing, Path? path, ?Setting around) -> void
 
       private def within: (Styled | Group arrangement) -> void
 

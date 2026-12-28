@@ -25,6 +25,9 @@ module Rostrum
       # The longest of +ways+, or a step that goes nowhere when there are none.
       def self?.longest: (Array[Complex] ways) -> Complex
 
+      # How far the farthest of +points+ is.
+      def self?.far: (Array[Complex] points) -> Float
+
       # How far any of +points+ may be outside what holds them.
       def self?.hair: (Array[Complex] points) -> Float
 

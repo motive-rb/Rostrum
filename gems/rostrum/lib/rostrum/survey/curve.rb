@@ -8,6 +8,11 @@ module Rostrum
     class Curve < Data.define(:points)
       def grow(region) = region.holds?(points) ? region : halves.reduce(region.to([middle])) { |grown, half| half.grow(grown) }
 
+      def -(other)
+        pairs = points.zip(other.points) #: Array[[Complex, Complex]]
+        Curve.new(pairs.map { |now, before| now - before })
+      end
+
       def ends = [points.first, points.last]
 
       private def halves = [points, points.reverse].map { Curve.new(Ways.half(it)) }

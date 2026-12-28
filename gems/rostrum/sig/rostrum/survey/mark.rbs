@@ -5,10 +5,14 @@ module Rostrum
   module Survey
     # Something that a picture draws: the path around it, and its setting.
     class Mark < Data
-      # A mark along +path+, in +setting+.
-      def self.new: (Path path, Setting setting) -> instance
+      # A mark of +thing+, along +path+, in +setting+.
+      def self.new: (untyped thing, Path path, Setting setting) -> instance
 
-      def initialize: (Path path, Setting setting) -> void
+      def initialize: (untyped thing, Path path, Setting setting) -> void
+
+      # What is drawn, but for its place, size, and paint: the class of a shape, the
+      # text of words, or the bytes of an image.
+      attr_reader thing: untyped
 
       # The path around it.
       attr_reader path: Path
@@ -21,6 +25,13 @@ module Rostrum
 
       # The box that it reaches, in the looks around it.
       def box: () -> Box
+
+      # Its curves and lines, where they are on the frame.
+      def curves: () -> Array[Curve]
+
+      # What two marks have in common when one can have become the other: the thing,
+      # and the steps of the path around it.
+      def part: () -> [untyped, Array[Symbol]]
 
       # What it leaves on the frame before those looks.
       private def ink: () -> Ink

@@ -22,8 +22,17 @@ module Rostrum
       # The box of each mark that shows, in order.
       def boxes: () -> Array[Box]
 
+      # Each mark's part, in order.
+      def parts: () -> Array[[untyped, Array[Symbol]]]
+
+      # How far the farthest-moving of them went since +earlier+, or +nil+ when the
+      # parts aren't the same.
+      def moved_since: (Marks earlier) -> Float?
+
       # The rectangle that they reach, or +nil+ when none shows.
       def bounds: () -> Rect?
+
+      private def distances: (Marks earlier) -> Array[Float]
     end
   end
 end

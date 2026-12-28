@@ -10,6 +10,10 @@
 # under matrices and styled, in groups. Lengths are in pixels of the
 # frame, from its top left corner, x to the right and y down.
 #
+# Every picture answers questions about itself, which Drawable documents: how
+# far it reaches on the frame (+bounds+), how far it moved since another picture
+# (+moved_since+), and what the outlines of its shapes are (+outlines+).
+#
 # Pictures, and the colors, fonts, matrices, looks, and effects they are
 # made of, are values. Two made from the same values are <tt>==</tt> and
 # <tt>eql?</tt> and have one hash, so a Hash, a Set, and +uniq+ take them

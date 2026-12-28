@@ -54,6 +54,30 @@ module Rostrum
     # * a path's outlines cancel each other out: it counts as far as they go.
     # * an image is clear at its edges: it counts whole.
     def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went from the picture +earlier+ to this one,
+    # in pixels of the frame, or +nil+ when the two aren't made of the same parts,
+    # since nothing says what moved where. A mark is a shape, a line of words, or an
+    # image.
+    #
+    #   now = film.scene.at(time)
+    #   now.moved_since(film.scene.at(time - (1.0 / film.fps))) # how far it went in one frame
+    #
+    # The two are made of the same parts when they draw as many marks, in the same
+    # order, and each is what it was: a Rect, a Path with the same steps, Words with
+    # the same text, or an Image with the same bytes. Where the marks are, how large
+    # they are, what they are painted in, and how they are arranged can differ.
+    #
+    # A mark went as far as the point of it that went farthest, so one that turns in
+    # place moves, and so does one that grows. A mark that shows in only one of the
+    # two, or in neither, counts as not moving, and so does a shadow, a line's
+    # width, or a clip's window that changes. Without a mark that moved, the answer
+    # is 0.
+    #
+    # +ruler+, such as a camera, says how large the pictures' words are, and has to
+    # be given for a picture with any, as for #bounds. ArgumentError is raised
+    # without it, and when +earlier+ isn't a picture.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
   end
 
   # What a Drawable has.

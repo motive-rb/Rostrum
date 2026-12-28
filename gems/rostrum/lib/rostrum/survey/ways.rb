@@ -15,7 +15,11 @@ module Rostrum
 
       module_function def longest(ways) = ways.max_by(&:abs) || 0i
 
-      module_function def hair(points) = HAIR * longest(points).abs
+      module_function def far(points)
+        longest(points).abs #: Float
+      end
+
+      module_function def hair(points) = HAIR * far(points)
 
       module_function def span(lengths) = Math.sqrt(lengths.sum { it * it })
 

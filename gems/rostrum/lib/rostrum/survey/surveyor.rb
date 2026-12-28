@@ -6,13 +6,13 @@
 module Rostrum
   module Survey
     class Surveyor < Data.define(:marks, :setting)
-      def rect(rect) = mark(tracer.rect(rect))
+      def rect(rect) = mark(Rect, tracer.rect(rect))
 
-      def path(path) = mark(tracer.path(path))
+      def path(path) = mark(Path, tracer.path(path))
 
-      def words(words) = mark(tracer.words(words))
+      def words(words) = mark(words.text, tracer.words(words))
 
-      def image(image) = mark(tracer.image(image), setting.bare)
+      def image(image) = mark(image.png, tracer.image(image), setting.bare)
 
       def placed(placed) = inside(setting.under(placed.matrix), [placed.picture])
 
@@ -24,11 +24,14 @@ module Rostrum
 
       private def tracer = setting.tracer
 
-      private def mark(path, around = setting) = path && marks.push(Mark.new(path, around))
+      private def mark(thing, path, around = setting) = path && marks.push(Mark.new(thing, path, around))
 
       private def within(arrangement) = inside(setting.inside(arrangement.look), arrangement.pictures)
 
-      private def inside(setting, pictures) = with(setting:).then { |survey| pictures.each { it.draw(survey) } }
+      private def inside(setting, pictures)
+        inner = with(setting:)
+        pictures.each { it.draw(inner) }
+      end
     end
   end
 end

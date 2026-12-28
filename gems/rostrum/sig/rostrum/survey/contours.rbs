@@ -24,6 +24,9 @@ module Rostrum
       # Goes back to where the outline started, and starts another there.
       def close: () -> void
 
+      # All their curves and lines, in order.
+      def curves: () -> Array[Curve]
+
       # The box that they reach.
       def box: () -> Box
 

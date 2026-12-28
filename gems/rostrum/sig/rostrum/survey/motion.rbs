@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # How a mark moved between two pictures.
+    class Motion < Data
+      # How +was+ became +mark+, which is the same part of the later picture.
+      def self.new: (Mark mark, Mark was) -> instance
+
+      def initialize: (Mark mark, Mark was) -> void
+
+      # The mark in the later picture.
+      attr_reader mark: Mark
+
+      # The mark in the earlier one.
+      attr_reader was: Mark
+
+      # How far the point of it that went farthest did, or 0 for a mark that doesn't
+      # show in both pictures.
+      def distance: () -> Float
+
+      private def shown?: () -> bool
+
+      # The circle that holds how far each end of a curve went.
+      private def farthest_end: () -> Circle
+
+      # How far each point of each curve went, as a curve of its own.
+      private def ways: () -> Array[Curve]
+
+      private def pairs: () -> Array[[Curve, Curve]]
+    end
+  end
+end

@@ -19,6 +19,10 @@ module Rostrum
       # halved wherever those are outside, until they are not.
       def grow: [R < _Region[R]] (R region) -> R
 
+      # The way from each point of +other+ to the same point of this curve, which has
+      # as many: a curve too, of steps.
+      def -: (Curve other) -> Curve
+
       # Its start and its end.
       def ends: () -> [Complex, Complex]
 

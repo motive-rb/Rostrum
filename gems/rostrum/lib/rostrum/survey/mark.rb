@@ -5,10 +5,14 @@
 
 module Rostrum
   module Survey
-    class Mark < Data.define(:path, :setting)
+    class Mark < Data.define(:thing, :path, :setting)
       def outline = Styled.new(setting.worn, trace.placed)
 
       def box = setting.reach(ink.box)
+
+      def curves = Contours.of(trace).curves
+
+      def part = [thing, path.commands.map(&:first)]
 
       private def ink = Ink.new(trace, setting.look)
 

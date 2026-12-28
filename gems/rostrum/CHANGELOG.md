@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- Every picture answers `moved_since(earlier)`: how far the farthest-moving shape, line of words, or image in it went since an earlier picture, in pixels. It is `nil` when the two aren't made of the same parts, since nothing says what moved where. A picture with words needs a `ruler:`, as for `bounds`.
+
 ## [0.2.7] - 2026-12-28
 
 ### Added

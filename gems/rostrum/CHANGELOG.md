@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-28
+
 ### Added
 
 - `Rostrum::Color#light` answers how much red, green, and blue light a color is, and `Rostrum::Color.of_light` makes a color from such amounts, so you can add lamps together or average exposures. Light that is too bright to show keeps its hue and eases toward white.
@@ -98,7 +100,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.8...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.9...HEAD
+[0.2.9]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.9
 [0.2.8]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.8
 [0.2.7]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.7
 [0.2.6]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.6

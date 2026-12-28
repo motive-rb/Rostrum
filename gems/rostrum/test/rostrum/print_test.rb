@@ -54,6 +54,17 @@ class PrintTest < Minitest::Test
     assert_match(/couldn't write .*broken.mp4/, error.message)
   end
 
+  # A pipe holds less than one of these frames, so writing one waits for a reader.
+  LARGE = Frame.new(256, 256, :rgba, "\1".b * 262_144)
+
+  def test_an_ffmpeg_that_fails_before_it_has_read_a_frame_fails_the_print
+    error = assert_raises(IOError) { stopping(3) << LARGE }
+
+    assert_match(/couldn't write film.mp4: .* exit 3/, error.message)
+  end
+
+  def test_an_ffmpeg_that_ends_before_it_has_every_frame_fails_the_print = assert_equal "ffmpeg stopped before it had every frame", assert_raises(IOError) { stopping(0) << LARGE }.message
+
   def test_a_film_without_frames_makes_no_video = in_folder do |folder|
     assert_raises(ArgumentError) { Print.new(path: File.join(folder, "film.mp4"), ffmpeg: FFMPEG).make(film(seconds: 0.0), Plain.new(:rgba)) }
   end
@@ -80,6 +91,9 @@ class PrintTest < Minitest::Test
     Print.new(path: File.join(folder, "film.mp4"), ffmpeg: FFMPEG).make(film, camera)
     JSON.parse(File.read(File.join(folder, "film.mp4")))
   end
+
+  # A recording by an ffmpeg that reads nothing and exits with +status+.
+  private def stopping(status) = Recording.new(Encoder.new(output: Print.new(path: "film.mp4", ffmpeg: [Gem.ruby, "-e", "exit #{status}", "--"]), fps: 60))
 
   private def in_folder(&) = Dir.mktmpdir("rostrum-", &)
 

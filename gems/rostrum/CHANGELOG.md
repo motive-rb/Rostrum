@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Fixed
+
+- `Rostrum::Print#make` raises `IOError` when ffmpeg stops partway, as when the video's folder doesn't exist, or the stage is an odd number of pixels wide. It raised `Errno::EPIPE` unless the film was very small. `Rostrum::Still#make` and `Rostrum::Recording` do the same.
+
 ## [0.3.1] - 2026-12-28
 
 ### Fixed

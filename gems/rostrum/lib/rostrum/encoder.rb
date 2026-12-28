@@ -43,7 +43,12 @@ module Rostrum
       close
     end
 
-    def <<(frame) = (@pipe ||= @encoder.open(frame)).write(frame.bytes)
+    def <<(frame)
+      (@pipe ||= @encoder.open(frame)).write(frame.bytes)
+    rescue Errno::EPIPE
+      close
+      raise IOError, "ffmpeg stopped before it had every frame"
+    end
 
     def close = @encoder.close(@pipe || raise(ArgumentError, "no frame came for ffmpeg to write"))
   end

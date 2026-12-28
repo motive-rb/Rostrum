@@ -7,6 +7,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-28
+
 ### Fixed
 
 - Words move as smoothly as shapes while a picture slides or zooms, where they stood still and then jumped by up to a pixel. A word's baseline stays in one place in its picture at every scale, so in a scaled picture it can stand a fraction of a pixel from where an earlier release put it.
@@ -60,7 +62,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 - Shoot a film with Apple's Core Graphics and Core Text on macOS, and measure its type, with `Rostrum::CoreGraphics::Camera`. You give it Step, which the gem doesn't install.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.4...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.5...HEAD
+[0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.5
 [0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.2

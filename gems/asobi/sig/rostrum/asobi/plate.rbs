@@ -3,12 +3,11 @@
 
 module Rostrum
   module Asobi
-    # A PNG as one of asobi's image files, which asobi made no copy of and doesn't
-    # count: a picture can have more than the 16 images, and larger ones, that
-    # asobi lets a sketch have.
+    # A PNG as one of asobi's image files. asobi doesn't count one, so a picture can
+    # have more than the 16 images that asobi lets a sketch have, and larger ones.
     class Plate < ::Asobi::ImageFile
       # The style of an image in its own colors, whatever is around it: Rostrum's
-      # images take no paint, and asobi paints and lines one that says nothing.
+      # images don't take paint, and asobi paints and lines one without this style.
       OWN: Hash[Symbol, String]
 
       # The plate of the PNG file +png+, which has no address yet.

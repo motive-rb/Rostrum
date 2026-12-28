@@ -10,7 +10,7 @@ module Rostrum
   # It takes asobi 0.5.1 and any later 0.5. It edits a few passages of asobi's
   # player, so that the player draws type and looks as Rostrum has them. With a
   # release where one of the passages differs, the camera, the ruler, and the
-  # pages raise Asobi::Edits::Moved, which names it, and draw nothing.
+  # pages raise Asobi::Edits::Moved, whose message has the passage.
   module Asobi
   end
 end

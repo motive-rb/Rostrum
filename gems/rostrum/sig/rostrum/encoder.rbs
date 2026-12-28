@@ -2,17 +2,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # How ffmpeg reads frames, and a sound, for an output.
+  # How ffmpeg reads frames, and a sound, for an output. A Recording feeds it
+  # the frames, for a file that Print and Still don't write, such as a
+  # lossless video or part of one.
   class Encoder < Data
     # ffmpeg's options for printing errors alone and writing over a file.
     QUIET: Array[String]
 
     # ffmpeg's options for the sound: AAC at 192 kbit/s.
     AUDIO: Array[String]
-
-    # ffmpeg's options for reading frames like +frame+ from standard
-    # input: raw at its size, or as PNG images.
-    def self.input: (Frame frame) -> Array[String]
 
     # An encoder of +output+ from frames at +fps+ a second, with the
     # sound file +sound+ (none unless given).
@@ -28,17 +26,5 @@ module Rostrum
 
     # The sound file that goes with them, or +nil+.
     attr_reader sound: String?
-
-    # The command that writes the output from frames like +frame+.
-    def command: (Frame frame) -> Array[String]
-
-    # Starts ffmpeg for frames like +frame+, and answers the pipe to
-    # write each frame's bytes to. Raises IOError, with Print#check_ffmpeg's
-    # message, when ffmpeg can't be run.
-    def open: (Frame frame) -> IO
-
-    # Closes +pipe+, which waits for ffmpeg to finish; raises IOError when
-    # it fails.
-    def close: (IO pipe) -> void
   end
 end

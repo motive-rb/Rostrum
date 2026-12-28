@@ -6,5 +6,8 @@ module Rostrum
     @encoder: Encoder
 
     @pipe: IO?
+
+    # Writes +frame+ alone, and waits for ffmpeg to finish: what a still is.
+    def close_after: (Frame frame) -> void
   end
 end

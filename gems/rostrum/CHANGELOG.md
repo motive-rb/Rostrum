@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Removed
+
+- `Rostrum::Encoder.input`, `Encoder#command`, `#open`, and `#close`, and `Rostrum::Recording#close_after` are out of the reference and the signatures, since only rostrum calls them. To write a file of your own, make a `Rostrum::Recording` of an `Encoder`, and call `record`, or `<<` and `close`.
+
 ### Changed
 
 - **Breaking:** `Rostrum::Still#make`, `Rostrum::Encoder`, and `Rostrum::Recording` raise the `IOError` that `Rostrum::Print#check_ffmpeg` does when ffmpeg can't be run. They raised `Errno::ENOENT`, or another `SystemCallError`, so rescue `IOError` where you rescued those.

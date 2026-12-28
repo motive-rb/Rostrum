@@ -3,6 +3,22 @@
 
 module Rostrum
   class Encoder
+    # ffmpeg's options for reading frames like +frame+ from standard
+    # input: raw at its size, or as PNG images.
+    def self.input: (Frame frame) -> Array[String]
+
+    # The command that writes the output from frames like +frame+.
+    def command: (Frame frame) -> Array[String]
+
+    # Starts ffmpeg for frames like +frame+, and answers the pipe to
+    # write each frame's bytes to. Raises IOError, with Print#check_ffmpeg's
+    # message, when ffmpeg can't be run.
+    def open: (Frame frame) -> IO
+
+    # Closes +pipe+, which waits for ffmpeg to finish; raises IOError when
+    # it fails.
+    def close: (IO pipe) -> void
+
     # ffmpeg's arguments for writing the output from frames like +frame+.
     private def arguments: (Frame frame) -> Array[String]
 

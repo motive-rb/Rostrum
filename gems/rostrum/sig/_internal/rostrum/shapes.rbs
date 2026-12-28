@@ -1,0 +1,67 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # A shape upright on the frame, by its top left corner and its size.
+  module Upright : _Upright
+    # The point at its middle, as [x, y].
+    def middle: () -> [Float, Float]
+
+    private def across: () -> Float
+
+    private def along: () -> Float
+  end
+
+  # What an upright shape has.
+  interface _Upright
+    # Where its left side is.
+    def x: () -> Float
+
+    # Where its top is.
+    def y: () -> Float
+
+    # How wide it is.
+    def width: () -> Float
+
+    # How tall it is.
+    def height: () -> Float
+  end
+
+  class Rect
+    include Upright
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Path
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Words
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Image
+    include Upright
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+end

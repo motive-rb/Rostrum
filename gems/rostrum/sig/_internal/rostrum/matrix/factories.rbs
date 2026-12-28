@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Matrix
+    # The frame's top left corner, as a point.
+    CORNER: [Float, Float]
+
+    # One degree, in radians.
+    DEGREE: Float
+
+    # Where a step 1 pixel right goes in a turn by +degrees+.
+    private def self.turned: (Float degrees) -> Complex
+
+    # The matrix that takes a step right to +right+, turns and stretches every
+    # other step as it does that one, and leaves the point +about+ where it is.
+    private def self.similar: (Complex right, [Float | Integer, Float | Integer] about) -> Matrix
+  end
+end

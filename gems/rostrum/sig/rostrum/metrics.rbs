@@ -33,10 +33,6 @@ module Rostrum
     # size.
     def middle: (Float baseline) -> Float
 
-    private def rise: () -> Integer
-
-    private def fall: () -> Integer
-
     # The three measurements by name, as +Galley::Type.new+ takes them.
     def to_h: () -> { ascent: Float, descent: Float, cap_height: Float }
   end

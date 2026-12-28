@@ -10,13 +10,7 @@ module Rostrum
   # around the middle of a frame 1920 by 1080:
   #
   #   Rostrum::Matrix.rotation(30, about: [960, 540]) * Rostrum::Matrix.scale(2.0)
-  class Matrix < Kept
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
-    # The slot of a member that takes a matrix.
-    SLOT: Slot
-
+  class Matrix < Data
     # The names of the six numbers, in order.
     def self.members: () -> Array[Symbol]
 
@@ -67,7 +61,5 @@ module Rostrum
     # How much it stretches an area, as a length: the square root of its
     # determinant's size. A matrix that doubles every length stretches 2.
     def stretch: () -> Float
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 end

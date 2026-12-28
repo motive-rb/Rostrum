@@ -27,6 +27,10 @@ module Rostrum
 
     def self.picture = one_of("a picture", Drawable).with(note: "; Rostrum::Path.of makes one from anything with commands, and Rostrum::Image.of from pixels")
 
+    def self.look = one_of("a Rostrum::Look", Look)
+
+    def self.matrix = one_of("a Rostrum::Matrix", Matrix).with(note: "; Rostrum::Matrix.of makes one from anything with a to f")
+
     def self.pictures = List.new("an Array of pictures", picture)
   end
 end

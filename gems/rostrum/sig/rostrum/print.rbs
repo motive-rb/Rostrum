@@ -65,13 +65,6 @@ module Rostrum
     # score or starts a camera. It runs #ffmpeg with <tt>-version</tt>, and
     # passes whatever that exits with.
     def check_ffmpeg: () -> void
-
-    # The message for an #ffmpeg that can't be run.
-    private def absence: () -> String
-
-    private def encoder: (Film film) -> Encoder
-
-    private def soundtrack: (_Score? score) -> String?
   end
 
   # One frame of a film, as an image file, such as a PNG.

@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # The signature files in a package's sig/. Those under sig/_internal/ are of
+  # what nobody outside the gem can name: RBS leaves a folder whose name starts
+  # with "_" out of what it loads for a gem's users.
+  class Signatures < Data
+    # The name of the folder of private signatures.
+    INTERNAL: String
+
+    # The signatures in +folder+, a folder relative to +root+.
+    def self.new: (root: String, folder: String) -> instance
+
+    # The repository's folder.
+    attr_reader root: String
+
+    # The folder of signatures, relative to #root.
+    attr_reader folder: String
+
+    # Whether it has private signatures.
+    def hidden?: () -> bool
+
+    # The files that a user of the gem gets, relative to #root, in order.
+    def public_files: () -> Array[String]
+
+    # Every signature file, relative to #root.
+    def files: () -> Array[String]
+  end
+end

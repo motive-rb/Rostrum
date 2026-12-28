@@ -70,24 +70,9 @@ module Rostrum
   # Cameras draw a look alike, but for a fraction of a pixel where an edge
   # crosses one, as along a curve, and a few levels of color in a blur. A
   # camera raises an error at a look it can't draw.
-  class Look < Kept
+  class Look < Data
     # The names of its members.
     def self.members: () -> Array[Symbol]
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
-    # The slot of its fill and its line.
-    PAINT: Slot
-
-    # The slot of its effects.
-    EFFECTS: Slot::List
-
-    # Every member as +nil+, as a look has those it isn't given, but effects.
-    NOTHING: Hash[Symbol, nil]
-
-    # The slot of a member that takes a look.
-    SLOT: Slot
 
     # A look with any of +fill+, +stroke+, +stroke_width+, +opacity+,
     # +effects+, and +blend+. A paint left out is as around it, and the others
@@ -140,22 +125,13 @@ module Rostrum
     # The look around everything: a black fill, no line, and a line 1 pixel
     # wide. A camera starts a picture inside it.
     AROUND: Look
-
-    private def finish: (_Layer layer) -> void
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A shadow under the layer, the layer's shape in +color+, moved +right+
   # and +down+, blurred by a Gaussian whose standard deviation is half of
   # +blur+, as CSS and a browser's canvas blur one, and as opaque as +opacity+.
   # With no move, it is a glow.
-  class Shadow < Kept
-    include Effect
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Shadow < Data
     # A shadow in +color+, moved +right+ and +down+ (0 unless given),
     # blurred by +blur+ (0 unless given), at +opacity+ (1 unless given).
     def self.new: (color: Color, ?right: Float, ?down: Float, ?blur: Float, ?opacity: Float) -> instance
@@ -179,8 +155,6 @@ module Rostrum
 
     # Hands it to +layer+'s +shadow+.
     def apply: (_Layer layer) -> void
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # A window: the layer shows where the window's picture is, and as much as
@@ -189,12 +163,7 @@ module Rostrum
   # whose blur gives a soft edge. Its colors don't matter, but their alpha
   # does. It is painted as a picture with nothing around it, filled unless it
   # says otherwise, and one that draws nothing shows nothing.
-  class Clip < Kept
-    include Effect
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Clip < Data
     # A clip to +window+.
     def self.new: (window: picture) -> instance
                 | (picture window) -> instance
@@ -206,7 +175,5 @@ module Rostrum
 
     # Hands it to +layer+'s +clip+.
     def apply: (_Layer layer) -> void
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 end

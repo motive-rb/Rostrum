@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Film
+    private def shoot_at: (_Camera camera, Float time) { (Frame frame) -> void } -> void
+  end
+end

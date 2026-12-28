@@ -8,10 +8,7 @@ module Rostrum
   # Those three numbers don't add up as light does, and halfway between two of
   # them doesn't look halfway. Mix colors with #mix, and add them up as #light.
   # Both answer the same on every system, to the last digit.
-  class Color < Kept
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Color < Data
     # Black, fully opaque.
     BLACK: Color
 
@@ -101,7 +98,5 @@ module Rostrum
 
     # The color, +opacity+ times as opaque.
     def faded: (Float opacity) -> Color
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 end

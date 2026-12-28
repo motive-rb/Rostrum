@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "dependencies"
+require_relative "signatures"
 
 module Gate
   class Package < Data.define(:root, :path)
@@ -17,8 +18,14 @@ module Gate
 
     def lib_files = Dir.glob(File.join(lib, "**/*.rb"), base: root).sort
 
-    def documented = [lib, sig].select { File.directory?(File.join(root, it)) }
+    def documented = signatures.hidden? ? signatures.public_files : folders
+
+    def signatures = Signatures.new(root:, folder: sig)
 
     def dependencies = Dependencies.new(self)
+
+    private def folders = [lib, sig].select { folder?(it) }
+
+    private def folder?(name) = File.directory?(File.join(root, name))
   end
 end

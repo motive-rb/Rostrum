@@ -6,10 +6,9 @@
 module Rostrum
   class Matrix < Kept.define(:a, :b, :c, :d, :e, :f)
     SLOTS = members.to_h { [it, Slot.number] }.freeze
-    SLOT = Slot.one_of("a Rostrum::Matrix", self).with(note: "; Rostrum::Matrix.of makes one from anything with a to f")
     private_constant :SLOTS
 
-    def *(other) = (Survey::Slant.of(self) * Survey::Slant.of(SLOT.keep(other) { "Matrix's *" })).matrix
+    def *(other) = (Survey::Slant.of(self) * Survey::Slant.of(Slot.matrix.keep(other) { "Matrix's *" })).matrix
 
     def inverse
       slant = Survey::Slant.of(self)

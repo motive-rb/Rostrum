@@ -11,6 +11,7 @@ module Rostrum
 
     private def along = y + (height / 2.0)
   end
+  private_constant :Upright
 
   class Rect < Kept.define(:x, :y, :width, :height)
     include Upright

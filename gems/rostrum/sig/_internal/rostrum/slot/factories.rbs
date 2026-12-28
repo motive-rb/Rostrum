@@ -40,5 +40,11 @@ module Rostrum
 
     # A slot for an Array of pictures.
     def self.pictures: () -> List
+
+    # A slot that takes a Look.
+    def self.look: () -> Slot
+
+    # A slot that takes a Matrix.
+    def self.matrix: () -> Slot
   end
 end

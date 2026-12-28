@@ -15,11 +15,10 @@ module Rostrum
       effects: EFFECTS,
       blend: Slot.one_of(":multiply, :add, or nil", :multiply, :add, NilClass),
     }.freeze
-    SLOT = Slot.one_of("a Rostrum::Look", self)
     NOTHING = members.to_h { [it, nil] }.freeze
     private_constant :PAINT, :EFFECTS, :SLOTS, :NOTHING
 
-    def initialize(effects: [], **others) = super(**NOTHING, **others, effects:)
+    def initialize(effects: [], **others) = super(**NOTHING.merge(others, effects:))
 
     def paints = { fill:, stroke:, stroke_width: }
 

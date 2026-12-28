@@ -9,10 +9,7 @@ module Rostrum
   #
   # Words are drawn and measured with the font's own kerning, with spacing
   # or without it: spacing is added to the kerning.
-  class Font < Kept
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Font < Data
     # A font of +family+ at +size+, at +weight+ (400 unless given), with
     # +spacing+ after every letter (none unless given).
     def self.new: (family: String, size: Float, ?weight: Integer, ?spacing: Float) -> instance
@@ -30,7 +27,5 @@ module Rostrum
 
     # The pixels of space after every letter.
     attr_reader spacing: Float
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 end

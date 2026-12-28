@@ -80,7 +80,5 @@ module Rostrum
     # as sharp as that size lets them be. A sheet of one time is what #still
     # shoots at that time. Raises ArgumentError without a time.
     def sheet: (*Float times) -> picture
-
-    private def shoot_at: (_Camera camera, Float time) { (Frame frame) -> void } -> void
   end
 end

@@ -46,6 +46,12 @@ class PackageTest < Minitest::Test
     assert_empty lota(root).documented
   end
 
+  def test_rdoc_reads_the_public_signatures_alone_where_some_are_private = in_folder do |root|
+    write(root, "gems/lota/lib/rostrum/lota.rb", "gems/lota/sig/rostrum/lota.rbs", "gems/lota/sig/_internal/rostrum/lota.rbs")
+
+    assert_equal ["gems/lota/sig/rostrum/lota.rbs"], lota(root).documented
+  end
+
   def test_a_package_knows_what_its_signatures_name_besides_themselves = in_folder { |root| assert_equal ["gems/lota/sig"], lota(root).dependencies.signatures }
 
   private def lota(root) = Gate::Package.new(root:, path: "gems/lota")

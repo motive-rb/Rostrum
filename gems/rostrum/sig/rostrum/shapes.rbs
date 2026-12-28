@@ -2,38 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  # A shape upright on the frame, by its top left corner and its size.
-  module Upright : _Upright
-    # The point at its middle, as [x, y].
-    def middle: () -> [Float, Float]
-
-    private def across: () -> Float
-
-    private def along: () -> Float
-  end
-
-  # What an upright shape has.
-  interface _Upright
-    # Where its left side is.
-    def x: () -> Float
-
-    # Where its top is.
-    def y: () -> Float
-
-    # How wide it is.
-    def width: () -> Float
-
-    # How tall it is.
-    def height: () -> Float
-  end
-
   # A rectangle with its top left corner at #x, #y.
-  class Rect < Kept
-    include Upright
-    include Drawable
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
+  class Rect < Data
     # The names of its four numbers, in order.
     def self.members: () -> Array[Symbol]
 
@@ -58,10 +28,29 @@ module Rostrum
     # Hands it to +painter+'s +rect+.
     def draw: (_Painter painter) -> void
 
+    # The point at its middle, as [x, y].
+    def middle: () -> [Float, Float]
+
+    # The picture's shapes, in the order they are drawn, each as a Styled Path
+    # where it ends up on the frame, in the look it ends up in. Raises
+    # ArgumentError for a picture with words, whose font only the camera has.
+    # Rostrum, under Outlines, says more.
+    def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame, or +nil+ when it draws
+    # nothing. +ruler+, such as a camera, says how large words are, and a picture
+    # with words raises ArgumentError without it. Rostrum, under Bounds, says
+    # what counts.
+    def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went from the picture +earlier+ to this
+    # one, in pixels of the frame, or +nil+ when the two aren't made of the same
+    # parts. +ruler+ is as for #bounds. Raises ArgumentError when +earlier+ isn't
+    # a picture. Rostrum, under Movement, says what counts.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
+
     # Its left side, its top, its width, and its height, in that order.
     def to_a: () -> [Float, Float, Float, Float]
-
-    private def slots: () -> Hash[Symbol, untyped]
   end
 
   # One step of a path: <tt>[:move, x, y]</tt> starts a new outline at a
@@ -74,12 +63,7 @@ module Rostrum
   # Outlines made of lines and curves. Where outlines overlap, the fill
   # rule says what is inside: <tt>:nonzero</tt> or <tt>:evenodd</tt>, as
   # in SVG.
-  class Path < Kept
-    include Drawable
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Path < Data
     # A path of +commands+, filled by +fill_rule+ (<tt>:nonzero</tt>
     # unless given).
     def self.new: (commands: Array[command], ?fill_rule: :nonzero | :evenodd) -> instance
@@ -104,7 +88,23 @@ module Rostrum
     # Hands it to +painter+'s +path+.
     def draw: (_Painter painter) -> void
 
-    private def slots: () -> Hash[Symbol, untyped]
+    # The picture's shapes, in the order they are drawn, each as a Styled Path
+    # where it ends up on the frame, in the look it ends up in. Raises
+    # ArgumentError for a picture with words, whose font only the camera has.
+    # Rostrum, under Outlines, says more.
+    def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame, or +nil+ when it draws
+    # nothing. +ruler+, such as a camera, says how large words are, and a picture
+    # with words raises ArgumentError without it. Rostrum, under Bounds, says
+    # what counts.
+    def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went from the picture +earlier+ to this
+    # one, in pixels of the frame, or +nil+ when the two aren't made of the same
+    # parts. +ruler+ is as for #bounds. Raises ArgumentError when +earlier+ isn't
+    # a picture. Rostrum, under Movement, says what counts.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
   end
 
   # A line of text in a font, centered on #x, #y: across, the middle of
@@ -113,12 +113,7 @@ module Rostrum
   # rounded to whole pixels at the font's size, as Metrics#middle has it.
   # A matrix over the words stretches that rounding with everything else, so
   # their baseline stays in one place in their picture.
-  class Words < Kept
-    include Drawable
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
-
+  class Words < Data
     # +text+ in +font+, centered on +x+ and +y+.
     def self.new: (text: String, font: Font, x: Float, y: Float) -> instance
 
@@ -139,7 +134,23 @@ module Rostrum
     # Hands them to +painter+'s +words+.
     def draw: (_Painter painter) -> void
 
-    private def slots: () -> Hash[Symbol, untyped]
+    # The picture's shapes, in the order they are drawn, each as a Styled Path
+    # where it ends up on the frame, in the look it ends up in. Raises
+    # ArgumentError for a picture with words, whose font only the camera has.
+    # Rostrum, under Outlines, says more.
+    def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame, or +nil+ when it draws
+    # nothing. +ruler+, such as a camera, says how large words are, and a picture
+    # with words raises ArgumentError without it. Rostrum, under Bounds, says
+    # what counts.
+    def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went from the picture +earlier+ to this
+    # one, in pixels of the frame, or +nil+ when the two aren't made of the same
+    # parts. +ruler+ is as for #bounds. Raises ArgumentError when +earlier+ isn't
+    # a picture. Rostrum, under Movement, says what counts.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
   end
 
   # What Image.of takes whole, such as a Frame a camera shot as
@@ -164,12 +175,7 @@ module Rostrum
   # asobi and Lota cameras shade evenly from each of its pixels to the
   # next, and the Core Graphics camera changes faster halfway between them
   # and slower near each.
-  class Image < Kept
-    include Upright
-    include Drawable
-
-    # What each of its members takes.
-    SLOTS: Hash[Symbol, untyped]
+  class Image < Data
     # The PNG image +png+, stretched over the rectangle +width+ wide and
     # +height+ tall whose top left corner is at +x+, +y+.
     def self.new: (png: String, x: Float, y: Float, width: Float, height: Float) -> instance
@@ -217,6 +223,25 @@ module Rostrum
     # Hands it to +painter+'s +image+.
     def draw: (_Painter painter) -> void
 
-    private def slots: () -> Hash[Symbol, untyped]
+    # The point at its middle, as [x, y].
+    def middle: () -> [Float, Float]
+
+    # The picture's shapes, in the order they are drawn, each as a Styled Path
+    # where it ends up on the frame, in the look it ends up in. Raises
+    # ArgumentError for a picture with words, whose font only the camera has.
+    # Rostrum, under Outlines, says more.
+    def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame, or +nil+ when it draws
+    # nothing. +ruler+, such as a camera, says how large words are, and a picture
+    # with words raises ArgumentError without it. Rostrum, under Bounds, says
+    # what counts.
+    def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went from the picture +earlier+ to this
+    # one, in pixels of the frame, or +nil+ when the two aren't made of the same
+    # parts. +ruler+ is as for #bounds. Raises ArgumentError when +earlier+ isn't
+    # a picture. Rostrum, under Movement, says what counts.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
   end
 end

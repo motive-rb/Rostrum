@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Print
+    # The message for an #ffmpeg that can't be run.
+    private def absence: () -> String
+
+    private def encoder: (Film film) -> Encoder
+
+    private def soundtrack: (_Score? score) -> String?
+  end
+end

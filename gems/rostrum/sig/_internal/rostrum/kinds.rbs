@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # What a painter draws: each kind of picture.
+  module Drawable : _Drawn
+    # Each shape as a Styled Path, where it ends up on the frame.
+    def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame.
+    def bounds: (?ruler: _Ruler?) -> Rect?
+
+    # How far the farthest-moving mark went since +earlier+.
+    def moved_since: (picture earlier, ?ruler: _Ruler?) -> Float?
+  end
+
+  # What a Drawable has.
+  interface _Drawn
+    # Hands the picture to +painter+.
+    def draw: (_Painter painter) -> void
+  end
+
+  # What a camera puts on a layer: each kind of effect.
+  module Effect
+  end
+end

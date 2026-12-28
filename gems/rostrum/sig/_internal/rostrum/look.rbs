@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Look
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    # The slot of its fill and its line.
+    PAINT: Slot
+
+    # The slot of its effects.
+    EFFECTS: Slot::List
+
+    # Every member as +nil+, as a look has those it isn't given, but effects.
+    NOTHING: Hash[Symbol, nil]
+
+    private def finish: (_Layer layer) -> void
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Shadow
+    include Effect
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Clip
+    include Effect
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+end

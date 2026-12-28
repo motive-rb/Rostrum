@@ -10,9 +10,10 @@
 # under matrices and styled, in groups. Lengths are in pixels of the
 # frame, from its top left corner, x to the right and y down.
 #
-# Every picture answers questions about itself, which Drawable documents: how
-# far it reaches on the frame (+bounds+), how far it moved since another picture
-# (+moved_since+), and what the outlines of its shapes are (+outlines+).
+# Every picture answers questions about itself: how far it reaches on the frame
+# (+bounds+), how far it moved since another picture (+moved_since+), and what
+# the outlines of its shapes are (+outlines+). What each answers is under
+# Bounds, Movement, and Outlines.
 #
 # Pictures, and the colors, fonts, matrices, looks, and effects they are
 # made of, are values. Two made from the same values are <tt>==</tt> and
@@ -30,6 +31,84 @@
 # unasked: make a path from another gem's shape with Path.of, a matrix
 # from another gem's with Matrix.of, and an image from raw pixels with
 # Image.of.
+#
+# == Outlines
+#
+# The picture's shapes, in the order they are drawn, each as a Styled Path:
+# where the shape ends up on the frame, in the look it ends up in. A Rect
+# comes as the path around it, clockwise from its top left corner.
+#
+#   gold = Rostrum::Look.new(fill: :none, stroke: Rostrum::Color.new(212, 175, 55))
+#   Rostrum::Group.new(pictures: sign.outlines.map { it.with(look: gold) }) # a picture's outlines, in gold lines
+#
+# A look has every paint that the shape is drawn in, taken from the looks
+# around it where its own has none, and what all those looks do to it: their
+# opacities, multiplied, their effects, the innermost first, and the blend of
+# the outermost that has one. It is the look on the frame, so its line's width
+# and a shadow's blur are multiplied by the Matrix#stretch of the matrices
+# around them, which is one number even where a matrix stretches one way more
+# than the other.
+#
+# Shapes that a look fades together are faded one by one here, so where they
+# overlap, they show through each other when their outlines are drawn.
+#
+# A shape that isn't painted, or that a clip hides, is among them too. An
+# image isn't, since it isn't a shape. A picture with words raises
+# ArgumentError, since only the camera has their font. Put a Path of their
+# letters in their place first, such as one that Path.of makes from another
+# gem's outlines.
+#
+# == Bounds
+#
+# The rectangle that the picture reaches on the frame, or +nil+ when it draws
+# nothing, as an empty Group does, and a shape in a clear color. It can go
+# beyond the frame's edges.
+#
+#   gold = Rostrum::Look.new(fill: :none, stroke: Rostrum::Color.new(212, 175, 55))
+#   Rostrum::Group.new(pictures: [sign, Rostrum::Styled.new(gold, sign.bounds)]) # a picture, in a gold frame
+#
+# A line counts at its width, and a curve as far as it goes, however far away
+# its control points are. A shadow counts as far as it shows, which is 1.5
+# times its blur beyond what casts it.
+#
+# +ruler+, such as a camera, says how large the picture's words are, and has to
+# be given for a picture with any. They count from their font's ascent line to
+# its descent line, and as wide as the ruler says, though a letter can hang
+# over that, as in italics. Put a Path of the letters in their place to have
+# every letter count as far as it goes. Without a ruler, a picture with words
+# raises ArgumentError.
+#
+# The rectangle can be larger than what shows in three cases:
+#
+# * A clip hides part of a shape. What is left counts as the rectangle that the
+#   shape's bounds and the window's have in common.
+# * A path's outlines cancel each other out. It counts as far as they go.
+# * An image is clear at its edges. It counts whole.
+#
+# == Movement
+#
+# How far the farthest-moving mark went from the picture +earlier+ to this one,
+# in pixels of the frame, or +nil+ when the two aren't made of the same parts,
+# since nothing says what moved where. A mark is a shape, a line of words, or an
+# image.
+#
+#   now = film.scene.at(time)
+#   now.moved_since(film.scene.at(time - (1.0 / film.fps))) # how far it went in one frame
+#
+# The two are made of the same parts when they draw as many marks, in the same
+# order, and each is what it was: a Rect, a Path with the same steps, Words with
+# the same text, or an Image with the same bytes. Where the marks are, how large
+# they are, what they are painted in, and how they are arranged can differ.
+#
+# A mark went as far as the point of it that went farthest, so one that turns in
+# place moves, and so does one that grows. A mark that shows in only one of the
+# two, or in neither, counts as not moving, and so does a shadow, a line's
+# width, or a clip's window that changes. Without a mark that moved, the answer
+# is 0.
+#
+# +ruler+, such as a camera, says how large the pictures' words are, and has to
+# be given for a picture with any, as for +bounds+. ArgumentError is raised
+# without it, and when +earlier+ isn't a picture.
 module Rostrum
   # Anything a frame can show: a shape, words, or an image, or pictures
   # arranged.

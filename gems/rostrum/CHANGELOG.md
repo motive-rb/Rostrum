@@ -7,6 +7,11 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Removed
+
+- `Rostrum::Upright` and the constants that only rostrum's own code used, such as `Rostrum::Look::SLOT` and `Rostrum::Matrix::SLOT`, are private. The classes and modules that you can name are `Film`, `Stage`, `Frame`, `Print`, `Still`, `Rect`, `Path`, `Words`, `Image`, `Group`, `Styled`, `Placed`, `Look`, `Shadow`, `Clip`, `Color`, `Font`, `Matrix`, `Metrics`, `Encoder`, and `Recording`. `Rect#middle` and `Image#middle` work as before.
+- The signatures and the reference have only what you can use. The types of private classes are gone, as are the private methods of public ones, so code that type-checks against them no longer does.
+
 ## [0.2.13] - 2026-12-28
 
 ### Added

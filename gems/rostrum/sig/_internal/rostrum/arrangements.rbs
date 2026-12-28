@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Placed
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Styled
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+
+  class Group
+    include Drawable
+
+    # What each of its members takes.
+    SLOTS: Hash[Symbol, untyped]
+
+    private def slots: () -> Hash[Symbol, untyped]
+  end
+end

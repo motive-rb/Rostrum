@@ -39,10 +39,6 @@ module Rostrum
     # Closes +pipe+, which waits for ffmpeg to finish; raises IOError when
     # it fails.
     def close: (IO pipe) -> void
-
-    private def frames: (Frame frame) -> Array[String]
-
-    private def score: () -> Array[String]
   end
 
   # Frames on their way to ffmpeg: the first frame starts it, so that it
@@ -64,9 +60,5 @@ module Rostrum
     # Waits for ffmpeg to finish; raises IOError when it fails, and
     # ArgumentError when no frame came.
     def close: () -> void
-
-    @encoder: Encoder
-
-    @pipe: IO?
   end
 end

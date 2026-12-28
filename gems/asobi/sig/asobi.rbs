@@ -173,6 +173,9 @@ module Asobi
     # How many frames a second the player draws.
     FPS: Integer
 
+    # The most characters a reel holds, as JSON.
+    MAX_CHARS: Integer
+
     # The most frames one part of a reel holds.
     MAX_FRAMES: Integer
 
@@ -194,6 +197,9 @@ module Asobi
 
     # +reel+ as JSON, however deep its scene nests.
     def self.json: (Hash[String, untyped] reel) -> String
+
+    # The path of the player's script.
+    PLAYER: String
 
     # A script of the player, safe between script tags.
     def self.inline_js: (String path) -> String

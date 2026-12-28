@@ -18,6 +18,7 @@ module Rostrum
       def save(path) = on_page { |motion, setting| ::Asobi::Reel.save(motion, path, song: sound.song, **setting) }
 
       def show
+        ::Asobi::Edits.check
         sound.play
         on_page { |motion, setting| ::Asobi::Sketch.show(motion, **setting) }
       end

@@ -20,9 +20,6 @@ module Rostrum
       # that Chrome couldn't read, and does nothing when there are none.
       def refuse: (Array[String] unread) -> void
 
-      # Where +image+ is and how large, in words.
-      def self.place: (Rostrum::Image image) -> String
-
       private def drop: (Hash[String, Rostrum::Image] before) -> void
 
       private def paths: (Array[String] names) -> Array[String]

@@ -17,6 +17,10 @@ module Asobi
     # +js+, the script at +path+, with its edits made.
     def self.apply: (String path, String js) -> String
 
+    # Raises Moved when an edit to any script has no place in it, as the pages that
+    # have the script would.
+    def self.check: () -> void
+
     # A script of the player, as it is being edited.
     class Script < Data
       # The script +name+, of +text+.

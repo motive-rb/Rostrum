@@ -9,13 +9,18 @@ module Rostrum
       # The loop of +arts+ on +paper+.
       def self.new: (Paper paper, Array[untyped] arts) -> instance
 
-      # The loop of every frame of +film+, on its stage, each one clickable.
+      # The loop of every frame of +film+, on its stage, each one clickable. Raises
+      # Undrawable at the first whose images a page has no room for.
       def self.of: (Rostrum::Film film) -> Loop
 
       # The picture of each frame of +film+ over its stage's backdrop, so that
       # a click anywhere on the stage lands on a shape, which asobi's player
       # needs to start the film.
-      def self.clickable: (Rostrum::Film film) -> Array[Rostrum::Group]
+      def self.clickable: (Rostrum::Film film) -> Enumerator::Lazy[Rostrum::Group, void]
+
+      # Each of +pictures+ as asobi art, for one page. Raises Undrawable at the first
+      # whose images the page has no room for.
+      def self.written: (Enumerator::Lazy[Rostrum::picture, void] pictures) -> Array[untyped]
 
       # What the frames are drawn on.
       attr_reader paper: Paper

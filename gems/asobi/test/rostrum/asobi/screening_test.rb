@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "json"
+require "open3"
 require "test_helper"
 
 class ScreeningTest < Minitest::Test
@@ -57,14 +58,45 @@ class ScreeningTest < Minitest::Test
 
   def test_only_a_film_at_the_players_frames_a_second_is_shown = assert_raises(ArgumentError) { Rostrum::Asobi::Screening.new(film: FILM.with(fps: 30)) }
 
+  Grain = Data.define(:pngs) do
+    def at(time) = Image.new(png: pngs[(time * 60).round % pngs.size], x: 1.0, y: 0.5, width: 2.0, height: 1.0)
+  end
+
+  def test_images_that_a_page_has_no_room_for_are_named_by_place_and_frame
+    pngs = Array.new(3) { Dots.png(it) + ("\0" * 6_000_000) }
+    error = assert_raises(Rostrum::Asobi::Undrawable) { saved(film: FILM.with(scene: Grain.new(pngs))) }
+
+    room = "a page of asobi's player holds 15.0 MB of a film's images, and the image at 1.0, 0.5, 2.0 wide and 1.0 tall makes them 18.0 MB"
+
+    assert_equal "Frame 2, counting from 0, can't be drawn: #{room}. #{Rostrum::Asobi::Inset::ADVICE}", error.message
+  end
+
+  def test_an_image_that_every_frame_has_counts_once = assert_equal 1, saved(film: FILM.with(scene: Grain.new([Dots.png(1) + ("\0" * 6_000_000)]))).fetch("images").size
+
+  def test_an_image_of_more_than_ten_megabytes_is_shown
+    large = saved(film: FILM.with(scene: Grain.new([Dots.png(1) + ("\0" * 11_000_000)])))
+    script = "#{::Asobi::Reel.inline_js(::Asobi::Reel::PAINTER.first)}\nmodule.exports.reel(JSON.parse(require('fs').readFileSync(0, 'utf8'))); console.log('ok')"
+
+    assert_equal "ok\n", Open3.capture2("node", "-e", script, stdin_data: JSON.generate(large)).first
+  end
+
+  def test_the_live_view_of_a_player_that_the_gem_doesnt_know_is_refused_at_once
+    ::Asobi::Edits.add("flat.js", { "a passage that asobi took out" => "" })
+
+    assert_raises(::Asobi::Edits::Moved) { live { Rostrum::Asobi::Screening.new(film: FILM, score: wave).show } }
+    assert_nil ::Asobi::Sketch.song
+  ensure
+    ::Asobi::Edits::LIST.delete("flat.js")
+  end
+
   # An empty mono WAVE file at 48 kHz, which asobi plays as a song.
   EMPTY_WAVE = ["RIFF", 36, "WAVE", "fmt ", 16, 1, 1, 48_000, 96_000, 2, 16, "data", 0].pack("a4Va4a4VvvVVvva4V")
 
   private def wave(name = "score.wav") = File.join(@folder, name).tap { File.binwrite(it, EMPTY_WAVE) }
 
-  private def saved(score: nil)
+  private def saved(film: FILM, score: nil)
     path = File.join(@folder, "film.html")
-    Rostrum::Asobi::Screening.new(film: FILM, score:).save(path)
+    Rostrum::Asobi::Screening.new(film:, score:).save(path)
     JSON.parse(File.read(path)[/\.update\((\{.*\})\);$/, 1])
   end
 

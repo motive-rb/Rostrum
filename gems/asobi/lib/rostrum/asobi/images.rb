@@ -6,9 +6,11 @@
 module Rostrum
   module Asobi
     module Images
-      module_function def write(image) = shown(image, Plate.of(image.png).inside)
+      module_function def write(image) = shown(image, Plate.inside(image.png))
 
       module_function def shown(image, plate) = Matrices.moved(image.middle, plate.art(image.width, image.height))
+
+      module_function def place(image) = "the image at #{image.x}, #{image.y}, #{image.width} wide and #{image.height} tall"
 
       module_function def read(file, width, height) = Rostrum::Image.new(png: png(file), x: width / -2.0, y: height / -2.0, width:, height:)
 

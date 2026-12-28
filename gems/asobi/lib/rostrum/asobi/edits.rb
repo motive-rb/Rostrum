@@ -14,6 +14,8 @@ module Asobi
 
     def self.apply(path, js) = Script.new(File.basename(path), js).edited
 
+    def self.check = LIST.each_key { Reel.inline_js(File.join(File.dirname(Reel::PLAYER), it)) }
+
     class Script < Data.define(:name, :text)
       def edited
         script = self #: Script

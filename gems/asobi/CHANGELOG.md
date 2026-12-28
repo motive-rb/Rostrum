@@ -7,6 +7,15 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- `Rostrum::Asobi::Screening` raises `Rostrum::Asobi::Undrawable` at a film whose images come to more than 15 MB, and names the frame and the image that went over. It showed such a film at fewer frames a second, or raised asobi's error, which named neither. A camera shoots a film however large its images are.
+- `Rostrum::Asobi::Screening#show` raises `Asobi::Edits::Moved` before it opens the live view, with a release of asobi whose player the gem doesn't know.
+
+### Fixed
+
+- `Rostrum::Asobi::Screening` shows an image of 10 to 15 MB, where the page showed an error in place of the film.
+
 ## [0.3.0] - 2026-12-28
 
 ### Added

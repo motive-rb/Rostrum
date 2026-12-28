@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # The images inside a page that shows a whole film, each there once. It can be a
+    # Writer's images.
+    class Inset
+      # How many characters of images in Base64 a page holds: as many as asobi's
+      # Canvas reel does.
+      LIMIT: Integer
+
+      # What an error says to do about a film that has more.
+      ADVICE: String
+
+      # A page without images.
+      def initialize: () -> void
+
+      # +image+ as asobi's, with its PNG inside. Raises ArgumentError when the page
+      # has no room for it.
+      def write: (Rostrum::Image image) -> untyped
+
+      # How many bytes +size+ characters of Base64 hold, in megabytes, in words.
+      def self.megabytes: (Integer size) -> String
+
+      private def plate: (Rostrum::Image image) -> Plate
+
+      private def hold: (String? address, Rostrum::Image image) -> void
+
+      private def full: (Rostrum::Image image) -> String
+
+      @plates: Hash[String, Plate]
+
+      @size: Integer
+    end
+  end
+end

@@ -21,11 +21,16 @@ module Rostrum
 
       def initialize: (film: Rostrum::Film, ?score: String?) -> void
 
-      # Writes the page that shows the film to +path+, with the score inside it.
+      # Writes the page that shows the film to +path+, with the score and the
+      # images inside it. Raises Undrawable, which names the frame, once the film's
+      # images come to more than 15 MB of PNG files, each counted once. A camera has
+      # no such limit.
       def save: (String path) -> String
 
       # Shows the film in asobi's live view, which follows the file of the
-      # sketch that calls it.
+      # sketch that calls it. Raises Undrawable as #save does, and
+      # Asobi::Edits::Moved, a RuntimeError, with a release of asobi whose player
+      # this gem doesn't know.
       def show: () -> untyped
 
       # Yields the film's frames as asobi's motion, played once from a click,

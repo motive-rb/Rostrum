@@ -12,6 +12,9 @@ module Rostrum
       # +image+ as asobi's, whose file is +plate+.
       def self?.shown: (Rostrum::Image image, Plate plate) -> untyped
 
+      # What an error calls +image+: where it is and how large.
+      def self?.place: (Rostrum::Image image) -> String
+
       # The image of +file+, +width+ by +height+ around the origin. Raises
       # Unsupported for a file that isn't a PNG, such as a JPEG.
       def self?.read: (::Asobi::ImageFile file, Float width, Float height) -> Rostrum::Image

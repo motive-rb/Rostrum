@@ -6,9 +6,14 @@
 module Rostrum
   module Asobi
     class Loop < Data.define(:paper, :arts)
-      def self.of(film) = new(Paper.new(film.stage), clickable(film).map { Writer.art(it) })
+      def self.of(film) = new(Paper.new(film.stage), written(clickable(film)))
 
-      def self.clickable(film) = film.pictures.map { Rostrum::Group.new(pictures: [film.stage.backdrop, it]) }.to_a
+      def self.clickable(film) = film.pictures.map { Rostrum::Group.new(pictures: [film.stage.backdrop, it]) }
+
+      def self.written(pictures)
+        writer = Writer.new(images: Inset.new)
+        pictures.each_with_index.map { |picture, number| Undrawable.in_frame(number) { writer.art(picture) } }.to_a
+      end
 
       def frames = arts.size
 

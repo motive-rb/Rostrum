@@ -16,11 +16,11 @@ module Rostrum
         new(path: "image.png", id: id(png), kind: :png, width:, height:, turn: 1, data: png)
       end
 
+      def self.inside(png) = of(png).then { it.with(src: it.data_uri) }
+
       def self.id(png) = Digest::SHA256.hexdigest(png)[0, 12].to_s
 
       def self.size(png) = png.byteslice(16, 8).to_s.unpack("NN") #: [Integer?, Integer?]
-
-      def inside = with(src: data_uri)
 
       def beside(page)
         path = File.join(page, name = "assets/#{id}.png")
@@ -40,5 +40,8 @@ end
 module Asobi
   ImageFile.singleton_class.prepend(Rostrum::Asobi::Plate::Exempt)
 
-  Edits.add("check.js", { "list(v, 1, 16, \"images\")" => "list(v, 1, Infinity, \"images\")" })
+  Edits.add("check.js", {
+    "list(v, 1, 16, \"images\")" => "list(v, 1, Infinity, \"images\")",
+    "MAX_IMAGE: 14000000" => "MAX_IMAGE: 20000000",
+  })
 end

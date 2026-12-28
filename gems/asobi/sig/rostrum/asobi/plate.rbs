@@ -14,6 +14,10 @@ module Rostrum
       # The plate of the PNG file +png+, which has no address yet.
       def self.of: (String png) -> Plate
 
+      # The plate of the PNG file +png+ with the whole file as its address, so that
+      # the reel of a picture has it inside.
+      def self.inside: (String png) -> Plate
+
       # What names +png+ among the images of a page, as asobi names one: the first 12
       # hexadecimal digits of its SHA-256.
       def self.id: (String png) -> String
@@ -21,10 +25,6 @@ module Rostrum
       # How many pixels wide and tall +png+ says it is, or +nil+ for each when it
       # ends before that.
       def self.size: (String png) -> [Integer?, Integer?]
-
-      # The plate with the whole file as its address, so that the reel of a
-      # picture has it inside.
-      def inside: () -> Plate
 
       # The plate as a file in +assets+ beside the page, in the folder +page+,
       # which it writes unless it is there.

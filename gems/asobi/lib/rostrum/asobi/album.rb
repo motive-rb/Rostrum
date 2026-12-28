@@ -26,9 +26,7 @@ module Rostrum
         Images.shown(image, plate)
       end
 
-      def refuse(unread) = unread.each { |name| raise ArgumentError, "Chrome can't read the image #{Album.place(@images.fetch(name))}" }
-
-      def self.place(image) = "at #{image.x}, #{image.y}, #{image.width} wide and #{image.height} tall"
+      def refuse(unread) = unread.each { |name| raise ArgumentError, "Chrome can't read #{Images.place(@images.fetch(name))}" }
 
       private def drop(before) = FileUtils.rm_f(paths(before.keys - @images.keys))
 

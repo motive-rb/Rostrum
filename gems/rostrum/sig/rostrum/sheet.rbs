@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Pictures of a film side by side, laid out as large as they are, and then
+  # shrunk together until they fit one frame.
+  class Sheet < Data
+    # The gray around the pictures and between them.
+    GRAY: Look
+
+    # A sheet as large as +stage+, of +pictures+ that were made for it.
+    def self.new: (Stage stage, Array[picture] pictures) -> instance
+
+    def initialize: (stage: Stage, pictures: Array[picture]) -> void
+
+    # What the pictures were made for.
+    attr_reader stage: Stage
+
+    # The pictures, in order.
+    attr_reader pictures: Array[picture]
+
+    # The sheet, as a picture. Raises ArgumentError without pictures.
+    def picture: () -> Group
+
+    private def shrunk: () -> Placed
+
+    # Each picture as a camera shows it on a frame: on the stage's background, and
+    # cut at the frame's edges.
+    private def frames: () -> Array[Styled]
+
+    private def on_stage: (picture picture) -> Group
+
+    private def window: () -> Look
+
+    private def grid: () -> Grid
+
+    private def edges: () -> Rect
+  end
+end

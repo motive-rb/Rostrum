@@ -69,6 +69,18 @@ module Rostrum
     # ArgumentError when they aren't a WAVE file's, or its sound is compressed.
     def stretch: (Float from, Float to) -> Film
 
+    # One picture that has the scene at each of +times+, side by side: in the
+    # order given, left to right and then down, in as near to a square as they
+    # fit, with plain gray between neighbors. It is as large as the stage, however
+    # many times there are, and a picture like any other.
+    #
+    #   camera.shoot(film.stage, [film.sheet(0.5, 3.0, 7.25, 12.0)]) { |frame| sheet = frame }
+    #
+    # The camera draws each at the size it has there, so its lines and words are
+    # as sharp as that size lets them be. A sheet of one time is what #still
+    # shoots at that time. Raises ArgumentError without a time.
+    def sheet: (*Float times) -> picture
+
     private def shoot_at: (_Camera camera, Float time) { (Frame frame) -> void } -> void
   end
 end

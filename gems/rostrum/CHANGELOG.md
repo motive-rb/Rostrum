@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Film#sheet` answers one picture that has every moment you ask for, side by side, so that you can compare them in one frame.
+
 ## [0.2.10] - 2026-12-28
 
 ### Added

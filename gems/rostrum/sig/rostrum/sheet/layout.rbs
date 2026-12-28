@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Sheet < Data
+    # Where the frames of a sheet go: left to right and then down.
+    class Layout < Data
+      # The layout of the columns +across+ and the rows +down+.
+      def self.new: (Span across, Span down) -> instance
+
+      def initialize: (across: Span, down: Span) -> void
+
+      # Its columns.
+      attr_reader across: Span
+
+      # Its rows.
+      attr_reader down: Span
+
+      # +frames+ in their places, shrunk together until they fit one.
+      def shrunk: (Array[picture] frames) -> Placed
+
+      private def laid_out: (Array[picture] frames) -> Array[Placed]
+
+      private def rows: (Array[picture] frames) -> Enumerator[Array[picture], Array[picture]]
+
+      # +frames+ side by side, each at its size, +top+ down.
+      private def in_row: (Array[picture] frames, Float top) -> Array[Placed]
+
+      private def shrinking: () -> Matrix
+
+      private def scale: () -> Float
+    end
+  end
+end

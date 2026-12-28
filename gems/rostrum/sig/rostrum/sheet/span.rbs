@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Sheet < Data
+    # Frames in a row, or in a column, with a gap between neighbors. The middle of
+    # them all is the middle of one frame.
+    class Span < Data
+      # A span of +parts+ frames, each +length+ long, +gap+ apart.
+      def self.new: (Float length, Integer parts, Float gap) -> instance
+
+      def initialize: (length: Float, parts: Integer, gap: Float) -> void
+
+      # How long a frame is.
+      attr_reader length: Float
+
+      # How many frames there are.
+      attr_reader parts: Integer
+
+      # How far apart neighbors are.
+      attr_reader gap: Float
+
+      # Where frame +part+ starts, counting from 0.
+      def start: (Integer part) -> Float
+
+      # What to multiply the span by to make it as long as one frame.
+      def shrinking: () -> Float
+
+      # Where the middle of the span is.
+      def middle: () -> Float
+
+      private def first: () -> Float
+
+      private def whole: () -> Float
+
+      private def pitch: () -> Float
+    end
+  end
+end

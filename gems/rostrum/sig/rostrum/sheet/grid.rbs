@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Sheet < Data
+    # How many columns and rows a sheet's frames take, in as near to a square as
+    # they fit, and how far apart they are.
+    class Grid < Data
+      # How far apart neighbors are, as a share of a frame's shorter side.
+      GAP: Float
+
+      # The grid of +count+ frames as large as +frame+. Raises ArgumentError for
+      # none.
+      def self.new: (Rect frame, Integer count) -> instance
+
+      def initialize: (frame: Rect, count: Integer) -> void
+
+      # What a frame covers.
+      attr_reader frame: Rect
+
+      # How many frames there are.
+      attr_reader count: Integer
+
+      # Where they go.
+      def layout: () -> Layout
+
+      private def across: () -> Span
+
+      private def down: () -> Span
+
+      private def columns: () -> Integer
+
+      private def rows: () -> Integer
+
+      private def span: (Float length, Integer parts) -> Span
+
+      private def shorter: () -> Float
+    end
+  end
+end

@@ -89,6 +89,16 @@ class ProjectorTest < Minitest::Test
     assert_equal "[nil, nil]", loaded
   end
 
+  def test_render_without_ffmpeg_exits_1_with_what_to_install = in_folder do
+    skip "Fails until issue 15 is fixed: https://github.com/motive-rb/Rostrum/issues/15"
+    message = "Writing a video takes ffmpeg, and there's no ffmpeg on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.\n"
+    before, ENV["PATH"] = ENV.fetch("PATH"), Dir.pwd
+
+    assert_equal [1, message], command("--render", "--camera", "plain", cameras: { "plain" => -> { Camera.new } }).drop(1)
+  ensure
+    ENV["PATH"] = before if before
+  end
+
   private def projector(cameras = {}) = Rostrum::Projector.new(name: "film", score: @score, cameras:) { film(it) }
 
   private def command(*arguments, cameras: {})

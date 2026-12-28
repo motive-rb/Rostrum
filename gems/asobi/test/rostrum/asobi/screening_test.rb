@@ -81,12 +81,12 @@ class ScreeningTest < Minitest::Test
   end
 
   def test_the_live_view_of_a_player_that_the_gem_doesnt_know_is_refused_at_once
-    ::Asobi::Edits.add("flat.js", { "a passage that asobi took out" => "" })
+    Rostrum::Asobi.const_get(:Edits).add("flat.js", { "a passage that asobi took out" => "" })
 
-    assert_raises(::Asobi::Edits::Moved) { live { Rostrum::Asobi::Screening.new(film: FILM, score: wave).show } }
+    assert_raises(Rostrum::Asobi::Moved) { live { Rostrum::Asobi::Screening.new(film: FILM, score: wave).show } }
     assert_nil ::Asobi::Sketch.song
   ensure
-    ::Asobi::Edits.const_get(:LIST).delete("flat.js")
+    Rostrum::Asobi.const_get(:Edits).const_get(:LIST).delete("flat.js")
   end
 
   # An empty mono WAVE file at 48 kHz, which asobi plays as a song.

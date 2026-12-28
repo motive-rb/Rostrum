@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: MIT-0
 
 # film_song.rb has nothing to declare: it only adds edits of the player's
-# scripts to Asobi::Edits::LIST.
+# scripts to Edits::LIST.
 
-module Asobi
+module Rostrum
+  module Asobi
+  end
 end

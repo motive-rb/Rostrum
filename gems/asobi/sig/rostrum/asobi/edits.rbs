@@ -1,15 +1,12 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: MIT-0
 
-module Asobi
-  # The changes that rostrum-asobi makes to asobi's player, whose error says
-  # that a release of asobi has a player this gem doesn't know.
-  module Edits
-    # A passage to edit that isn't where asobi 0.5.1 has it, as in another
-    # version of asobi.
+module Rostrum
+  module Asobi
+    # A release of asobi has a player that rostrum-asobi doesn't know: a passage
+    # that it edits isn't where asobi 0.5.1 has it. The camera, the ruler, and the
+    # pages raise it, with the passage in its message.
     class Moved < RuntimeError
-      # The error for the passage +old+ of the script +name+.
-      def initialize: (String name, String old) -> void
     end
   end
 end

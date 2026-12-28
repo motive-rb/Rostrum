@@ -31,7 +31,7 @@ module Rostrum
       end
     end
 
-    ::Asobi::Edits.add("paint.js", {
+    Edits.add("paint.js", {
       "  p.families = reel.fonts.map((names) => names.map(" => <<~'JS'.chomp,
         var WEIGHT = /^asobi-weight-(\d+)$/;
         p.weights = reel.fonts.map((names) => names.filter((n) => WEIGHT.test(n)).map((n) => WEIGHT.exec(n)[1] + " ").join(""));
@@ -41,7 +41,7 @@ module Rostrum
       "t.align, sh[2] + \"px \"" => "t.align, p.weights[sh[3]] + sh[2] + \"px \"",
     })
 
-    ::Asobi::Edits.add("paint.js", {
+    Edits.add("paint.js", {
       "p.parts = []; p.tables = [];" => <<~'JS'.chomp,
         p.parts = []; p.tables = [];
         p.spacings = reel.fonts.map((names) => +(/asobi-spacing-(-?[\d.]+)/.exec(names.join()) || [0, 0])[1]);

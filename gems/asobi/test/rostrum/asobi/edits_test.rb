@@ -7,10 +7,13 @@ require "stringio"
 require "test_helper"
 
 class AsobiEditsTest < Minitest::Test
-  def test_an_edit_applies_at_its_one_place = assert_equal "let b = 2;", Asobi::Edits.const_get(:Script).new("x.js", "let a = 2;").edit("a", "b").text
+  EDITS = Rostrum::Asobi.const_get(:Edits)
+  SCRIPT = EDITS.const_get(:Script)
+
+  def test_an_edit_applies_at_its_one_place = assert_equal "let b = 2;", SCRIPT.new("x.js", "let a = 2;").edit("a", "b").text
 
   def test_an_edit_whose_place_moved_is_refused
-    error = assert_raises(Asobi::Edits::Moved) { Asobi::Edits.const_get(:Script).new("x.js", "a; a;").edit("a", "b") }
+    error = assert_raises(Rostrum::Asobi::Moved) { SCRIPT.new("x.js", "a; a;").edit("a", "b") }
 
     assert_equal "rostrum-asobi draws with asobi 0.5.1's player, and can't with that of asobi #{Asobi::VERSION}, whose x.js differs at a", error.message
   end

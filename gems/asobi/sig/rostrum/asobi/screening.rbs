@@ -29,7 +29,7 @@ module Rostrum
 
       # Shows the film in asobi's live view, which follows the file of the
       # sketch that calls it. Raises Undrawable as #save does, and
-      # Asobi::Edits::Moved, a RuntimeError, with a release of asobi whose player
+      # Asobi::Moved, a RuntimeError, with a release of asobi whose player
       # this gem doesn't know.
       def show: () -> untyped
     end

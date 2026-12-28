@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** The error for a release of asobi whose player the gem doesn't know is `Rostrum::Asobi::Moved`, where it was `Asobi::Edits::Moved`, so rescue it by its new name. The gem adds no name to `Asobi`.
+
 ## [0.4.0] - 2026-12-28
 
 ### Removed

@@ -51,7 +51,7 @@ module Rostrum
       # its player can't draw: one with an image that Chrome can't read, or with more
       # shapes and words in it than asobi's reel holds, which is 200,000 of them and
       # 20,000,000 characters.
-      # Raises Asobi::Edits::Moved, a RuntimeError, with a release of asobi whose
+      # Raises Asobi::Moved, a RuntimeError, with a release of asobi whose
       # player this gem doesn't know, and IOError when Chrome stops answering.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
     end

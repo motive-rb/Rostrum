@@ -14,7 +14,7 @@ Gem::Specification.new do |spec|
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSE*.txt"]
   # This gem edits the scripts of asobi 0.5.1's player by their text, and reads
   # and writes its pictures by classes that its next minor release may change.
-  # Where a later 0.5 differs at an edit, Asobi::Edits raises an error.
+  # Where a later 0.5 differs at an edit, the gem raises an error.
   spec.add_dependency "asobi", "~> 0.5.1"
   spec.add_dependency "rostrum", "~> 0.1"
   spec.metadata["rubygems_mfa_required"] = "true"

@@ -7,6 +7,7 @@ module Rostrum
   #
   # Those three numbers don't add up as light does, and halfway between two of
   # them doesn't look halfway. Mix colors with #mix, and add them up as #light.
+  # Both answer the same on every system, to the last digit.
   class Color < Kept
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]

@@ -47,12 +47,12 @@ module Rostrum
     # every letter count as far as it goes. Without a ruler, a picture with words
     # raises ArgumentError.
     #
-    # The rectangle can be larger than what shows where
+    # The rectangle can be larger than what shows in three cases:
     #
-    # * a clip hides part of a shape: what is left counts as the rectangle that the
+    # * A clip hides part of a shape. What is left counts as the rectangle that the
     #   shape's bounds and the window's have in common.
-    # * a path's outlines cancel each other out: it counts as far as they go.
-    # * an image is clear at its edges: it counts whole.
+    # * A path's outlines cancel each other out. It counts as far as they go.
+    # * An image is clear at its edges. It counts whole.
     def bounds: (?ruler: _Ruler?) -> Rect?
 
     # How far the farthest-moving mark went from the picture +earlier+ to this one,

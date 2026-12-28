@@ -8,6 +8,7 @@ module Rostrum
     class Cel
       OVER = %i[alpha premultiplied].freeze
       WINDOW = %i[add add zero zero srcalpha srcalpha].freeze
+      BLENDS = { multiply: [%i[add add dstcolor zero oneminussrcalpha one], %i[add add oneminusdstalpha oneminusdstalpha one one]], add: [%i[add add one one one one]] }.freeze #: Hash[Rostrum::blend, Array[Array[Symbol]]]
 
       attr_reader :margin
 
@@ -26,13 +27,17 @@ module Rostrum
 
       def over(opacity = 1.0) = lay(Placing.faded(opacity)) { nil }
 
-      def window = lay(Placing::WHOLE) { |graphics, _| graphics.blend_state = WINDOW }
+      def window = mix(WINDOW)
+
+      def blend(mode) = BLENDS.fetch(mode).each { mix(it) }
 
       def lay(placing) = @pen.afresh do |graphics|
         graphics.blend_mode = OVER
         yield graphics, @canvas
         stamp(graphics, placing)
       end
+
+      private def mix(state) = lay(Placing::WHOLE) { |graphics, _| graphics.blend_state = state }
 
       private def stamp(graphics, placing)
         graphics.color = placing.color

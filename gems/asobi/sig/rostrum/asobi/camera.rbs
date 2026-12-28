@@ -36,8 +36,10 @@ module Rostrum
       def width: (String text, Rostrum::Font font) -> Float
 
       # Has Chrome draw each of +pictures+ on +stage+, a minute of frames to
-      # a page, and yields each frame as a PNG. Raises IOError when Chrome
-      # stops answering.
+      # a page, and yields each frame as a PNG. Raises ArgumentError for a
+      # picture with the blend <tt>:add</tt>, which asobi 0.4.0 can't draw,
+      # before it yields any frame of that minute, and IOError when Chrome stops
+      # answering.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
 
       @chrome: Array[String]

@@ -25,7 +25,7 @@ class MadeOfTest < Minitest::Test
     Placed => { matrix: Matrix.translation(1.0, 1.0), picture: SQUARE },
     Styled => { look: Look.new, picture: SQUARE },
     Group => { pictures: [SQUARE], look: Look.new },
-    Look => { fill: RED, stroke: :none, stroke_width: 1.0, opacity: 0.5, effects: [Clip.new(SQUARE), Shadow.new(color: RED)] },
+    Look => { fill: RED, stroke: :none, stroke_width: 1.0, opacity: 0.5, effects: [Clip.new(SQUARE), Shadow.new(color: RED)], blend: :add },
     Shadow => { right: 1.0, down: 1.0, blur: 1.0, color: RED, opacity: 1.0 },
     Clip => { window: SQUARE },
     Matrix => { a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: 0.0, f: 0.0 },
@@ -56,7 +56,9 @@ class MadeOfTest < Minitest::Test
     assert_refused("Font's weight takes a real number", "not nil") { Font.new(family: "Menlo", size: 1.0, weight: nil) }
   end
 
-  def test_a_look_may_leave_out_what_is_as_around_it = assert_kind_of Look, Look.new(fill: nil, stroke: nil, stroke_width: nil, opacity: nil)
+  def test_a_look_may_leave_out_what_is_as_around_it = assert_kind_of Look, Look.new(fill: nil, stroke: nil, stroke_width: nil, opacity: nil, blend: nil)
+
+  def test_a_look_blends_in_the_two_ways_it_has = assert_refused("Look's blend takes :multiply, :add, or nil, not :screen") { Look.new(blend: :screen) }
 
   def test_a_matrix_of_another_gem_is_refused_with_the_way_to_make_one = assert_refused("Placed's matrix takes a Rostrum::Matrix, not a MadeOfTest::Transform", "Rostrum::Matrix.of makes one from anything with a to f") { Placed.new(Transform.new(1, 0, 0, 1, 0, 0), SQUARE) }
 

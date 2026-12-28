@@ -5,7 +5,7 @@ module Rostrum
   module Asobi
     # Looks: asobi's styles, and Rostrum's looks.
     module Looks
-      # How each field of a look is translated.
+      # How each of a look's paints, and its opacity, is translated.
       FIELDS: Hash[Symbol, untyped]
 
       # +style+ as a look; raises Unsupported for a part Rostrum can't hold.
@@ -17,8 +17,10 @@ module Rostrum
       # The keys of +style+ that a look can't hold.
       def self?.unknown: (Hash[Symbol, untyped] style) -> Array[Symbol]
 
-      # +look+ as asobi's style, with as many of its effects as one style holds
-      # (Layers.write).
+      # The effects and the blend of +style+, as members of a look.
+      def self?.layered: (Hash[Symbol, untyped] style) -> Hash[Symbol, untyped]
+
+      # +look+ as asobi's style, but for its effects and its blend (Layers).
       def self?.write: (Rostrum::Look look) -> Hash[Symbol, untyped]
 
       # Each field through its translation, +way+ (<tt>:read</tt> or

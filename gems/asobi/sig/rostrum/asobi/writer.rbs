@@ -6,7 +6,8 @@ module Rostrum
     # The painter Rostrum hands a picture to, which writes it as asobi art,
     # as asobi's words would make it.
     module Writer
-      # +picture+ as asobi art.
+      # +picture+ as asobi art. Raises ArgumentError for a blend that asobi
+      # lacks.
       def self?.art: (Rostrum::picture picture) -> untyped
 
       # A rectangle, moved from the origin to where its middle is.
@@ -29,6 +30,10 @@ module Rostrum
 
       # A group.
       def self?.group: (Rostrum::Group group) -> untyped
+
+      # A styled picture or a group whose look has a blend. Raises ArgumentError
+      # for <tt>:add</tt>, which asobi 0.4.0 lacks.
+      def self?.blended: (Rostrum::Styled | Rostrum::Group arrangement) -> untyped
 
       # Each of +pictures+ as asobi art.
       def self?.arts: (Array[Rostrum::picture] pictures) -> Array[untyped]

@@ -7,6 +7,10 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Draw a look's blend: `:multiply`, which darkens what lies under the layer, or `:add`, which brightens it.
+
 ## [0.2.1] - 2026-12-28
 
 ### Changed

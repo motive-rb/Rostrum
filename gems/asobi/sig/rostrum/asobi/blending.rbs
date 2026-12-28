@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # Blends, which asobi's style holds as the last of its effects.
+    module Blending
+      # asobi's name for each blend that it has too.
+      NAMES: Hash[Rostrum::blend, String]
+
+      # The blend that asobi calls +name+, as a member of a look, or no member for
+      # +nil+; raises Unsupported for one that Rostrum lacks.
+      def self?.read: (String? name) -> { ?blend: Rostrum::blend }
+
+      # The blend of +look+, by its kind, as asobi's style has it, or nothing for
+      # a look without one, or one of a rostrum from before looks had blends.
+      def self?.entries: (Rostrum::Look look) -> Array[[Symbol, untyped]]
+
+      # asobi's name for +blend+; raises ArgumentError for one that asobi lacks.
+      def self?.name: (untyped blend) -> String
+    end
+  end
+end

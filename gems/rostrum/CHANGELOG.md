@@ -7,6 +7,11 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Look` takes a `blend:`, by which the finished layer mixes with what lies under it. `:multiply` darkens, as shade and a paper's grain do, and `:add` brightens, as light does. It takes a release of your camera's gem that can blend: `rostrum-core_graphics` and `rostrum-lota` draw both, and `rostrum-asobi` draws `:multiply`. An earlier release raises `NoMethodError` at a picture with a blend.
+- A camera of your own draws a blend when its painter has a `blended` method, and its layer a `blend`.
+
 ## [0.2.3] - 2026-12-27
 
 ### Added

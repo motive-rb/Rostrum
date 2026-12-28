@@ -45,6 +45,7 @@ class ReaderTest < Minitest::Test
     "an ellipse" => -> { ellipse },
     "a gradient" => -> { rect.colored(from: :red, to: :blue) },
     "the effect glow" => -> { rect.glowing },
+    "a look's blend screen" => -> { rect.blended(:screen) },
     "a part that reacts" => -> { circle.pulse.when_clicked },
   }.freeze
 
@@ -52,7 +53,9 @@ class ReaderTest < Minitest::Test
     assert_includes assert_raises(Rostrum::Asobi::Unsupported) { Reader.picture(instance_exec(&picture)) }.message, what
   end
 
-  def test_a_look_rostrum_cant_hold_is_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.picture(rect.blended(:screen)) }
+  def test_a_look_keeps_its_multiply = assert_equal Look.new(blend: :multiply), Reader.picture(rect.blended(:multiply)).look
+
+  def test_a_look_blended_as_usual_has_no_blend = assert_equal Look.new, Reader.picture(rect.blended(:normal)).look
 
   def test_words_lined_up_by_an_edge_are_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.text("ruby", 16.0, "Menlo", :left, 0.0, 0.0) }
 end

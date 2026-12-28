@@ -3,10 +3,13 @@
 
 module Rostrum
   module CoreGraphics
-    # A look's opacity and effects, as Core Graphics' transparency layers, each
-    # inside the next: what is inside, then its opacity, then each effect.
+    # A look's opacity, effects, and blend, as Core Graphics' transparency
+    # layers, each inside the next, in the order the look puts them on.
     # Rostrum::_Layer.
     class Layer
+      # The mode of Core Graphics for each blend.
+      BLENDS: Hash[Rostrum::blend, :KCGBlendModeMultiply | :KCGBlendModePlusLighter]
+
       # A layer on +canvas+ of what the block draws, whose windows +painter+
       # paints.
       def initialize: (Canvas canvas, Painter painter) { () -> void } -> void
@@ -23,6 +26,9 @@ module Rostrum
       # Puts the layer so far in one that keeps as much of each pixel as
       # +clip+'s window covers.
       def clip: (Rostrum::Clip clip) -> void
+
+      # Mixes the layer so far with what lies under it, by +mode+.
+      def blend: (Rostrum::blend mode) -> void
 
       private def cut: (^() -> void drawing, Rostrum::picture window) -> void
 

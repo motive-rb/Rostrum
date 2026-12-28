@@ -21,7 +21,7 @@ module Rostrum
     SLOTS = { look: Look::SLOT, picture: Slot.picture }.freeze
     private_constant :SLOTS
 
-    def draw(painter) = painter.styled(self)
+    def draw(painter) = look.blend ? painter.blended(self) : painter.styled(self)
 
     def pictures = [picture]
 
@@ -36,7 +36,7 @@ module Rostrum
 
     def initialize(pictures:, look: Look.new) = super
 
-    def draw(painter) = painter.group(self)
+    def draw(painter) = look.blend ? painter.blended(self) : painter.group(self)
 
     private def slots = SLOTS
   end

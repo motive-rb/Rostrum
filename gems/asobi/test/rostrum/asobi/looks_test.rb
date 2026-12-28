@@ -50,6 +50,18 @@ class LooksTest < Minitest::Test
 
   def test_different_effects_share_a_layer_in_their_order = assert_equal [%w[clip shadow]], looks(in_look(SQUARE, effects: [Clip.new(WINDOW), SHADOW])).map { it.fetch("effects").map(&:first) }
 
+  def test_a_blend_goes_round_every_layer_of_the_look = assert_equal [{ "effects" => [CAST], "blend" => "multiply" }, { "alpha" => 0.5, "effects" => [CAST] }], looks(in_look(SQUARE, opacity: 0.5, effects: [SHADOW, SHADOW], blend: :multiply))
+
+  def test_a_blend_inside_a_blend_stays
+    twice = in_look(Placed.new(Matrix.translation(3.0, 0.0), in_look(SQUARE, blend: :multiply)), blend: :multiply)
+
+    assert_equal [{ "blend" => "multiply" }] * 2, looks(twice)
+  end
+
+  def test_a_blend_that_asobi_lacks_is_refused = [Styled.new(Look.new(blend: :add), SQUARE), Group.new(pictures: [SQUARE], look: Look.new(blend: :add))].each do |lit|
+    assert_equal "asobi 0.4.0 can't draw the blend :add, only :multiply", assert_raises(ArgumentError) { Rostrum::Asobi::Writer.art(lit) }.message
+  end
+
   private def in_look(picture, **look) = Styled.new(Look.new(**look), picture)
 
   private def reel(picture) = ::Asobi::Reel.of(Rostrum::Asobi::Writer.art(picture))

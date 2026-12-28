@@ -12,7 +12,7 @@ module Rostrum
       def framework: (String name) -> void
 
       # The enumeration constant +name+.
-      def const_get: (:KCGLineJoinRound | :KCGLineCapRound | :KCGInterpolationHigh | :KCGImageAlphaPremultipliedLast | :KCGBlendModeDestinationIn | :KCTFontUIFontSystem name) -> Integer
+      def const_get: (:KCGLineJoinRound | :KCGLineCapRound | :KCGInterpolationHigh | :KCGImageAlphaPremultipliedLast | :KCGBlendModeDestinationIn | :KCGBlendModeMultiply | :KCGBlendModePlusLighter | :KCTFontUIFontSystem name) -> Integer
                    # The string constant +name+, such as an attribute's key.
                    | (:KCGColorSpaceSRGB | :KCTFontFamilyNameAttribute | :KCTFontTraitsAttribute | :KCTFontWeightTrait | :KCTFontAttributeName | :KCTForegroundColorFromContextAttributeName | :KCTKernAttributeName name) -> Object
                    # The struct +name+.

@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Added
+
+- Draw a look's blend: `:multiply`, which darkens what lies under the layer, or `:add`, which brightens it.
+
 ## [0.2.2] - 2026-12-28
 
 ### Changed

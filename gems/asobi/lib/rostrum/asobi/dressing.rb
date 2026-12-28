@@ -8,7 +8,10 @@ module Rostrum
     module Dressing
       module_function def around(look, art) = put(look) { dressed(it, art) }
 
-      module_function def put(look) = Layers.over(look.effects).reduce(yield(Looks.write(look))) { |art, effects| worn({ effects: }, art) }
+      module_function def put(look)
+        first, *others = Layers.of(look)
+        others.reduce(yield({ **Looks.write(look), effects: first }.compact)) { |art, effects| worn({ effects: }, art) }
+      end
 
       module_function def dressed(style, art) = (style.key?(:effects) || dressed?(art)) ? worn(style, art) : ::Asobi.restyle(art) { it.merge(style) }
 

@@ -46,7 +46,8 @@ module Rostrum
     # The picture styled.
     attr_reader picture: picture
 
-    # Hands it to +painter+'s +styled+.
+    # Hands it to +painter+'s +styled+, or to its +blended+ when the look has a
+    # blend.
     def draw: (_Painter painter) -> void
 
     # The picture, alone in an Array, so that a painter can draw a styled
@@ -75,7 +76,8 @@ module Rostrum
     # How they are painted.
     attr_reader look: Look
 
-    # Hands it to +painter+'s +group+.
+    # Hands it to +painter+'s +group+, or to its +blended+ when the look has a
+    # blend.
     def draw: (_Painter painter) -> void
 
     private def slots: () -> Hash[Symbol, untyped]

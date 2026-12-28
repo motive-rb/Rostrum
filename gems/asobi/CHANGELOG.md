@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Added
+
+- Draw a look's blend `:multiply`, read it from asobi's `multiply`, and write it back. asobi 0.4.0 has no `add`, so a picture with the blend `:add` raises `ArgumentError`.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

@@ -3,8 +3,8 @@
 
 module Rostrum
   module Lota
-    # A look's opacity and effects, as cels, each laid on the next: what is
-    # inside, then its opacity, then each effect. Rostrum::_Layer.
+    # A look's opacity, effects, and blend, as cels, each laid on the next, in the
+    # order the look puts them on. Rostrum::_Layer.
     class Layer
       # A layer of what the block draws, whose windows +painter+ paints.
       def initialize: (Studio studio, Painter painter) { () -> void } -> void
@@ -20,6 +20,9 @@ module Rostrum
 
       # Keeps as much of the layer so far as +clip+'s window covers.
       def clip: (Rostrum::Clip clip) -> void
+
+      # Mixes the layer so far with what lies under it, by +mode+.
+      def blend: (Rostrum::blend mode) -> void
 
       private def cut: (^() -> void drawing, Rostrum::picture window) -> void
 

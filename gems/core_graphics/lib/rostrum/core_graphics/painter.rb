@@ -26,6 +26,8 @@ module Rostrum
 
       def group(group) = within(group)
 
+      def blended(arrangement) = within(arrangement)
+
       private def within(arrangement)
         look = arrangement.look
         layer(arrangement.pictures, look.inside(@look)).draw(look)

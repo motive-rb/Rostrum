@@ -221,6 +221,16 @@ class CameraTest < Minitest::Test
     assert_equal %i[CTLineDraw CGContextDrawImage], draw(Group.new(pictures: [], look: Look.new(effects: [Clip.new(words), Clip.new(image)]))).map(&:first) & %i[CTLineDraw CGContextDrawImage]
   end
 
+  { multiply: :KCGBlendModeMultiply, add: :KCGBlendModePlusLighter }.each do |blend, mode|
+    define_method(:"test_#{blend}_mixes_the_finished_layer_with_what_lies_under_it") do
+      expected = [[:CGContextSaveGState], [:CGContextSetBlendMode, mode], [:CGContextBeginTransparencyLayer, nil], [:CGContextEndTransparencyLayer], [:CGContextRestoreGState]]
+
+      assert_equal expected, draw(Group.new(pictures: [], look: Look.new(blend:)))
+    end
+  end
+
+  def test_a_blend_goes_round_the_opacity_and_the_effects = assert_equal "blend(shadow(opacity(picture)))", draw(Styled.new(Look.new(opacity: 0.5, effects: [Shadow.new(color: RED)], blend: :add), SQUARE)).filter_map { NESTING[it.first] }.join.sub("window", "blend")
+
   # A layer is in parentheses, after what it is drawn with: an opacity, a shadow,
   # or a window's mode.
   NESTING = { CGContextBeginTransparencyLayer: "(", CGContextEndTransparencyLayer: ")", CGContextSetAlpha: "opacity", CGContextSetShadowWithColor: "shadow", CGContextSetBlendMode: "window", CGContextDrawPath: "picture" }.freeze

@@ -13,6 +13,12 @@ module Rostrum
       # drawn on it.
       WINDOW: Array[Symbol]
 
+      # LÖVE's blend states that mix it with what is there, for each blend, laid
+      # one after the other. Multiplying takes two, since the colors of both are
+      # multiplied by their alpha: one for where something is there, and one for
+      # where nothing is, which leaves an opaque canvas as it was.
+      BLENDS: Hash[Rostrum::blend, Array[Array[Symbol]]]
+
       # A cel of +canvas+, for +easel+, that goes +margin+ pixels beyond the
       # frame on each side.
       def initialize: (Easel easel, _Texture canvas, Integer margin) -> void
@@ -30,9 +36,14 @@ module Rostrum
       # Keeps as much of what is there as it covers.
       def window: () -> void
 
+      # Mixes it with what is there, by +mode+.
+      def blend: (Rostrum::blend mode) -> void
+
       # Lays it on what is there as +placing+ says, with what the block sets,
       # given the graphics and the canvas.
       def lay: (Placing placing) { (_Graphics graphics, _Texture canvas) -> void } -> void
+
+      private def mix: (Array[Symbol] state) -> void
 
       private def stamp: (_Graphics graphics, Placing placing) -> void
 

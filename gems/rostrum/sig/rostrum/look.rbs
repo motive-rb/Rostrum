@@ -5,12 +5,16 @@ module Rostrum
   # How a fill or a line is painted: in a color, or not at all.
   type paint = Color | :none
 
+  # How a layer mixes with what lies under it, other than over it.
+  type blend = :multiply | :add
+
   # Something done to a styled picture once it is drawn.
   type effect = Shadow | Clip
 
   # What a camera puts a look on, once it has drawn what is inside: one method
-  # for an opacity, and one for each kind of effect. The look's +apply+ calls
-  # them in the order that they go on in, each around all before it.
+  # for an opacity, one for each kind of effect, and one for a blend. The look's
+  # +apply+ calls them in the order that they go on in, each around all before
+  # it.
   interface _Layer
     # Makes the layer +opacity+ times as opaque.
     def fade: (Float opacity) -> void
@@ -20,6 +24,9 @@ module Rostrum
 
     # Shows the layer only through +clip+'s window.
     def clip: (Clip clip) -> void
+
+    # Mixes the layer with what lies under it, by +mode+.
+    def blend: (blend mode) -> void
   end
 
   # How a picture is painted. Its fill, line, and line width hold for
@@ -27,10 +34,30 @@ module Rostrum
   # it, and around everything is a black fill, no line, and a line 1 pixel
   # wide. Lines join and end round.
   #
-  # A look with an opacity, or with effects, draws what is inside as one
+  # A look with an opacity, effects, or a blend draws what is inside as one
   # layer: its parts, then the opacity, which fades the layer whole, so
   # overlapping parts never show through each other, then each effect in
-  # turn, the first innermost.
+  # turn, the first innermost, and then its blend.
+  #
+  # A blend says how the finished layer mixes with what lies under it. Without
+  # one, the layer lies over that.
+  #
+  # [<tt>:multiply</tt>]
+  #   Darkens, as shade does: each color is multiplied by the layer's. White
+  #   leaves what is under it alone, and black makes it black.
+  # [<tt>:add</tt>]
+  #   Brightens, as light does: the layer's color is added to each. Black leaves
+  #   what is under it alone.
+  #
+  #   Rostrum::Styled.new(Rostrum::Look.new(blend: :multiply), grain) # the ink shows through a paper's grain
+  #   Rostrum::Styled.new(Rostrum::Look.new(blend: :add), glow)       # a lamp's glow lights the wall
+  #
+  # A blend mixes with what is drawn before it in the layer it is in, and not
+  # with what is behind that layer. Where nothing is, the picture shows as it
+  # is, so a grain multiplied inside a look with an opacity turns the paper
+  # white. Give one look both:
+  #
+  #   Rostrum::Styled.new(Rostrum::Look.new(opacity: 0.5, blend: :multiply), grain)
   #
   # A look is part of the picture it is on. A Placed picture is that picture,
   # moved, whatever is in it, so a matrix turns and stretches the shadows,
@@ -42,8 +69,11 @@ module Rostrum
   #
   # Cameras draw a look alike, but for a fraction of a pixel where an edge
   # crosses one, as along a curve, and a few levels of color in a blur. A
-  # camera raises ArgumentError at a look it can't draw.
+  # camera raises an error at a look it can't draw.
   class Look < Kept
+    # The names of its members.
+    def self.members: () -> Array[Symbol]
+
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]
 
@@ -53,14 +83,18 @@ module Rostrum
     # The slot of its effects.
     EFFECTS: Slot::List
 
+    # Every member as +nil+, as a look has those it isn't given, but effects.
+    NOTHING: Hash[Symbol, nil]
+
     # The slot of a member that takes a look.
     SLOT: Slot
 
-    # A look with any of +fill+, +stroke+, +stroke_width+, +opacity+, and
-    # +effects+; each left out is as around it, and effects none.
-    def self.new: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect]) -> instance
+    # A look with any of +fill+, +stroke+, +stroke_width+, +opacity+,
+    # +effects+, and +blend+. A paint left out is as around it, and the others
+    # are none.
+    def self.new: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect], ?blend: blend?) -> instance
 
-    def initialize: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect]) -> void
+    def initialize: (?fill: paint?, ?stroke: paint?, ?stroke_width: Float?, ?opacity: Float?, ?effects: Array[effect], ?blend: blend?) -> void
 
     # The fill, or +nil+ for as around it.
     attr_reader fill: paint?
@@ -77,21 +111,24 @@ module Rostrum
     # The effects, the first innermost.
     attr_reader effects: Array[effect]
 
+    # How the layer mixes with what lies under it, or +nil+ to lie over it.
+    attr_reader blend: blend?
+
     # Its fill, line, and line width, the paints that a look inside it
     # takes where it has none.
     def paints: () -> { fill: paint?, stroke: paint?, stroke_width: Float? }
 
     # The look inside +around+: its fill, line, and line width, or
-    # +around+'s where it has none. Its opacity and effects stay its own,
-    # since each layer applies its own.
+    # +around+'s where it has none. Its opacity, effects, and blend stay its
+    # own, since each layer applies its own.
     def inside: (Look around) -> Look
 
-    # Puts its opacity on +layer+, when it has one, and then each of its effects,
-    # the first innermost.
+    # Puts its opacity on +layer+, when it has one, then each of its effects, the
+    # first innermost, and then its blend, when it has one.
     def apply: (_Layer layer) -> void
 
     # Whether it draws what is inside it as one layer: when it has an
-    # opacity or effects.
+    # opacity, effects, or a blend.
     def layer?: () -> bool
 
     # Whether it has a fill to paint, a Color.
@@ -103,6 +140,8 @@ module Rostrum
     # The look around everything: a black fill, no line, and a line 1 pixel
     # wide. A camera starts a picture inside it.
     AROUND: Look
+
+    private def finish: (_Layer layer) -> void
 
     private def slots: () -> Hash[Symbol, untyped]
   end

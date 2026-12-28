@@ -31,6 +31,10 @@ module Rostrum
       # Draws the pictures in their look.
       def group: (Rostrum::Group group) -> void
 
+      # Draws the styled picture or the group in its look, and blends it with what
+      # lies under it.
+      def blended: (Rostrum::Styled | Rostrum::Group arrangement) -> void
+
       private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
 
       private def layer: (Array[Rostrum::picture] pictures, Rostrum::Look look) -> Layer

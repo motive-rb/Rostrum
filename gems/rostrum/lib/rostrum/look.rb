@@ -4,14 +4,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 module Rostrum
-  class Look < Kept.define(:fill, :stroke, :stroke_width, :opacity, :effects)
+  class Look < Kept.define(:fill, :stroke, :stroke_width, :opacity, :effects, :blend)
     PAINT = Slot.one_of("a Rostrum::Color, :none, or nil", Color, :none, NilClass)
     EFFECTS = Slot::List.new("an Array of effects", Slot.one_of("a Shadow or a Clip", Effect))
-    SLOTS = { fill: PAINT, stroke: PAINT, stroke_width: Slot.optional_number, opacity: Slot.optional_number, effects: EFFECTS }.freeze
+    SLOTS = {
+      fill: PAINT,
+      stroke: PAINT,
+      stroke_width: Slot.optional_number,
+      opacity: Slot.optional_number,
+      effects: EFFECTS,
+      blend: Slot.one_of(":multiply, :add, or nil", :multiply, :add, NilClass),
+    }.freeze
     SLOT = Slot.one_of("a Rostrum::Look", self)
-    private_constant :PAINT, :EFFECTS, :SLOTS
+    NOTHING = members.to_h { [it, nil] }.freeze
+    private_constant :PAINT, :EFFECTS, :SLOTS, :NOTHING
 
-    def initialize(fill: nil, stroke: nil, stroke_width: nil, opacity: nil, effects: []) = super
+    def initialize(effects: [], **others) = super(**NOTHING, **others, effects:)
 
     def paints = { fill:, stroke:, stroke_width: }
 
@@ -19,14 +27,19 @@ module Rostrum
 
     def apply(layer)
       layer.fade(opacity) if opacity
-      effects.each { it.apply(layer) }
+      finish(layer)
     end
 
-    def layer? = [opacity, *effects].any?
+    def layer? = [opacity, blend, *effects].any?
 
     def fills? = fill.is_a?(Color)
 
     def strokes? = stroke.is_a?(Color)
+
+    private def finish(layer)
+      effects.each { it.apply(layer) }
+      layer.blend(blend) if blend
+    end
 
     private def slots = SLOTS
   end

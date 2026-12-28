@@ -56,5 +56,11 @@ module Rostrum
 
     # Draws a group's pictures, in its look.
     def group: (Group group) -> void
+
+    # Draws +arrangement+, whose look has a blend, in that look, and mixes the
+    # finished layer with what lies under it as the blend says. A picture with a
+    # blend is never handed to +styled+ or +group+, so a painter without this
+    # method raises NoMethodError, and doesn't draw it as if it had no blend.
+    def blended: (Styled | Group arrangement) -> void
   end
 end

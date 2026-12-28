@@ -3,22 +3,14 @@
 
 module Rostrum
   module Asobi
-    # A look's effects, laid one over the other in as many of asobi's styles as it
-    # takes, since a style has room for one effect of each kind.
+    # A look's effects and its blend, laid one over the other in as many of
+    # asobi's styles as it takes, since a style has room for one of each kind.
     module Layers
-      # The effects of a style's +entries+, as Rostrum's (Effects.read).
-      def self?.read: (Array[Hash[Symbol, untyped]]? entries) -> Array[Rostrum::effect]
+      # The effects of each style for +look+, by kind, the innermost style first.
+      def self?.of: (Rostrum::Look look) -> Array[Hash[Symbol, untyped]]
 
-      # The first of the styles that hold +effects+ (Layers.of), or +nil+ for
-      # no effects.
-      def self?.write: (Array[Rostrum::effect] effects) -> Hash[Symbol, untyped]?
-
-      # The styles after the first, each around the one before it.
-      def self?.over: (Array[Rostrum::effect] effects) -> Array[Hash[Symbol, untyped]]
-
-      # +effects+ by kind, as asobi's styles have them, the innermost style
-      # first.
-      def self?.of: (Array[Rostrum::effect] effects) -> Array[Hash[Symbol, untyped]]
+      # The effects of +look+ in their order, and then its blend, each by its kind.
+      def self?.entries: (Rostrum::Look look) -> Array[[Symbol, untyped]]
 
       # The last of +layers+, or an empty one added after it when it has an
       # effect of +kind+.

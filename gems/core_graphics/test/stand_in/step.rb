@@ -49,6 +49,8 @@ CGBitmapContextGetHeight: 2,
       KCGLineCapRound
       KCGInterpolationHigh
       KCGBlendModeDestinationIn
+      KCGBlendModeMultiply
+      KCGBlendModePlusLighter
       KCTFontAttributeName
       KCTForegroundColorFromContextAttributeName
       KCTKernAttributeName

@@ -16,7 +16,7 @@ class EqualityTest < Minitest::Test
     rect = Rect.new(none, none, one, one)
     matrix = Matrix.new(one, none, none, one, none, one)
     shadow = Shadow.new(color:, right: one, down: none, blur: one, opacity: one)
-    look = Look.new(fill: color, stroke: :none, stroke_width: one, opacity: one, effects: [shadow, Clip.new(rect)])
+    look = Look.new(fill: color, stroke: :none, stroke_width: one, opacity: one, effects: [shadow, Clip.new(rect)], blend: :multiply)
     path = Path.new(commands: [[:move, none, none], [:line, one, none], [:cubic, none, one, one, none, one, one], [:close]])
     words = Words.new(text: "$", font:, x: none, y: one)
     image = Image.new(png: "png", x: none, y: none, width: one, height: one)

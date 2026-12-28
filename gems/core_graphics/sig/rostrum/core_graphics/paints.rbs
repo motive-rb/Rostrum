@@ -18,7 +18,7 @@ module Rostrum
 
       # Sets how what follows mixes with what it lies on, by the name of Core
       # Graphics' constant.
-      def blend: (:KCGBlendModeDestinationIn mode) -> void
+      def blend: (:KCGBlendModeDestinationIn | :KCGBlendModeMultiply | :KCGBlendModePlusLighter mode) -> void
 
       # Sets the width of lines.
       def line_width: (Float width) -> void

@@ -9,8 +9,8 @@ module Rostrum
       # same.
       def self?.around: (Rostrum::Look look, untyped art) -> untyped
 
-      # What the block makes with asobi's style for +look+ (Looks.write), in the
-      # effects that the style has no room for (Layers.over).
+      # What the block makes with asobi's style for +look+ (Looks.write) and the
+      # first of its effects (Layers.of), in a style for each of the others.
       def self?.put: (Rostrum::Look look) { (Hash[Symbol, untyped] style) -> untyped } -> untyped
 
       # +art+ in +style+: inside its moves, as asobi's words put a style, or

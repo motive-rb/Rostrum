@@ -173,6 +173,27 @@ class CameraTest < Minitest::Test
     assert_equal expected, marks(in_look(SQUARE, effects: [Clip.new(SQUARE), Shadow.new(color: WHITE)]))
   end
 
+  # LÖVE's terms, for color and for alpha: the color drawn times the one there, and
+  # the one there where nothing is drawn; then the color drawn where nothing is
+  # there.
+  def test_multiply_lays_the_cel_twice_once_on_what_is_there_and_once_where_nothing_is
+    expected = [
+      [1, :fill],
+      [0, 1, { blend: %i[add add dstcolor zero oneminussrcalpha one] }],
+      [0, 1, { blend: %i[add add oneminusdstalpha oneminusdstalpha one one] }],
+]
+
+    assert_equal expected, marks(in_look(SQUARE, blend: :multiply))
+  end
+
+  def test_add_lays_the_cel_on_as_light = assert_equal [[1, :fill], [0, 1, { blend: %i[add add one one one one] }]], marks(in_look(SQUARE, blend: :add))
+
+  def test_a_group_blends_as_one_after_its_opacity_and_effects
+    look = Look.new(opacity: 0.5, effects: [Clip.new(SQUARE)], blend: :add)
+
+    assert_equal [[3, :fill], [3, :fill], [2, 3, { color: [0.5] * 4 }], [3, :fill], [2, 3, { blend: WINDOW }], [1, 2, {}], [0, 1, { blend: %i[add add one one one one] }]], marks(Group.new(pictures: [SQUARE, SQUARE], look:))
+  end
+
   def test_the_cels_of_one_frame_are_used_again_for_the_next
     faded = in_look(SQUARE, opacity: 0.5, effects: [Shadow.new(color: RED, blur: 1.0), Shadow.new(color: RED, blur: 9.0)])
     shoot(faded)

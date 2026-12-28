@@ -17,17 +17,15 @@ module Rostrum
 
       def words(words) = @studio.words(words).write(@look)
 
-      def image(image)
-        pen = @studio.pen
-        pen.ink(Rostrum::Color.new(red: 255, green: 255, blue: 255))
-        @studio.pictures.plate(image).draw(pen.graphics)
-      end
+      def image(image) = @studio.show(image)
 
       def placed(placed) = @studio.pen.transforms.under(placed.matrix) { placed.picture.draw(self) }
 
       def styled(styled) = within(styled)
 
       def group(group) = within(group)
+
+      def blended(arrangement) = within(arrangement)
 
       private def within(arrangement)
         look = arrangement.look

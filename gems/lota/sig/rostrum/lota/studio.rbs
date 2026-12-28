@@ -6,6 +6,10 @@ module Rostrum
     # What a painter draws one film with: an easel and its pen, typefaces,
     # decoded pictures, and a blur.
     class Studio < Data
+      # The color an image is drawn in, which leaves its colors as they are, since
+      # a look's paints don't tint it.
+      WHITE: Rostrum::Color
+
       # A studio for frames of +stage+, drawn through +lota+, with the fonts of
       # +typeface+.
       def self.of: (_Lota lota, Rostrum::Stage stage, Typeface typeface) -> Studio
@@ -29,6 +33,9 @@ module Rostrum
 
       # The easel's pen.
       def pen: () -> Pen
+
+      # Draws +image+, in its colors.
+      def show: (Rostrum::Image image) -> void
 
       # +words+, in their font.
       def words: (Rostrum::Words words) -> Words

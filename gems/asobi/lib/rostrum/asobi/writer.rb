@@ -22,6 +22,8 @@ module Rostrum
 
       module_function def group(group) = Dressing.put(group.look) { |style| ::Asobi::Many.new(items: arts(group.pictures), style:) }
 
+      module_function def blended(arrangement) = arrangement.is_a?(Rostrum::Group) ? group(arrangement) : styled(arrangement)
+
       module_function def arts(pictures) = pictures.map { art(it) }
 
       module_function def at(point, art)

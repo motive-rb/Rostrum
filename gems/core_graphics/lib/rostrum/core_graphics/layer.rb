@@ -6,6 +6,8 @@
 module Rostrum
   module CoreGraphics
     class Layer
+      BLENDS = { multiply: :KCGBlendModeMultiply, add: :KCGBlendModePlusLighter }.freeze #: Hash[Rostrum::blend, :KCGBlendModeMultiply | :KCGBlendModePlusLighter]
+
       def initialize(canvas, painter, &drawing)
         @canvas = canvas
         @painter = painter
@@ -25,6 +27,8 @@ module Rostrum
         drawing = @drawing
         wrap(-> { cut(drawing, clip.window) })
       end
+
+      def blend(mode) = wrap { @canvas.blend(BLENDS.fetch(mode)) }
 
       private def cut(drawing, window)
         drawing.call

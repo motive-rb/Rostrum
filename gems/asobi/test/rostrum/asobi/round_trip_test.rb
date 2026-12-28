@@ -22,6 +22,10 @@ class RoundTripTest < Minitest::Test
     "a glow" => -> { text(">", font: "Menlo").shadowed(down: 0, blur: 5.6, color: :red, opacity: 1) },
     "a group faded as one" => -> { [rect, rect.move(right: 5)].to_art.opacity(0.25) },
     "a translucent color" => -> { rect.colored("rgba(196, 161, 255, 0.5)") },
+    "a rectangle multiplied" => -> { rect.colored(:red).blended(:multiply) },
+    "a rectangle moved and multiplied" => -> { rect.colored(:red).move(right: 5).blended(:multiply) },
+    "a group with a shadow faded and multiplied" => -> { [rect, rect.move(right: 5)].to_art.opacity(0.5).shadowed(down: 2).blended(:multiply) },
+    "a clip and a shadow multiplied" => -> { rect.clipped_by(rect(width: 10, height: 10)).shadowed(down: 2).blended(:multiply) },
     "nothing" => -> { [].to_art },
   }.freeze
 

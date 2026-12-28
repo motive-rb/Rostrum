@@ -23,6 +23,8 @@ module Rostrum
 
       def clip(clip) = wrap { |drawing| cel(-> { cut(drawing, clip.window) }, &:over) }
 
+      def blend(mode) = wrap { |drawing| cel(drawing) { it.blend(mode) } }
+
       private def cut(drawing, window)
         drawing.call
         cel(-> { window.draw(@painter) }, &:window)

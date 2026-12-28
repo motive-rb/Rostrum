@@ -12,6 +12,9 @@ module Rostrum
     # Black, fully opaque.
     BLACK: Color
 
+    # The names of its four numbers, in order.
+    def self.members: () -> Array[Symbol]
+
     # A color of +red+, +green+, and +blue+, at +alpha+, 1 unless given.
     def self.new: (red: Integer, green: Integer, blue: Integer, ?alpha: Float) -> instance
                 | (Integer red, Integer green, Integer blue, ?Float alpha) -> instance

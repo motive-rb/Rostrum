@@ -6,7 +6,7 @@
 module Rostrum
   module Optics
     module Amounts
-      SLOT = Slot.finite
+      SLOT = Ractor.make_shareable(Slot.finite)
 
       module_function def light(red, green, blue) = Light.new(Trio.new(kept("red", red), kept("green", green), kept("blue", blue)))
 

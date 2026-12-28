@@ -5,7 +5,7 @@
 
 module Rostrum
   class Matrix < Kept.define(:a, :b, :c, :d, :e, :f)
-    SLOTS = members.to_h { [it, Slot.number] }.freeze
+    SLOTS = Kept.shared(members.to_h { [it, Slot.number] })
     private_constant :SLOTS
 
     def *(other) = (Survey::Slant.of(self) * Survey::Slant.of(Slot.matrix.keep(other) { "Matrix's *" })).matrix

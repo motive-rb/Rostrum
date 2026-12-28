@@ -6,8 +6,8 @@
 module Rostrum
   module Optics
     class Mixture < Data.define(:one, :other, :amount)
-      COLOR = Slot.one_of("a Rostrum::Color", Color)
-      WAY = Slot.one_of(":seen or :light", :seen, :light)
+      COLOR = Ractor.make_shareable(Slot.one_of("a Rostrum::Color", Color))
+      WAY = Ractor.make_shareable(Slot.one_of(":seen or :light", :seen, :light))
 
       def self.of(color, other, amount) = new(color, COLOR.keep(other) { "Color's mix" }, Slot.finite.keep(amount) { "Color's mix" }.clamp(0.0, 1.0))
 

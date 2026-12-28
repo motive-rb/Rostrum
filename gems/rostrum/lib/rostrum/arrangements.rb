@@ -7,7 +7,7 @@ module Rostrum
   class Placed < Kept.define(:matrix, :picture)
     include Drawable
 
-    SLOTS = { matrix: Slot.matrix, picture: Slot.picture }.freeze
+    SLOTS = Kept.shared({ matrix: Slot.matrix, picture: Slot.picture })
     private_constant :SLOTS
 
     def draw(painter) = painter.placed(self)
@@ -18,7 +18,7 @@ module Rostrum
   class Styled < Kept.define(:look, :picture)
     include Drawable
 
-    SLOTS = { look: Slot.look, picture: Slot.picture }.freeze
+    SLOTS = Kept.shared({ look: Slot.look, picture: Slot.picture })
     private_constant :SLOTS
 
     def draw(painter) = look.blend ? painter.blended(self) : painter.styled(self)
@@ -31,7 +31,7 @@ module Rostrum
   class Group < Kept.define(:pictures, :look)
     include Drawable
 
-    SLOTS = { pictures: Slot.pictures, look: Slot.look }.freeze
+    SLOTS = Kept.shared({ pictures: Slot.pictures, look: Slot.look })
     private_constant :SLOTS
 
     def initialize(pictures:, look: Look.new) = super

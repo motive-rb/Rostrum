@@ -17,7 +17,7 @@ module Rostrum
     include Upright
     include Drawable
 
-    SLOTS = members.to_h { [it, Slot.number] }.freeze
+    SLOTS = Kept.shared(members.to_h { [it, Slot.number] })
     private_constant :SLOTS
 
     def draw(painter) = painter.rect(self)
@@ -30,7 +30,7 @@ module Rostrum
   class Path < Kept.define(:commands, :fill_rule)
     include Drawable
 
-    SLOTS = { commands: Steps, fill_rule: Slot.one_of(":nonzero or :evenodd", :nonzero, :evenodd) }.freeze
+    SLOTS = Kept.shared({ commands: Steps, fill_rule: Slot.one_of(":nonzero or :evenodd", :nonzero, :evenodd) })
     private_constant :SLOTS
 
     def self.of(shape) = shape.is_a?(Path) ? shape : new(commands: HandedOver.new(shape, "A path takes a shape with commands").member(:commands))
@@ -45,7 +45,7 @@ module Rostrum
   class Words < Kept.define(:text, :font, :x, :y)
     include Drawable
 
-    SLOTS = { text: Slot.text, font: Slot.one_of("a Rostrum::Font", Font), x: Slot.number, y: Slot.number }.freeze
+    SLOTS = Kept.shared({ text: Slot.text, font: Slot.one_of("a Rostrum::Font", Font), x: Slot.number, y: Slot.number })
     private_constant :SLOTS
 
     def draw(painter) = painter.words(self)
@@ -57,7 +57,7 @@ module Rostrum
     include Upright
     include Drawable
 
-    SLOTS = { png: Slot.bytes, x: Slot.number, y: Slot.number, width: Slot.number, height: Slot.number }.freeze
+    SLOTS = Kept.shared({ png: Slot.bytes, x: Slot.number, y: Slot.number, width: Slot.number, height: Slot.number })
     private_constant :SLOTS
 
     def self.of(*pixels, **place)

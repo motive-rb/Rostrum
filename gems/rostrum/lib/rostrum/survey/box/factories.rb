@@ -6,7 +6,7 @@
 module Rostrum
   module Survey
     class Box
-      NOWHERE = new([-Float::INFINITY] * 4)
+      NOWHERE = Ractor.make_shareable(new([-Float::INFINITY] * 4))
 
       def self.at(point)
         across, along = point.rect #: [Float, Float]

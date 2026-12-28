@@ -5,7 +5,7 @@
 
 module Rostrum
   class Font < Kept.define(:family, :size, :weight, :spacing)
-    SLOTS = { family: Slot.text, size: Slot.number, weight: Slot.count, spacing: Slot.number }.freeze
+    SLOTS = Kept.shared({ family: Slot.text, size: Slot.number, weight: Slot.count, spacing: Slot.number })
     private_constant :SLOTS
 
     def initialize(family:, size:, weight: 400, spacing: 0.0) = super

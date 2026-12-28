@@ -5,7 +5,7 @@
 
 module Rostrum
   class Color < Kept.define(:red, :green, :blue, :alpha)
-    SLOTS = { red: Slot.count, green: Slot.count, blue: Slot.count, alpha: Slot.number }.freeze
+    SLOTS = Kept.shared(members.to_h { [it, Slot.count] }.merge(alpha: Slot.number))
     private_constant :SLOTS
 
     def self.of_light(red, green, blue) = Optics::Glare.new(Optics::Amounts.light(red, green, blue)).shown.color(1.0)

@@ -24,6 +24,10 @@ module Rostrum
     # +value+ as an Integer when it is whole, and as a Float when not.
     def self.count: (untyped value) -> (Integer | Float)
 
+    # +slots+, a subclass's by member, shared whole, since a Ractor other than
+    # the main one can read a constant only when everything in it is frozen.
+    def self.shared: (Hash[Symbol, untyped] slots) -> Hash[Symbol, untyped]
+
     # Makes the value from +members+, each as ::value or ::count gives it.
     def initialize: (**untyped members) -> void
 

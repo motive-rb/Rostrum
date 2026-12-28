@@ -6,7 +6,7 @@
 module Rostrum
   module Optics
     class Table < Data.define(:first, :second, :third)
-      def self.of(first, second, third) = new(Weights.of(first), Weights.of(second), Weights.of(third))
+      def self.of(first, second, third) = Ractor.make_shareable(new(Weights.of(first), Weights.of(second), Weights.of(third)))
 
       def turn(trio) = Trio.new(trio.sum(first), trio.sum(second), trio.sum(third))
     end

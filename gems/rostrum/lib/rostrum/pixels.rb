@@ -5,7 +5,7 @@
 
 module Rostrum
   class Pixels < Kept.define(:width, :height, :bytes)
-    SLOTS = { width: Slot.side, height: Slot.side, bytes: Slot.bytes }.freeze
+    SLOTS = Kept.shared({ width: Slot.side, height: Slot.side, bytes: Slot.bytes })
     private_constant :SLOTS
 
     def self.of(*given) = given.one? ? handed(given.first) : new(*given)

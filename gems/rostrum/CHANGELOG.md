@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Fixed
+
+- Pictures, colors, and matrices can be made, and asked for their `bounds`, `outlines`, and `moved_since`, in any Ractor. Making one outside the main Ractor raised `Ractor::IsolationError`.
+
 ## [0.3.0] - 2026-12-28
 
 ### Removed

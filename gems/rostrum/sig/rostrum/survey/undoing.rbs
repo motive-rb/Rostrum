@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # What undoes a slant.
+    class Undoing < Data
+      # What undoes +slant+, which must not be flat.
+      def self.new: (Slant slant) -> instance
+
+      def initialize: (Slant slant) -> void
+
+      # The slant to undo.
+      attr_reader slant: Slant
+
+      # The slant that undoes it.
+      def undone: () -> Slant
+
+      # The steps that #slant takes the undoing slant's +right+, +down+, and
+      # +corner+ to.
+      private def steps: () -> Array[Complex]
+
+      # How far across the step goes that #slant takes to +way+.
+      private def across: (Complex way) -> Float
+
+      # How far along the step goes that #slant takes to +way+.
+      private def along: (Complex way) -> Float
+
+      # The area that #slant makes of a pixel.
+      private def area: () -> Float
+    end
+  end
+end

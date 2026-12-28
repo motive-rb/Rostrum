@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Works out where on the frame a picture draws, without drawing it. All of it
+  # is in one private module, so that code that includes Rostrum can have classes
+  # of the same names, such as Mark or Cast.
+  module Survey
+  end
+end

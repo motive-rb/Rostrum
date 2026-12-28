@@ -26,7 +26,7 @@ module Rostrum
 
     def self.similar(right, about)
       across, along = about
-      Slant.alike(right, Slant.of(translation(across, along)).corner).matrix
+      Survey::Slant.alike(right, Survey::Slant.of(translation(across, along)).corner).matrix
     end
     private_class_method :turned, :similar
   end

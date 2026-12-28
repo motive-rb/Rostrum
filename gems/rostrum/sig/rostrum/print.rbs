@@ -17,6 +17,10 @@ module Rostrum
 
   # The files a film becomes: a video of its frames and its score, and its
   # score alone, as a WAVE file.
+  #
+  # A video needs an even width and height, such as 1920 by 1080, since its
+  # pixels share their color in squares of four. #make raises IOError for a
+  # stage that is an odd number of pixels wide or tall.
   class Print < Data
     # ffmpeg's filters that convert sRGB frames to BT.709 YUV and tag the
     # video as BT.709.

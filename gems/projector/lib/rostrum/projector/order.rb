@@ -8,6 +8,7 @@ require_relative "jobs"
 module Rostrum
   class Projector
     class Refusal < StandardError; end
+    private_constant :Refusal
 
     class Order < Data.define(:job, :camera, :folder, :chrome)
       def self.parse(arguments, cameras)
@@ -26,5 +27,6 @@ module Rostrum
 
       private def booth(feature, catalog) = feature.booth(folder, catalog.lineup(chrome))
     end
+    private_constant :Order
   end
 end

@@ -81,7 +81,7 @@ class ProjectorTest < Minitest::Test
     on_path { assert_raises(ArgumentError) { capture_io { projector(cameras).run(%w[--render --camera plain]) } } }
   end
 
-  def test_choosing_core_graphics_loads_step_and_the_camera = assert_equal "Rostrum::CoreGraphics::Camera", Rostrum::Projector::Cameras.new({}).lineup(nil).camera("core_graphics").class.name
+  def test_choosing_core_graphics_loads_step_and_the_camera = assert_equal "Rostrum::CoreGraphics::Camera", Rostrum::Projector.const_get(:Cameras).new({}).lineup(nil).camera("core_graphics").class.name
 
   def test_the_gem_loads_neither_core_graphics_nor_step
     loaded = IO.popen([Gem.ruby, "-e", 'require "rostrum/projector"; print [defined?(Rostrum::CoreGraphics), defined?(Step)].inspect'], &:read)

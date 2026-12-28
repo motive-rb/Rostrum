@@ -27,5 +27,6 @@ module Rostrum
 
       def lineup(chrome) = Lineup.new({ "asobi" => -> { Rostrum::Asobi::Camera.new(chrome: Chrome.command(chrome)) }, "core_graphics" => -> { Cameras.core_graphics }, **@added })
     end
+    private_constant :Cameras
   end
 end

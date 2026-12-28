@@ -22,9 +22,11 @@ module Rostrum
 
       private def sheet = film.sheet(*list.map(&:shown))
     end
+    private_constant :Moments
 
     class Held < Data.define(:picture)
       def at(_time) = picture
     end
+    private_constant :Held
   end
 end

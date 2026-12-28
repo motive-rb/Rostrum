@@ -20,5 +20,6 @@ module Rostrum
 
       private def file(kind, camera = nil) = File.join(folder, "#{[name, *camera, *moments].join('-')}.#{kind}")
     end
+    private_constant :Names
   end
 end

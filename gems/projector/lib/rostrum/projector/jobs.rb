@@ -29,13 +29,16 @@ module Rostrum
 
       private def asked = KINDS.filter_map { |flag, job| job.call(options) if options.key?(flag) }
     end
+    private_constant :Jobs
 
     module Show
       def self.carry_out(booth, _camera) = booth.show
     end
+    private_constant :Show
 
     module Render
       def self.carry_out(booth, camera) = booth.shoot(camera)
     end
+    private_constant :Render
   end
 end

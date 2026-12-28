@@ -40,7 +40,7 @@ class CutTest < Minitest::Test
 
   def test_each_frame_is_one_the_whole_film_has = in_folder do
     times = []
-    capture_io { Rostrum::Projector::Cut.new(from: "12.01", to: "12.06").carry_out(booth(times), "plain") }
+    capture_io { Rostrum::Projector.const_get(:Cut).new(from: "12.01", to: "12.06").carry_out(booth(times), "plain") }
 
     assert_equal [12.0, 12.016667, 12.033333, 12.05], times
   end
@@ -60,7 +60,7 @@ class CutTest < Minitest::Test
   end
 
   private def cut(*flags, camera: "plain")
-    order = Rostrum::Projector::Order.parse(["--render", *flags, "--camera", camera], %w[asobi plain])
+    order = Rostrum::Projector.const_get(:Order).parse(["--render", *flags, "--camera", camera], %w[asobi plain])
     capture_io { order.job.carry_out(booth, order.shooter) }
   end
 
@@ -77,8 +77,8 @@ class CutTest < Minitest::Test
   end
 
   private def booth(times = [])
-    feature = Rostrum::Projector::Feature.new(name: "night", score: @score, film: -> (_) { film(times) })
-    Rostrum::Projector::Booth.new(feature:, output: Rostrum::Projector::Output.new(names: Rostrum::Projector::Names.new(folder: "out", name: "night"), ffmpeg: FFMPEG), lineup: Rostrum::Projector::Lineup.new({ "asobi" => -> { Camera.new }, "plain" => -> { Camera.new } }))
+    feature = Rostrum::Projector.const_get(:Feature).new(name: "night", score: @score, film: -> (_) { film(times) })
+    Rostrum::Projector.const_get(:Booth).new(feature:, output: Rostrum::Projector.const_get(:Output).new(names: Rostrum::Projector.const_get(:Names).new(folder: "out", name: "night"), ffmpeg: FFMPEG), lineup: Rostrum::Projector.const_get(:Lineup).new({ "asobi" => -> { Camera.new }, "plain" => -> { Camera.new } }))
   end
 
   private def video(name) = JSON.parse(::File.read("out/#{name}.mp4"))

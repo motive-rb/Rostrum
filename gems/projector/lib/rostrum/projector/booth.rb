@@ -39,5 +39,6 @@ module Rostrum
 
       private def asobi = lineup.camera("asobi")
     end
+    private_constant :Booth
   end
 end

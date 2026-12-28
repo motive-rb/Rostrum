@@ -16,12 +16,6 @@ module Rostrum
       # Has the camera shoot +pictures+ on +stage+, yields each frame, and
       # shows how many it has shot.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
-
-      @camera: camera
-
-      @frames: Integer
-
-      @label: String
     end
   end
 end

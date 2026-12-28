@@ -58,7 +58,7 @@ class PhotographTest < Minitest::Test
     assert_equal %w[7 7 10 0.5 7.25].map { "out/night-plain-#{it}.png\n" }, paths
   end
 
-  def test_asobis_camera_isnt_in_the_name = in_folder { assert_equal "out/night-7.png\n", capture_io { Rostrum::Projector::Photograph.new(Rostrum::Projector::Moment, "7").carry_out(booth({ "asobi" => -> { @camera } }), "asobi") }.first }
+  def test_asobis_camera_isnt_in_the_name = in_folder { assert_equal "out/night-7.png\n", capture_io { Rostrum::Projector.const_get(:Photograph).new(Rostrum::Projector.const_get(:Moment), "7").carry_out(booth({ "asobi" => -> { @camera } }), "asobi") }.first }
 
   def test_the_order_of_the_flags_doesnt_matter = in_folder { assert_equal "clips/night-plain-7.png\n", run_command("--output", "clips", "--still", "7").first }
 
@@ -94,7 +94,7 @@ class PhotographTest < Minitest::Test
 
   private def film(_camera) = Rostrum::Film.new(seconds: 14.5, stage: STAGE, scene: Growing.new)
 
-  private def booth(cameras) = Rostrum::Projector::Feature.new(name: "night", score: @score, film: method(:film)).booth("out", Rostrum::Projector::Lineup.new(cameras))
+  private def booth(cameras) = Rostrum::Projector.const_get(:Feature).new(name: "night", score: @score, film: method(:film)).booth("out", Rostrum::Projector.const_get(:Lineup).new(cameras))
 
   private def run_command(*arguments)
     status = 0

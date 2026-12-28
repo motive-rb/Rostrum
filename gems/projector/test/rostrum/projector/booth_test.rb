@@ -45,8 +45,8 @@ class BoothTest < Minitest::Test
 
   def test_the_film_is_measured_by_the_camera_that_shoots_it = in_folder do
     handed = []
-    feature = Rostrum::Projector::Feature.new(name: "film", score: @score, film: -> (camera) { (handed << camera) && film(camera) })
-    booth = Rostrum::Projector::Booth.new(feature:, output:, lineup: Rostrum::Projector::Lineup.new({ "plain" => -> { Camera.new } }))
+    feature = Rostrum::Projector.const_get(:Feature).new(name: "film", score: @score, film: -> (camera) { (handed << camera) && film(camera) })
+    booth = Rostrum::Projector.const_get(:Booth).new(feature:, output:, lineup: Rostrum::Projector.const_get(:Lineup).new({ "plain" => -> { Camera.new } }))
     capture_io { booth.shoot("plain") }
 
     assert_instance_of Camera, handed.first
@@ -54,10 +54,10 @@ class BoothTest < Minitest::Test
 
   private def render(name)
     cameras = { "asobi" => -> { Camera.new }, "plain" => -> { Camera.new } }
-    feature = Rostrum::Projector::Feature.new(name: "film", score: @score, film: method(:film))
-    order = Rostrum::Projector::Order.parse(["--render", "--camera", name], cameras.keys)
-    order.job.carry_out(Rostrum::Projector::Booth.new(feature:, output:, lineup: Rostrum::Projector::Lineup.new(cameras)), order.shooter)
+    feature = Rostrum::Projector.const_get(:Feature).new(name: "film", score: @score, film: method(:film))
+    order = Rostrum::Projector.const_get(:Order).parse(["--render", "--camera", name], cameras.keys)
+    order.job.carry_out(Rostrum::Projector.const_get(:Booth).new(feature:, output:, lineup: Rostrum::Projector.const_get(:Lineup).new(cameras)), order.shooter)
   end
 
-  private def output = Rostrum::Projector::Output.new(names: Rostrum::Projector::Names.new(folder: "out", name: "film"), ffmpeg: FFMPEG)
+  private def output = Rostrum::Projector.const_get(:Output).new(names: Rostrum::Projector.const_get(:Names).new(folder: "out", name: "film"), ffmpeg: FFMPEG)
 end

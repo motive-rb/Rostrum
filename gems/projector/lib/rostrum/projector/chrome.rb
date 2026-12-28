@@ -15,5 +15,6 @@ module Rostrum
         raise Refusal, "The asobi camera runs Google Chrome, and it isn't at #{standard}. Give its path with --chrome PATH."
       end
     end
+    private_constant :Chrome
   end
 end

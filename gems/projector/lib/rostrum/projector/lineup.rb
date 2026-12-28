@@ -12,5 +12,6 @@ module Rostrum
         raise Refusal, "The #{name} camera won't load: #{error.message}"
       end
     end
+    private_constant :Lineup
   end
 end

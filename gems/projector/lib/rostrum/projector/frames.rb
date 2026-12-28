@@ -16,5 +16,6 @@ module Rostrum
 
       private def later(seconds) = film.times.find { it >= seconds }
     end
+    private_constant :Frames
   end
 end

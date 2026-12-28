@@ -13,6 +13,7 @@ module Rostrum
 
       private def ending(film) = to ? Moment.read(film, to) : Moment.new(film, film.seconds)
     end
+    private_constant :Cut
 
     class Stretch < Data.define(:film, :from, :to, :label)
       def self.read(film, first, last)
@@ -22,5 +23,6 @@ module Rostrum
 
       def scored(score) = film.with(score:).stretch(from, to)
     end
+    private_constant :Stretch
   end
 end

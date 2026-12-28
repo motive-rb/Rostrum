@@ -22,5 +22,6 @@ module Rostrum
 
       private def frames = Frames.new(film)
     end
+    private_constant :Moment
   end
 end

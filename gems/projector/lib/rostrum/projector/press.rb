@@ -12,5 +12,6 @@ module Rostrum
 
       private def film_print(video) = Rostrum::Print.new(path: video, wave:, ffmpeg:)
     end
+    private_constant :Press
   end
 end

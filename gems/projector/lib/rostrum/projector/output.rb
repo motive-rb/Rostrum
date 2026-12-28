@@ -38,5 +38,6 @@ module Rostrum
         paths.each { puts it }
       end
     end
+    private_constant :Output
   end
 end

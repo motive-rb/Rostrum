@@ -59,5 +59,6 @@ module Rostrum
 
       private def flags = [*MAKERS, ["--camera NAME", "The camera that shoots, with --render, --still, or --sheet: #{@cameras.join(', ')} (asobi unless given)"], *OTHERS]
     end
+    private_constant :Flags
   end
 end

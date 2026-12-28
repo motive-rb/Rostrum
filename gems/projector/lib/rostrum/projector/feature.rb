@@ -14,5 +14,6 @@ module Rostrum
 
       def booth(folder, lineup) = Booth.new(feature: self, output: Output.new(names: Names.new(folder:, name:)), lineup:)
     end
+    private_constant :Feature
   end
 end

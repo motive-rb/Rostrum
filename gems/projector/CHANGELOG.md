@@ -7,6 +7,11 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Removed
+
+- The classes of the gem that you can name are `Rostrum::Projector` and `Rostrum::Projector::Meter`. Every other one inside `Projector` is private.
+- The signatures and the reference have only those two, so code that type-checks against the gem's other classes, or against `Projector`'s private methods, no longer does.
+
 ## [0.1.5] - 2026-12-28
 
 ### Changed

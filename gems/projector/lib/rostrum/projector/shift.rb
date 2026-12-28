@@ -18,5 +18,6 @@ module Rostrum
 
       private def files(made) = output.part(made.label)
     end
+    private_constant :Shift
   end
 end

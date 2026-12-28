@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Films made into frames, by any camera. The gem rostrum has what a film is
+# made of, and Rostrum::Projector has what this gem adds to it.
 module Rostrum
   # The command for a film: shows it in asobi's live view while its code is
   # edited, or writes its score, its page, and its video, or some of its
@@ -74,18 +76,5 @@ module Rostrum
     # IOError, before the score is rendered or a file is written, when ffmpeg
     # can't be run, so that the program can rescue it and carry on.
     def render: (camera camera, as: String, ?output: String) -> void
-
-    # Prints the help, and exits 0.
-    private def help: () -> bot
-
-    # Carries out the order that +arguments+ give.
-    private def carry_out: (Array[String] arguments) -> void
-
-    # Prints +message+ on standard error, and exits 1.
-    private def refuse: (String message) -> bot
-
-    @feature: Feature
-
-    @cameras: Cameras
   end
 end

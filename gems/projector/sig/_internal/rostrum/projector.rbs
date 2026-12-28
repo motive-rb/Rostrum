@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Prints the help, and exits 0.
+    private def help: () -> bot
+
+    # Carries out the order that +arguments+ give.
+    private def carry_out: (Array[String] arguments) -> void
+
+    # Prints +message+ on standard error, and exits 1.
+    private def refuse: (String message) -> bot
+
+    @feature: Feature
+
+    @cameras: Cameras
+  end
+end

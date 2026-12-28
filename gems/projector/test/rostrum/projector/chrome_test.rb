@@ -21,12 +21,12 @@ class ChromeTest < Minitest::Test
   def test_asks_for_chrome_on_any_other_system = Dir.mktmpdir do |folder|
     standard = File.join(folder, "Google Chrome").tap { File.write(it, "") }
 
-    assert_raises(Rostrum::Projector::Refusal) { command(nil, "x86_64-linux", standard) }
+    assert_raises(Rostrum::Projector.const_get(:Refusal)) { command(nil, "x86_64-linux", standard) }
   end
 
-  def test_the_asobi_camera_runs_the_chrome_its_given = assert_equal ["/opt/chrome"], Rostrum::Projector::Cameras.new({}).lineup("/opt/chrome").camera("asobi").instance_variable_get(:@chrome)
+  def test_the_asobi_camera_runs_the_chrome_its_given = assert_equal ["/opt/chrome"], Rostrum::Projector.const_get(:Cameras).new({}).lineup("/opt/chrome").camera("asobi").instance_variable_get(:@chrome)
 
-  private def command(given, platform, standard) = Rostrum::Projector::Chrome.command(given, platform:, standard:)
+  private def command(given, platform, standard) = Rostrum::Projector.const_get(:Chrome).command(given, platform:, standard:)
 
-  private def refusal(platform) = assert_raises(Rostrum::Projector::Refusal) { command(nil, platform, "/missing/Google Chrome") }
+  private def refusal(platform) = assert_raises(Rostrum::Projector.const_get(:Refusal)) { command(nil, platform, "/missing/Google Chrome") }
 end

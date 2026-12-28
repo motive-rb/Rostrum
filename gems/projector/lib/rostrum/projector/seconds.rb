@@ -14,5 +14,6 @@ module Rostrum
 
       module_function def length(film) = "the film is #{text(film.seconds)} seconds long."
     end
+    private_constant :Seconds
   end
 end

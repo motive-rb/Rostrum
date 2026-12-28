@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "rostrum-lota"
-  spec.version = "0.2.5"
+  spec.version = "0.2.6"
   spec.authors = ["setdef"]
   spec.summary = "A camera for Rostrum that draws films with Lota, LÖVE's engine for Ruby, inside a Lota game"
   spec.homepage = "https://github.com/motive-rb/Rostrum"

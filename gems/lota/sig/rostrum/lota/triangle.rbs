@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Which way round a triangle goes, from its first corner to its last.
+    type turn = :right | :left
+
+    # A triangle between an outline's first corner, the hub, and one of its
+    # sides. Counted by which way round they go, the triangles of all its sides
+    # cover each point as many times as the outline winds round it, whatever its
+    # shape.
+    class Triangle < Data
+      # The turn for each sign of its area on the frame, where down is positive.
+      TURNS: Hash[Integer?, turn]
+
+      # A triangle for each side of +outline+ that its first corner isn't on.
+      def self.fan: (Array[Way] outline) -> Array[Triangle]
+
+      # The triangle of three corners.
+      def self.new: (Way hub, Way from, Way to) -> instance
+
+      def initialize: (hub: Way, from: Way, to: Way) -> void
+
+      # The corner that it shares with the others.
+      attr_reader hub: Way
+
+      # Where its side of the outline starts.
+      attr_reader from: Way
+
+      # Where that ends.
+      attr_reader to: Way
+
+      # Which way round it goes, or +nil+ when it has no area.
+      def turn: () -> turn?
+
+      private def area: () -> Float
+
+      private def reach: (Way corner) -> Way
+    end
+  end
+end

@@ -17,6 +17,8 @@ module Rostrum
 
       def -(other) = self + (other * -1.0)
 
+      def cross(other) = (across * other.down) - (down * other.across)
+
       def length = Math.hypot(across, down)
 
       def unit = length.zero? ? self : self * (1.0 / length)

@@ -26,7 +26,7 @@ module Rostrum
       # How many pixels it goes beyond the frame, on each side.
       attr_reader margin: Integer
 
-      # Clears it, and has the block draw on it under +matrix+, +further+ right
+      # Clears it and has the block draw on it under +matrix+, +further+ right
       # and down, as its corner is that much further out than the last cel's.
       def paint: (Rostrum::Matrix matrix, Integer further) { () -> void } -> void
 

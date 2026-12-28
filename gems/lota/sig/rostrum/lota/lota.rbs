@@ -38,10 +38,10 @@ module Rostrum
       # Moves what follows +right+ and +down+.
       def translate: (Integer right, Integer down) -> void
 
-      # Draws on +canvas+.
-      def canvas=: (_Texture canvas) -> void
+      # Draws on +canvas+, with +depthstencil+ as its stencil buffer.
+      def set_canvas: (_Texture canvas, depthstencil: _Texture) -> void
 
-      # Makes the whole canvas transparent.
+      # Makes the whole canvas transparent, and its stencil buffer 0.
       def clear: () -> void
 
       # Sets the color, red, green, blue, and alpha from 0 to 1.
@@ -53,6 +53,13 @@ module Rostrum
 
       # Sets the operations and the factors of that, for color and alpha.
       def blend_state=: (Array[Symbol] state) -> void
+
+      # Sets which of red, green, blue, and alpha drawing writes.
+      def color_mask=: (Array[bool] mask) -> void
+
+      # Sets what drawing does to the stencil buffer, the comparison that it
+      # draws by, and the value that it compares and writes.
+      def stencil_state=: (Array[Symbol | Integer] state) -> void
 
       # Sets the shader that draws what comes next.
       def shader=: (_Shader shader) -> void
@@ -82,8 +89,9 @@ module Rostrum
 
     # Lota::Graphics::Canvas.
     interface _CanvasClass
-      # A canvas +width+ by +height+ pixels, multisampled +msaa+ times.
-      def new: (Integer width, Integer height, msaa: Integer) -> _Texture
+      # A canvas +width+ by +height+ pixels, multisampled +msaa+ times, of colors
+      # unless +format+ is another.
+      def new: (Integer width, Integer height, msaa: Integer, ?format: Symbol) -> _Texture
     end
 
     # A canvas, which Lota::Graphics::Canvas makes as a texture.
@@ -191,9 +199,6 @@ module Rostrum
     interface _Math
       # Lota::Math::Transform.
       def const_get: (:Transform name) -> _TransformClass
-
-      # Triangles that cover the polygon of +points+.
-      def triangulate: (Array[Float] points) -> Array[Array[Float]]
     end
 
     # Lota::Math::Transform.

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # What is inside a path's outlines, by its fill rule.
+    class Inside < Data
+      # What a fan does to the stencil under it, for each rule and each turn. By
+      # the nonzero rule it counts how many times the outlines wind round a
+      # point. By the even-odd rule it turns every bit over, so that an even
+      # number of times leaves none.
+      COUNTS: Hash[Symbol, Hash[turn, Symbol]]
+
+      # The inside of +outlines+, each its corners, by +rule+.
+      def self.new: (Array[Array[Way]] outlines, Symbol rule) -> instance
+
+      def initialize: (outlines: Array[Array[Way]], rule: Symbol) -> void
+
+      # The corners of each outline.
+      attr_reader outlines: Array[Array[Way]]
+
+      # The fill rule.
+      attr_reader rule: Symbol
+
+      # What a stencil paints it by.
+      def marks: () -> marks
+
+      private def fans: () -> Array[Fan]
+
+      private def count: () -> Hash[turn, Symbol]
+    end
+  end
+end

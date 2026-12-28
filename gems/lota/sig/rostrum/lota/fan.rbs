@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Triangles of one outline, side by side, that all go the same way round.
+    # LÖVE fills a polygon as such a fan, so it draws one in a single call.
+    class Fan < Data
+      # The fans that make up +outline+.
+      def self.each_of: (Array[Way] outline) -> Array[Fan]
+
+      # A fan of +triangles+, which go round by +turn+.
+      def self.new: (turn turn, Array[Triangle] triangles) -> instance
+
+      def initialize: (turn: turn, triangles: Array[Triangle]) -> void
+
+      # Which way round its triangles go.
+      attr_reader turn: turn
+
+      # The triangles, in order.
+      attr_reader triangles: Array[Triangle]
+
+      # Its corners as LÖVE takes a polygon's, across and down in turn, the hub
+      # first.
+      def points: () -> Array[Float]
+
+      private def start: () -> Array[Way]
+    end
+  end
+end

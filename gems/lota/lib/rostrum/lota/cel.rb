@@ -20,7 +20,6 @@ module Rostrum
       end
 
       def paint(matrix, further, &) = @pen.on(@canvas) do |graphics|
-        graphics.clear
         graphics.translate(further, further)
         @pen.transforms.under(matrix, &)
       end

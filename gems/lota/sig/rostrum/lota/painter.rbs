@@ -13,7 +13,7 @@ module Rostrum
       # Fills and outlines +rect+.
       def rect: (Rostrum::Rect rect) -> void
 
-      # Fills and outlines +path+'s polygons.
+      # Fills +path+ by its rule, and outlines it.
       def path: (Rostrum::Path path) -> void
 
       # Writes +words+.
@@ -41,7 +41,7 @@ module Rostrum
 
       private def wearing: (Rostrum::Look look) -> Painter
 
-      private def shape: (Array[Way] corners) -> void
+      private def shape: (Array[Array[Way]] outlines, Symbol rule) -> void
 
       @studio: Studio
 

@@ -3,9 +3,12 @@
 
 module Rostrum
   module Lota
-    # One canvas, multisampled 8 times, which every frame of a film is drawn on in
+    # One multisampled canvas, which every frame of a film is drawn on in
     # turn.
     class Sheet
+      # How many times each pixel is sampled.
+      SAMPLES: Integer
+
       # A canvas the size of +stage+, and +margin+ pixels more on each side.
       def self.canvas: (_Graphics graphics, Rostrum::Stage stage, ?Integer margin) -> _Texture
 

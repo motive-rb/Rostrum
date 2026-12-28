@@ -33,6 +33,10 @@ module Rostrum
       # From +other+'s end to this way's.
       def -: (Way other) -> Way
 
+      # The area of the parallelogram between this way and +other+, negative when
+      # +other+ is to the left of this one, as seen on the frame.
+      def cross: (Way other) -> Float
+
       # How far it goes.
       def length: () -> Float
 

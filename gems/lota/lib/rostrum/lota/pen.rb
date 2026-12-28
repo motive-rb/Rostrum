@@ -10,13 +10,13 @@ module Rostrum
 
       def initialize(lota)
         @graphics = lota.const_get(:Graphics)
-        @math = lota.const_get(:Math)
         @transforms = Transforms.new(lota)
+        @stencil = Stencil.new(@graphics)
       end
 
       def ink(color) = @graphics.color = color.fractions
 
-      def fill(corners) = @math.triangulate(corners.flat_map(&:to_a)).each { @graphics.polygon(:fill, it) }
+      def fill(marks) = @stencil.paint(marks)
 
       def outline(corners, width)
         @graphics.line_width = width
@@ -32,7 +32,7 @@ module Rostrum
       end
 
       def on(canvas) = afresh do |graphics|
-        graphics.canvas = canvas
+        @stencil.under(canvas)
         yield graphics
       end
     end

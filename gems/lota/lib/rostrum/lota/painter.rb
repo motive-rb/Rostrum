@@ -11,9 +11,9 @@ module Rostrum
         @look = look
       end
 
-      def rect(rect) = shape(Polygons.corners(rect))
+      def rect(rect) = shape([Polygons.corners(rect)], :nonzero)
 
-      def path(path) = Polygons.of(path).each { shape(it) }
+      def path(path) = shape(Polygons.of(path), path.fill_rule)
 
       def words(words) = @studio.words(words).write(@look)
 
@@ -36,7 +36,7 @@ module Rostrum
 
       private def wearing(look) = Painter.new(@studio, look)
 
-      private def shape(corners) = Brush.new(@studio.pen, @look).paint(corners)
+      private def shape(outlines, rule) = Brush.new(@studio.pen, @look).paint(Inside.new(outlines, rule))
     end
   end
 end

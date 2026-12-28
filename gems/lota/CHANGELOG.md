@@ -7,6 +7,10 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A path is filled by its fill rule, so a letter drawn as an outline keeps its holes. The camera filled them.
+
 ## [0.2.3] - 2026-12-28
 
 ### Fixed

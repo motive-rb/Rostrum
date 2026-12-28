@@ -10,8 +10,10 @@ require_relative "lota"
 # another canvas's number; and, for a canvas, how it is laid there: the way of
 # its blur, as far as the blur's deviation in pixels, the blend, the color, and
 # the place, each left out where it is whole, unmoved, and over what is there.
+# What only marks the stencil buffer draws nothing, and the polygons painted
+# through it are one shape.
 class Marks
-  State = Struct.new(:on, :color, :blend, :blur)
+  State = Struct.new(:on, :color, :blend, :blur, :stencil)
   USUAL = { blur: nil, blend: nil, color: [1.0] * 4, at: [0.0, 0.0] }.freeze
 
   def self.of(calls) = new.then { |marks| calls.filter_map { |name, *values| marks.public_send(name, *values) } }
@@ -31,8 +33,10 @@ class Marks
     nil
   end
 
-  def canvas=(canvas)
-    @state.on = number(canvas)
+  def set_canvas(canvas, _with) = (@state.on = number(canvas)) && nil
+
+  def stencil_state=(state)
+    @state.stencil = state.first
   end
 
   def color=(color)
@@ -55,7 +59,13 @@ class Marks
 
   def send(name, value) = @sent.store(name, value) && nil
 
-  def polygon(mode, _points) = [@state.on, mode]
+  def polygon(mode, _points)
+    return [@state.on, mode] unless @state.stencil
+    return unless @state.stencil == :zero
+
+    @state.stencil = :painted
+    [@state.on, mode]
+  end
 
   def print(text, *) = [@state.on, text]
 

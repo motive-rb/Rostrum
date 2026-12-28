@@ -11,22 +11,22 @@ module Rostrum
         @look = look
       end
 
-      def paint(corners)
-        fill(corners) if @look.fills?
-        stroke(corners) if @look.strokes?
+      def paint(inside)
+        fill(inside) if @look.fills?
+        stroke(inside.outlines) if @look.strokes?
       end
 
-      private def fill(corners)
+      private def fill(inside)
         color = @look.fill #: Rostrum::Color
         @pen.ink(color)
-        @pen.fill(corners)
+        @pen.fill(inside.marks)
       end
 
-      private def stroke(corners)
+      private def stroke(outlines)
         color = @look.stroke #: Rostrum::Color
         width = @look.stroke_width #: Float
         @pen.ink(color)
-        @pen.outline(corners, width)
+        outlines.each { @pen.outline(it, width) }
       end
     end
   end

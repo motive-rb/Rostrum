@@ -36,7 +36,7 @@ class CameraTest < Minitest::Test
     expected = [
       [:push, :all],
       [:origin],
-      [:canvas=, StandInLota::Canvas.new(4, 2, msaa: 8)],
+      *on(StandInLota::Canvas.new(4, 2, msaa: 8)),
       [:color=, [0.2, 0.0, 1.0, 1.0]],
       [:polygon, :fill, [0.0, 0.0, 4.0, 0.0, 4.0, 2.0, 0.0, 2.0]],
       [:pop],
@@ -53,11 +53,34 @@ class CameraTest < Minitest::Test
     assert_equal [[:color=, [1.0, 0.0, 0.0, 1.0]], [:line_width=, 7.0], [:polygon, :line, [0.0, 0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 2.0]]], calls
   end
 
+  # LÖVE's terms for counting the outlines round each point, one way up and the
+  # other way down, and then for painting where the count isn't 0, once.
+  def test_a_path_is_painted_where_its_outlines_wind_round
+    ring = [[:move, 0.0, 0.0], [:line, 6.0, 0.0], [:line, 6.0, 6.0], [:line, 0.0, 6.0], [:close], [:move, 2.0, 2.0], [:line, 2.0, 4.0], [:line, 4.0, 4.0], [:close]]
+    outer = [:polygon, :fill, [0.0, 0.0, 6.0, 0.0, 6.0, 6.0, 0.0, 6.0]]
+    inner = [:polygon, :fill, [2.0, 2.0, 2.0, 4.0, 4.0, 4.0]]
+    marked = [[:color_mask=, [false] * 4], [:stencil_state=, [:incrementwrap, :always, 1]], outer, [:stencil_state=, [:decrementwrap, :always, 1]], inner]
+    painted = [[:color_mask=, [true] * 4], [:stencil_state=, [:zero, :notequal, 0]], outer, inner]
+
+    assert_equal [[:push, :all], *marked, *painted, [:pop]], draw(Path.new(commands: ring)).drop(1)
+  end
+
   def test_a_curve_is_drawn_as_points_along_it
     path = Path.new(commands: [[:move, 0.0, 0.0], [:line, 1.0, 0.0], [:cubic, 1.0, 1.0, 0.0, 1.0, 0.0, 0.5], [:close], [:move, 9.0, 9.0]])
-    points = draw(path).last.last
+    points = polygons(path).last
 
     assert_equal [36, [0.0, 0.0, 1.0, 0.0], [0.0, 0.5]], [points.size, points.first(4), points.last(2)]
+  end
+
+  def test_a_path_with_no_area_is_drawn_as_nothing = assert_empty polygons(Path.new(commands: [[:move, 0.0, 0.0], [:line, 2.0, 0.0], [:line, 1.0, 0.0], [:close]]))
+
+  # One square in another, both drawn the same way round: the inner one is a hole
+  # by the even-odd rule, and filled by the nonzero rule.
+  def test_a_path_with_a_hole_is_drawn_otherwise_than_one_without
+    square = -> (from, to) { [[:move, from, from], [:line, to, from], [:line, to, to], [:line, from, to], [:close]] }
+    commands = square.call(0.0, 6.0) + square.call(2.0, 4.0)
+
+    refute_equal(*%i[nonzero evenodd].map { asked(Path.new(commands:, fill_rule: it)) })
   end
 
   def test_a_placed_picture_is_drawn_under_its_matrix
@@ -101,7 +124,7 @@ class CameraTest < Minitest::Test
   def test_a_cel_is_clear_at_first_and_laid_where_it_was_drawn
     cel = StandInLota::Canvas.new(4, 2, msaa: 8)
     unmoved = StandInLota::Transform.new([1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0])
-    painted = [[:push, :all], [:origin], [:canvas=, cel], [:clear], [:translate, 0, 0], [:push], [:apply_transform, unmoved], [:pop], [:pop]]
+    painted = [[:push, :all], [:origin], *on(cel), [:translate, 0, 0], [:push], [:apply_transform, unmoved], [:pop], [:pop]]
     laid = [[:push, :all], [:origin], [:blend_mode=, %i[alpha premultiplied]], [:color=, [0.5] * 4], [:draw, cel, 0.0, 0.0], [:pop]]
 
     assert_equal painted + laid, draw(in_look(Group.new(pictures: []), opacity: 0.5))
@@ -245,7 +268,20 @@ class CameraTest < Minitest::Test
   end
 
   # The calls that drew +picture+: after the backdrop, before the frame is read.
-  private def draw(picture) = shoot(picture).drop(5)[0...-1]
+  private def draw(picture) = shoot(picture).drop(6)[0...-1]
+
+  # The points of each polygon that draws +picture+, or marks where to.
+  private def polygons(picture) = draw(picture).select { it.first == :polygon }.map(&:last)
+
+  # The calls that draw +picture+ in a Lota of its own.
+  private def asked(picture)
+    @lota = StandInLota.new
+    @camera = nil
+    draw(picture)
+  end
+
+  # The calls that send drawing to +canvas+, clear, with a stencil buffer like it.
+  private def on(canvas) = [[:set_canvas, canvas, { depthstencil: canvas.dup.tap { it.options = { msaa: 8, format: :stencil8 } } }], [:clear]]
 
   private def in_look(picture, **look) = Styled.new(Look.new(**look), picture)
 

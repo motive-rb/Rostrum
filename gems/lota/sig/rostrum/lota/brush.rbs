@@ -3,17 +3,17 @@
 
 module Rostrum
   module Lota
-    # A look's fill and line, painted on a polygon.
+    # A look's fill and line, painted on a shape.
     class Brush
       # A brush in +look+.
       def initialize: (Pen pen, Rostrum::Look look) -> void
 
-      # Fills and outlines the polygon of +corners+.
-      def paint: (Array[Way] corners) -> void
+      # Fills +inside+, and outlines it.
+      def paint: (Inside inside) -> void
 
-      private def fill: (Array[Way] corners) -> void
+      private def fill: (Inside inside) -> void
 
-      private def stroke: (Array[Way] corners) -> void
+      private def stroke: (Array[Array[Way]] outlines) -> void
 
       @pen: Pen
 

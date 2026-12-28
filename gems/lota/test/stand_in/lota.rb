@@ -75,7 +75,7 @@ module StandInLota
     lota.const_set(:Graphics, graphics)
     lota.const_set(:Filesystem, Module.new { def self.new_file_data(bytes, name) = [[name, bytes.bytesize]] })
     lota.const_set(:Font, Module.new.tap { it.const_set(:Rasterizer, Module.new { define_singleton_method(:new) { |data, size, dpiscale:| Rasterizer.new(data, size, dpiscale).tap { made << it } } }) })
-    lota.const_set(:Math, Module.new { def self.triangulate(points) = [points] }.tap { it.const_set(:Transform, Transform) })
+    lota.const_set(:Math, Module.new.tap { it.const_set(:Transform, Transform) })
     lota
   end
 end

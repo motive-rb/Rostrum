@@ -17,8 +17,8 @@ module Rostrum
       # Sets the color to +color+.
       def ink: (Rostrum::Color color) -> void
 
-      # Fills the polygon of +corners+.
-      def fill: (Array[Way] corners) -> void
+      # Fills the shape that +marks+ mark.
+      def fill: (marks marks) -> void
 
       # Draws a line +width+ wide round the polygon of +corners+.
       def outline: (Array[Way] corners, Float width) -> void
@@ -27,14 +27,15 @@ module Rostrum
       # back.
       def afresh: [T] () { (_Graphics graphics) -> T } -> T
 
-      # Yields the graphics, drawing on +canvas+, with no transforms.
+      # Yields the graphics, drawing on +canvas+, which it clears, with no
+      # transforms.
       def on: [T] (_Texture canvas) { (_Graphics graphics) -> T } -> T
 
       @graphics: _Graphics
 
-      @math: _Math
-
       @transforms: Transforms
+
+      @stencil: Stencil
     end
   end
 end

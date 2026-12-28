@@ -6,9 +6,11 @@
 module Rostrum
   module Lota
     class Sheet
+      SAMPLES = 8
+
       def self.canvas(graphics, stage, margin = 0)
         width, height = Sheet.size(stage, margin * 2)
-        graphics.const_get(:Canvas).new(width, height, msaa: 8)
+        graphics.const_get(:Canvas).new(width, height, msaa: SAMPLES)
       end
 
       def self.size(stage, wider) = [stage.width + wider, stage.height + wider]

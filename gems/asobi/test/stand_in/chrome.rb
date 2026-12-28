@@ -9,8 +9,9 @@
 # loading a page fires Page.loadEventFired, and each screenshot is a numbered
 # "PNG", and the page's measurements are a fixed few numbers. It notes its
 # arguments and each command, as JSON lines, in the file its first argument
-# names, and "exited" when its commands end, and fails at once when that name has
-# "broken" in it, as a Chrome that won't start does. A file that is there
+# names, and "exited" when its commands end. It fails at once when that name has
+# "broken" in it, as a Chrome that won't start does, and answers each script
+# with an exception when that name has "throws" in it. A file that is there
 # keeps what Chrome noted before.
 require "json"
 
@@ -29,11 +30,13 @@ notes.sync = true
 notes.puts JSON.generate(ARGV)
 shots = 0
 answer = -> (message) { answers.write(JSON.generate(message), "\0") && answers.flush }
+measured = { result: { value: { width: 30, ascent: 9, descent: 2, cap_height: 6.5 } } }
+thrown = { result: {}, exceptionDetails: { exception: { description: "EncodingError: The source image cannot be decoded.\n    at draw" } } }
 results = {
   "Target.createTarget" => -> { { targetId: "tab" } },
   "Target.attachToTarget" => -> { { sessionId: "session" } },
   "Page.captureScreenshot" => -> { { data: ["PNG #{shots += 1}"].pack("m0") } },
-  "Runtime.evaluate" => -> { { result: { value: { width: 30, ascent: 9, descent: 2, cap_height: 6.5 } } } },
+  "Runtime.evaluate" => -> { log.include?("throws") ? thrown : measured },
 }
 while (line = commands.gets("\0", chomp: true))
   command = JSON.parse(line)

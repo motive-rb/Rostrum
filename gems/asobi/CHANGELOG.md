@@ -7,6 +7,16 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- `Rostrum::Asobi::Camera#shoot` asks for each picture as it shoots it, where it asked for a minute's pictures at a time, and gives a picture the same pixels whatever it shot before. Along the edges of shapes, a few pixels are a shade lighter or darker than they were.
+- A picture that asobi can't draw raises `Rostrum::Asobi::Undrawable`, an `ArgumentError`, whose message starts with the number of its frame.
+
+### Fixed
+
+- A film of any length can have another image in every frame. The camera raised `ArgumentError` once the images of a minute came to 15 MB, "asobi kept fewer than the 3600 frames of the page".
+- An image that Chrome can't read raises an error, where the camera left it out of the picture.
+
 ## [0.2.1] - 2026-12-28
 
 ### Added

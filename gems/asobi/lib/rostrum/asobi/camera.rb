@@ -15,7 +15,7 @@ module Rostrum
 
       def width(text, font) = @ruler.width(text, font)
 
-      def shoot(stage, pictures, &) = Chrome.open(@chrome) { it.tab(stage.width, stage.height).show(Page.all(stage, pictures), &) }
+      def shoot(stage, pictures, &) = Chrome.open(@chrome) { Sheet.on(it, stage).shoot(pictures, &) }
     end
   end
 end

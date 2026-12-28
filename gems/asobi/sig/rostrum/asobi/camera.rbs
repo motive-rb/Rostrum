@@ -35,11 +35,16 @@ module Rostrum
       # film, which has a Chrome of its own while it shoots.
       def width: (String text, Rostrum::Font font) -> Float
 
-      # Has Chrome draw each of +pictures+ on +stage+, a minute of frames to
-      # a page, and yields each frame as a PNG. Raises ArgumentError for a
-      # picture with the blend <tt>:add</tt>, which asobi 0.4.0 can't draw,
-      # before it yields any frame of that minute, and IOError when Chrome stops
-      # answering.
+      # Has Chrome draw each of +pictures+ on +stage+, one after another, and
+      # yields each frame as a PNG before it asks for the next picture, so a film
+      # can be of any length and have other images in every frame. A picture comes
+      # out the same whatever was shot before it.
+      #
+      # Raises Undrawable, with the frame's number, for a picture that asobi or
+      # its player can't draw: one with the blend <tt>:add</tt>, which asobi 0.4.0
+      # lacks, with an image that Chrome can't read, or with more in it than asobi's
+      # reel holds, which is 20,000,000 characters with its images in Base64. Raises
+      # IOError when Chrome stops answering.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
 
       @chrome: Array[String]

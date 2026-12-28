@@ -215,8 +215,8 @@ module Asobi
     # The player's scripts that a page carries for a Canvas reel.
     PAINTER: Array[String]
 
-    # +data+ as JSON that can sit inside a script tag.
-    def self.script_json: (untyped data) -> String
+    # +reel+ as JSON, however deep its scene nests.
+    def self.json: (Hash[String, untyped] reel) -> String
 
     # A script of the player, safe between script tags.
     def self.inline_js: (String path) -> String

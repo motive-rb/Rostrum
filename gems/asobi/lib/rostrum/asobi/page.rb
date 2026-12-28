@@ -5,25 +5,38 @@
 
 module Rostrum
   module Asobi
-    class Page < Data.define(:stage, :arts)
-      include Saved
-
+    module Page
       FPS = ::Asobi::Canvas::FPS
       MINUTE = ::Asobi::Canvas::MAX_FRAMES
 
-      def self.all(stage, pictures) = pictures.each_slice(MINUTE).lazy.map { |batch| new(stage, Writer.arts(batch)) }
+      SCRIPT = <<~JS
+        const canvas = document.querySelector("canvas");
+        Object.assign(canvas, { width: innerWidth, height: innerHeight });
+        // Chrome keeps such a canvas off the GPU, on which a few pixels come out a
+        // shade lighter or darker from one time to the next.
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const prepared = (reel) => AsobiPaint.prepare(AsobiCheck.reel(reel));
 
-      def html = ::Asobi::Reel.html(reel)
+        async function draw(reel) {
+          const picture = prepared(reel);
+          await Promise.all(picture.images.filter(Boolean).map((image) => image.decode()));
+          picture.draw(context, canvas.width, canvas.height);
+        }
 
-      def reel = loop.then { |looped| whole(::Asobi::Reel.of(looped.motion, **looped.setting)) }
+        function measure(reel) {
+          const picture = prepared(reel);
+          picture.draw(context, canvas.width, canvas.height);
+          const [, , , font, width, ascent, descent] = picture.words.find(Boolean);
+          context.font = font;
+          return { width, ascent, descent, cap_height: context.measureText("H").actualBoundingBoxAscent };
+        }
+      JS
 
-      def whole(reel) = [nil, frames].include?(reel.dig("frames", 0)&.size) ? reel : raise(ArgumentError, "asobi kept fewer than the #{frames} frames of the page")
+      def self.html = "<!doctype html>\n<html><body style=\"margin: 0\"><canvas style=\"display: block\"></canvas>\n#{scripts.map { "<script>#{it}</script>\n" }.join}</body></html>\n"
 
-      def frames = arts.size
+      def self.scripts = [*::Asobi::Reel::PAINTER.map { ::Asobi::Reel.inline_js(it) }, SCRIPT]
 
-      def frame(png) = Rostrum::Frame.new(stage.width, stage.height, :png, png)
-
-      def loop = Loop.new(stage, arts)
+      def self.kept_in(folder) = File.join(folder, "page.html").tap { File.write(it, html) }
     end
   end
 end

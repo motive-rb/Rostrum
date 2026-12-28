@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A stage as asobi lays one out: a paper of its size and color, with the
+    # origin in the middle.
+    class Paper < Data
+      # The paper of +stage+.
+      def self.new: (Rostrum::Stage stage) -> instance
+
+      # The stage.
+      attr_reader stage: Rostrum::Stage
+
+      # asobi's options for a reel on it: the stage's color and size, without the
+      # player's buttons.
+      def setting: () -> Hash[Symbol, untyped]
+
+      # +art+, moved from the stage's top left corner to asobi's middle.
+      def centered: (untyped art) -> untyped
+
+      # The Canvas reel of +art+, a still picture, on it.
+      def reel: (untyped art) -> Hash[String, untyped]
+
+      # A frame of the stage, of the PNG +png+.
+      def frame: (String png) -> Rostrum::Frame
+    end
+  end
+end

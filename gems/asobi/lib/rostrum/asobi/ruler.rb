@@ -27,7 +27,7 @@ module Rostrum
 
       private def measure(specimen) = keep(specimen, Measure.of(measured(specimen)))
 
-      private def measured(specimen) = tab.measure(specimen)
+      private def measured(specimen) = tab.measure(specimen.reel)
 
       private def tab = @tab ||= Chrome.start(@chrome).tab(Specimen::SIDE, Specimen::SIDE)
 

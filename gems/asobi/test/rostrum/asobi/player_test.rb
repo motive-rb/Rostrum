@@ -89,7 +89,7 @@ class PlayerTest < Minitest::Test
   private def values(calls, name) = calls.select { it[1] == name }.map(&:last)
 
   private def drawn(picture)
-    reel = Rostrum::Asobi::Page.new(STAGE, [Rostrum::Asobi::Writer.art(picture)]).reel
+    reel = Rostrum::Asobi::Paper.new(STAGE).reel(Rostrum::Asobi::Writer.art(picture))
     script = "#{STAND_IN}\n#{PLAYER}\nconsole.log(JSON.stringify(draw(#{JSON.generate(reel)}, 400, 300)))"
     JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
   end

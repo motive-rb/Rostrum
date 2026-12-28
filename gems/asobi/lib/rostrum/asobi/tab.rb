@@ -6,53 +6,36 @@
 module Rostrum
   module Asobi
     class Tab
-      CLOCK = <<~JS
-        let now = 0, queue = [];
-        performance.now = () => now;
-        window.requestAnimationFrame = (f) => queue.push(f);
-        window.cancelAnimationFrame = () => {};
-        window.drawAt = (ms) => { now = ms; const q = queue; queue = []; q.forEach((f) => f(now)); };
-      JS
-      SETTLING = "new Promise((settled) => setTimeout(settled, 500))"
-
-      def self.time(frame) = (frame * 1000.0 / Page::FPS) + 1
-
-      def initialize(chrome, width, height)
+      def initialize(chrome, page, width, height)
         @chrome = chrome
         @session = chrome.call("Target.attachToTarget", targetId: chrome.call("Target.createTarget", url: "about:blank").fetch("targetId"), flatten: true).fetch("sessionId")
         command("Emulation.setDeviceMetricsOverride", width:, height:, deviceScaleFactor: 1, mobile: false)
         command("Page.enable")
-        command("Page.addScriptToEvaluateOnNewDocument", source: CLOCK)
+        load(page)
       end
 
-      def show(pages, &) = pages.each { showing(it, &) }
+      def draw(reel) = run("draw", reel)
 
-      def load(path)
-        navigate(path)
-        command("Runtime.evaluate", expression: SETTLING, awaitPromise: true)
-        shoot(0)
-      end
+      def measure(reel) = run("measure", reel)
 
-      def measure(specimen) = specimen.saved { |path| navigate(path) && command("Runtime.evaluate", expression: "window.measured", returnByValue: true).dig("result", "value") }
+      def screenshot = command("Page.captureScreenshot", format: "png").fetch("data").unpack1("m0")
 
-      private def navigate(path)
-        command("Page.navigate", url: "file://#{File.expand_path(path)}")
+      private def load(page)
+        command("Page.navigate", url: "file://#{File.expand_path(page)}")
         @chrome.until_message { it["method"] == "Page.loadEventFired" }
       end
 
-      def shoot(frame)
-        command("Runtime.evaluate", expression: "window.drawAt(#{Tab.time(frame)})")
-        command("Page.captureScreenshot", format: "png").fetch("data").unpack1("m0")
-      end
-
-      private def showing(page)
-        page.saved { load(it) }
-        page.frames.times { yield frame_of(page, it) }
-      end
-
-      private def frame_of(page, index) = page.frame(shoot(index))
+      private def run(function, reel) = Outcome.new(command("Runtime.evaluate", expression: "#{function}(#{::Asobi::Reel.json(reel)})", awaitPromise: true, returnByValue: true)).value
 
       private def command(method, **) = @chrome.call(method, @session, **)
+    end
+
+    class Outcome < Data.define(:answer)
+      def value = thrown ? raise(ArgumentError, reason) : answer.dig("result", "value")
+
+      private def thrown = answer["exceptionDetails"]
+
+      private def reason = thrown.dig("exception", "description").lines(chomp: true).first
     end
   end
 end

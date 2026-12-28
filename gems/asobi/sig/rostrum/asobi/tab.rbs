@@ -3,48 +3,48 @@
 
 module Rostrum
   module Asobi
-    # A tab of Chrome, the stage's size, whose page's clock moves only when
-    # told, a frame at a time.
+    # A tab of Chrome that shows a Page.
     class Tab
-      # The clock the page runs on: it stands still, and drawAt moves it.
-      CLOCK: String
+      # A tab of +chrome+, +width+ by +height+ pixels at a pixel ratio of 1, with
+      # the page in the file +page+.
+      def initialize: (Chrome chrome, String page, Integer width, Integer height) -> void
 
-      # Waits half a second for the page's images, as asobi's player draws
-      # once they have loaded.
-      SETTLING: String
+      # Draws +reel+, a Canvas reel of a still picture. Raises ArgumentError when
+      # the page can't, as when an image isn't one that Chrome reads.
+      def draw: (Hash[String, untyped] reel) -> void
 
-      # The time, in milliseconds, of +frame+.
-      def self.time: (Integer frame) -> Float
+      # What the page measured of the words of +reel+: their width, ascent,
+      # descent, and cap height.
+      def measure: (Hash[String, untyped] reel) -> Hash[String, Integer | Float]
 
-      # A tab of +chrome+, +width+ by +height+ pixels.
-      def initialize: (Chrome chrome, Integer width, Integer height) -> void
+      # A PNG of the tab.
+      def screenshot: () -> String
 
-      # Shows each of +pages+, and yields each frame of each.
-      def show: (Enumerable[Page] pages) { (Rostrum::Frame frame) -> void } -> void
+      private def load: (String page) -> void
 
-      # Loads the page in +path+, waits for it to settle, and draws its first
-      # frame.
-      def load: (String path) -> String
+      private def run: (String function, Hash[String, untyped] reel) -> untyped
 
-      # A PNG of +frame+.
-      def shoot: (Integer frame) -> String
-
-      # Loads +specimen+'s page and answers what its script measured:
-      # <tt>width</tt>, <tt>ascent</tt>, <tt>descent</tt>, and
-      # <tt>cap_height</tt>, in pixels.
-      def measure: (Specimen specimen) -> Hash[String, Integer | Float]
-
-      private def navigate: (String path) -> Hash[String, untyped]
-
-      private def showing: (Page page) { (Rostrum::Frame frame) -> void } -> void
-
-      private def frame_of: (Page page, Integer index) -> Rostrum::Frame
-
-      private def command: (String method, **untyped) -> Hash[String, untyped]
+      private def command: (String method, **untyped params) -> Hash[String, untyped]
 
       @chrome: Chrome
 
       @session: String
+    end
+
+    # How a script ended that a page ran.
+    class Outcome < Data
+      # The outcome in Chrome's +answer+.
+      def self.new: (Hash[String, untyped] answer) -> instance
+
+      # Chrome's answer.
+      attr_reader answer: Hash[String, untyped]
+
+      # What the script answered. Raises ArgumentError when it threw something.
+      def value: () -> untyped
+
+      private def thrown: () -> untyped
+
+      private def reason: () -> String
     end
   end
 end

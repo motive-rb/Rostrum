@@ -3,50 +3,32 @@
 
 module Rostrum
   module Asobi
-    # Up to a minute of a film's frames, on one page of asobi's player.
-    class Page < Data
-      include Saved
-
+    # The web page that a camera's Chrome keeps open: a canvas as large as its
+    # window, asobi's check and painter, and a script that draws a reel on the
+    # canvas or measures its words.
+    module Page
       # How many frames a second asobi's player draws.
       FPS: Integer
 
-      # How many frames one page holds: a minute's, the most a Canvas reel
-      # of asobi 0.4.0 holds in one part.
+      # How many frames a page of asobi's player shows of a film: a minute's, the
+      # most a Canvas reel of asobi's holds in one part.
       MINUTE: Integer
 
-      # The pages of +pictures+ on +stage+, a minute to a page, each made as
-      # it is asked for.
-      def self.all: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) -> Enumerator::Lazy[Page, void]
+      # The script. <tt>draw(reel)</tt> draws the reel's picture once its images
+      # have come, and <tt>measure(reel)</tt> answers what the painter measured of
+      # the reel's words, from among the numbers it draws with: the width, and the
+      # ascent and descent rounded to whole pixels. It adds the height of a
+      # capital H, which the painter doesn't measure.
+      SCRIPT: String
 
-      # A page of +arts+, asobi's pictures, on +stage+.
-      def self.new: (Rostrum::Stage stage, Array[untyped] arts) -> instance
+      # The page.
+      def self.html: () -> String
 
-      # The stage.
-      attr_reader stage: Rostrum::Stage
+      # Its scripts, in the order they run.
+      def self.scripts: () -> Array[String]
 
-      # The frames' pictures, as asobi art.
-      attr_reader arts: Array[untyped]
-
-      # The page: asobi's player, with its reel.
-      def html: () -> String
-
-      # The Canvas reel of its loop. Raises ArgumentError when asobi would keep
-      # fewer frames than it has, as it does past MINUTE.
-      def reel: () -> Hash[String, untyped]
-
-      # +reel+, when it kept every frame, or none, as it does when no frame draws
-      # anything; raises ArgumentError otherwise.
-      def whole: (Hash[String, untyped] reel) -> Hash[String, untyped]
-
-      # How many frames it has.
-      def frames: () -> Integer
-
-      # A frame of the stage, of the PNG +png+.
-      def frame: (String png) -> Rostrum::Frame
-
-      # The frames as one loop of asobi's motion.
-      def loop: () -> Loop
-
+      # Writes the page into +folder+, and answers its path.
+      def self.kept_in: (String folder) -> String
     end
   end
 end

@@ -3,21 +3,11 @@
 
 module Rostrum
   module Asobi
-    # One text in one font on a page of asobi's player, which Chrome loads
-    # to measure the text as the player does.
+    # One text in one font, which a page draws to measure it as asobi's player
+    # does.
     class Specimen < Data
-      include Saved
-
-      # The side of the page and of its tab, in pixels.
+      # The side of its paper and of the tab that draws it, in pixels.
       SIDE: Integer
-
-      # The script that draws the text with the player's painter, which
-      # measures a text as it centers it, and gives what the painter measured,
-      # from among the numbers it draws with: the width, and the ascent and
-      # descent rounded to whole pixels. The script adds the height of a
-      # capital H, which the painter doesn't measure. +REEL+ stands where the
-      # reel goes.
-      MEASURE: String
 
       # A specimen of +text+ in +font+.
       def self.new: (Rostrum::Font font, String text) -> instance
@@ -30,17 +20,11 @@ module Rostrum
       # The text.
       attr_reader text: String
 
-      # The page: the player's checker and painter, and a script that keeps
-      # the measurements in <tt>window.measured</tt>.
-      def html: () -> String
-
       # The font without its spacing, which its metrics don't depend on.
       def typeface: () -> Rostrum::Font
 
       # The Canvas reel of the text, centered on the page.
       def reel: () -> Hash[String, untyped]
-
-      private def scripts: () -> String
     end
   end
 end

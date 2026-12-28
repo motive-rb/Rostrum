@@ -52,17 +52,26 @@ module Asobi
 
   Edits.add("paint.js", {
     "  p.paths = []; p.words = [];" => <<~JS.chomp,
-      p.images = reel.shapes.map((s) => (s[0] === "image" ? loadImage(s[5]) : null));
+      p.images = loadImages(reel.shapes);
       p.paths = []; p.words = [];
     JS
     # asobi 0.4.0 draws a still picture once. Firefox 162 and WebKit 27.2
     # haven't decoded a 1500 x 1500 PNG of noise by then, and draw nothing.
     "  p.hits = p.reacts.some(" => "  redrawWhenLoaded(p);\n  p.hits = p.reacts.some(",
     "function corners(r) {" => <<~JS.chomp,
+      // The images that the last picture draws, by their addresses. The next picture
+      // takes those it draws too from here, and the browser can drop the rest.
       var IMAGES = new Map();
-      function loadImage(src) {
-        var img = IMAGES.get(src);
-        if (!img) { IMAGES.set(src, img = new Image()); img.src = src; }
+      function loadImages(shapes) {
+        var before = IMAGES;
+        IMAGES = new Map();
+        return shapes.map((s) => (s[0] === "image" ? loadImage(s[5], before) : null));
+      }
+
+      function loadImage(src, before) {
+        var img = IMAGES.get(src) || before.get(src);
+        if (!img) { img = new Image(); img.src = src; }
+        IMAGES.set(src, img);
         return img;
       }
 

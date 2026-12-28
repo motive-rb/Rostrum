@@ -15,7 +15,7 @@ class CameraTest < Minitest::Test
   def test_each_picture_comes_back_as_a_png_frame_of_the_stage = in_folder do |folder|
     frames = shoot(folder, 3)
 
-    assert_equal [[4, 2, :png, "PNG 2"], [4, 2, :png, "PNG 3"], [4, 2, :png, "PNG 4"]], frames.map { it.to_h.values }
+    assert_equal [[4, 2, :png, "PNG 1"], [4, 2, :png, "PNG 2"], [4, 2, :png, "PNG 3"]], frames.map { it.to_h.values }
   end
 
   def test_chrome_runs_headless_over_a_pipe_in_srgb = in_folder do |folder|
@@ -25,53 +25,78 @@ class CameraTest < Minitest::Test
     assert_equal [*Rostrum::Asobi::Chrome::SWITCHES, "about:blank"], switches.reject { it.start_with?("--user-data-dir=", "--remote-debugging-io-pipes=") }
   end
 
-  def test_a_tab_of_the_stages_size_loads_the_page_waits_and_draws_frame_by_frame = in_folder do |folder|
+  def test_a_tab_of_the_stages_size_loads_one_page_and_draws_picture_by_picture = in_folder do |folder|
     shoot(folder, 2)
     methods = notes(folder).drop(1).map { it.fetch("method") }
 
-    assert_equal %w[Target.createTarget Target.attachToTarget Emulation.setDeviceMetricsOverride Page.enable Page.addScriptToEvaluateOnNewDocument Page.navigate Runtime.evaluate] +
-      (%w[Runtime.evaluate Page.captureScreenshot] * 3), methods
+    assert_equal %w[Target.createTarget Target.attachToTarget Emulation.setDeviceMetricsOverride Page.enable Page.navigate] + (%w[Runtime.evaluate Page.captureScreenshot] * 2), methods
   end
 
-  def test_frame_after_frame_the_clock_moves_a_sixtieth_of_a_second = in_folder do |folder|
+  def test_each_picture_is_drawn_from_a_reel_of_its_own = in_folder do |folder|
     shoot(folder, 2)
-    draws = notes(folder).drop(1).filter_map { it.dig("params", "expression") }.grep(/drawAt/)
+    reels = notes(folder).drop(1).filter_map { it.dig("params", "expression") }.map { JSON.parse(it[/\Adraw\((.*)\)\z/m, 1]) }
 
-    assert_equal ["window.drawAt(1.0)", "window.drawAt(1.0)", "window.drawAt(17.666666666666668)"], draws
+    assert_equal [["move", -1.5, -0.5], ["move", -0.5, -0.5]], reels.map { it.fetch("scene").first(3) }
+  end
+
+  def test_a_picture_is_shot_before_the_next_is_worked_out = in_folder do |folder|
+    asked = []
+    pictures = (0..).lazy.map { |across| Rect.new((asked << across).last.to_f, 0.0, 1.0, 1.0) }
+    camera(folder).enum_for(:shoot, STAGE, pictures).first(2)
+
+    assert_equal [0, 1], asked
+  end
+
+  def test_a_picture_that_asobi_refuses_is_named_by_its_frame = in_folder do |folder|
+    pictures = [Rect.new(0.0, 0.0, 1.0, 1.0), Words.new(text: "a" * 10_001, font: Font.new(family: "Menlo", size: 1.0), x: 0.0, y: 0.0)]
+    error = assert_raises(ArgumentError) { camera(folder).shoot(STAGE, pictures) { nil } }
+
+    assert_match(/\AFrame 1, counting from 0, can't be drawn: .*10,000 characters/, error.message)
+  end
+
+  def test_what_the_page_refuses_is_named_by_its_frame = in_folder do |folder|
+    error = assert_raises(ArgumentError) { camera(folder, "throws.log").shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0)]) { nil } }
+
+    assert_equal "Frame 0, counting from 0, can't be drawn: EncodingError: The source image cannot be decoded.", error.message
+  end
+
+  def test_an_error_of_whoever_takes_the_frames_is_left_alone = in_folder do |folder|
+    error = assert_raises(ArgumentError) { camera(folder).shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0)]) { raise ArgumentError, "no room" } }
+
+    assert_equal "no room", error.message
   end
 
   def test_a_chrome_that_stops_answering_fails_the_shot = in_folder do |folder|
-    camera = Rostrum::Asobi::Camera.new(chrome: [Gem.ruby, CHROME, File.join(folder, "broken.log")])
-
-    assert_raises(IOError) { camera.shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0)]) { nil } }
+    assert_raises(IOError) { camera(folder, "broken.log").shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0)]) { nil } }
   end
 
-  private def shoot(folder, count)
-    camera = Rostrum::Asobi::Camera.new(chrome: [Gem.ruby, CHROME, File.join(folder, "chrome.log")])
-    [].tap { |frames| camera.shoot(STAGE, Array.new(count) { Rect.new(it.to_f, 0.0, 1.0, 1.0) }) { frames << it } }
-  end
+  private def camera(folder, log = "chrome.log") = Rostrum::Asobi::Camera.new(chrome: [Gem.ruby, CHROME, File.join(folder, log)])
+
+  private def shoot(folder, count) = [].tap { |frames| camera(folder).shoot(STAGE, Array.new(count) { Rect.new(it.to_f, 0.0, 1.0, 1.0) }) { frames << it } }
 
   private def notes(folder) = File.readlines(File.join(folder, "chrome.log")).map { JSON.parse(it) }.reject { it == "exited" }
 
   private def in_folder(&) = Dir.mktmpdir("rostrum-asobi-", &)
 end
 
-class PageTest < Minitest::Test
+class PaperTest < Minitest::Test
   include Rostrum
 
-  STAGE = Stage.new(1920, 1080, Color.new(18, 16, 13))
+  PAPER = Rostrum::Asobi::Paper.new(Stage.new(1920, 1080, Color.new(18, 16, 13)))
 
-  def page(count) = Rostrum::Asobi::Page.new(STAGE, Array.new(count) { Rostrum::Asobi::Writer.art(Rect.new(it.to_f, 0.0, 10.0, 10.0)) })
+  def test_the_paper_is_the_stage_in_its_color = assert_equal [[-960, -540, 1920, 1080], [18, 16, 13, 1]], reel(Rect.new(0.0, 0.0, 10.0, 10.0)).values_at("view", "background")
 
-  def test_a_page_holds_a_frame_for_each_picture_at_sixty_a_second = assert_equal [3, 60], page(3).reel.then { [it.dig("frames", 0).size, it.fetch("fps")] }
+  def test_a_picture_that_draws_nothing_leaves_the_stage = assert_equal [[18, 16, 13, 1], ["group", []]], reel(Group.new(pictures: [])).values_at("background", "scene")
 
-  def test_the_page_is_the_stage_in_its_color = assert_equal [[-960, -540, 1920, 1080], [18, 16, 13, 1]], page(2).reel.values_at("view", "background")
+  private def reel(picture) = PAPER.reel(Rostrum::Asobi::Writer.art(picture))
+end
 
-  def test_a_still_page_holds_its_one_picture_as_one_frame = assert_equal 1, page(1).reel.dig("frames", 0).size
+class PageTest < Minitest::Test
+  PAGE = Rostrum::Asobi::Page.html
 
-  def test_a_page_of_pictures_that_draw_nothing_shows_the_stage = assert_equal [[18, 16, 13, 1], ["group", []]], Rostrum::Asobi::Page.new(STAGE, [Rostrum::Asobi::Writer.art(Group.new(pictures: []))] * 2).reel.values_at("background", "scene")
+  def test_the_page_brings_asobis_check_and_painter = %w[AsobiCheck AsobiPaint].each { assert_match(/\.#{it} = /, PAGE) }
 
-  def test_a_page_asobi_would_shorten_is_refused = assert_raises(ArgumentError) { page(::Asobi::Canvas::MAX_FRAMES + 1).reel }
+  def test_the_page_can_draw_and_measure = %w[draw measure].each { assert_match(/function #{it}\(reel\)/, PAGE) }
 
-  def test_the_page_is_asobis_player_with_the_reel = assert_includes page(2).html, "<!doctype html>"
+  def test_the_page_is_kept_in_the_folder_its_given = Dir.mktmpdir("rostrum-asobi-") { assert_equal PAGE, File.read(Rostrum::Asobi::Page.kept_in(it)) }
 end

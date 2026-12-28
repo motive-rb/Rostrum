@@ -42,7 +42,7 @@ module Rostrum
         return message if yield message
       end
 
-      def tab(width, height) = Tab.new(self, width, height)
+      def tab(width, height) = Tab.new(self, Page.kept_in(@profile), width, height)
 
       private def stop
         @pipes.input.close

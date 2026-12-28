@@ -7,6 +7,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-28
+
 ### Fixed
 
 - A path is filled by its fill rule, so a letter drawn as an outline keeps its holes. The camera filled them.
@@ -56,7 +58,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Shoot a film inside a running Lota game, and measure its type, with `Rostrum::Lota::Camera`. You give it a font file for each family that the film uses.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.4...HEAD
+[0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.1

@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
 ### Removed
 
 - `Rostrum::Upright` and the constants that only rostrum's own code used, such as `Rostrum::Look::SLOT` and `Rostrum::Matrix::SLOT`, are private. The classes and modules that you can name are `Film`, `Stage`, `Frame`, `Print`, `Still`, `Rect`, `Path`, `Words`, `Image`, `Group`, `Styled`, `Placed`, `Look`, `Shadow`, `Clip`, `Color`, `Font`, `Matrix`, `Metrics`, `Encoder`, and `Recording`. `Rect#middle` and `Image#middle` work as before.
@@ -134,7 +136,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.13...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.3.0...HEAD
+[0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.0
 [0.2.13]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.13
 [0.2.12]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.12
 [0.2.11]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.11

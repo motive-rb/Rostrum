@@ -7,6 +7,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-28
+
 ### Fixed
 
 - Words without spacing keep their font's kerning, so pairs such as "AV" and "To" sit as close as the font sets them, and `Camera#width` answers that width. Words come out narrower wherever the font kerns, so check a layout that you measured with an earlier release.
@@ -54,7 +56,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 - Shoot a film with Apple's Core Graphics and Core Text on macOS, and measure its type, with `Rostrum::CoreGraphics::Camera`. You give it Step, which the gem doesn't install.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.4...HEAD
+[0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.1

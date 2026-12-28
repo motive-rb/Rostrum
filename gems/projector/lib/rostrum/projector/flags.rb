@@ -7,9 +7,20 @@ module Rostrum
   class Projector
     class Flags
       HELP = %w[-h --help].freeze
-      USAGE = "Usage: %s [--render] [--camera NAME] [--output DIR] [--chrome PATH]"
-      SUMMARY = "\nWithout --render, shows the film in asobi's live view, which follows each save of its code.\n\nOptions:"
-      RENDER = ["--render", "Writes the film's files: its score, and the asobi camera's video and page, or another camera's video"].freeze
+      USAGE = <<~TEXT.chomp
+        Usage: %<command>s [--render | --still SECONDS] [--camera NAME] [--output DIR] [--chrome PATH]
+
+        Examples:
+          %<command>s                 Shows the film in asobi's live view, which follows each save of its code
+          %<command>s --render        Writes the whole film
+          %<command>s --still 7.25    Writes the frame that is on the screen at 7.25 seconds
+
+        Options:
+      TEXT
+      MAKERS = [
+        ["--render", "Writes the film's files: its score, and the asobi camera's video and page, or another camera's video"],
+        ["--still SECONDS", "Writes a PNG of the film at that time"],
+].freeze
       OTHERS = [
         ["--output DIR", "The folder for the files (out unless given)"],
         ["--chrome PATH", "The Google Chrome that the asobi camera runs"],
@@ -34,14 +45,13 @@ module Rostrum
 
       private def parser
         OptionParser.new(usage) do |parser|
-          parser.separator(SUMMARY)
           flags.each { parser.on(*it) }
         end
       end
 
-      private def usage = format(USAGE, File.basename($PROGRAM_NAME))
+      private def usage = format(USAGE, command: File.basename($PROGRAM_NAME))
 
-      private def flags = [RENDER, ["--camera NAME", "The camera that shoots the video with --render: #{@cameras.join(', ')} (asobi unless given)"], *OTHERS]
+      private def flags = [*MAKERS, ["--camera NAME", "The camera that shoots, with --render or --still: #{@cameras.join(', ')} (asobi unless given)"], *OTHERS]
     end
   end
 end

@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # Writes the film's frame at one moment.
+    class Still < Data
+      # The job for the moment +typed+.
+      def self.new: (String typed) -> instance
+
+      def initialize: (typed: String) -> void
+
+      # The moment, as someone typed it.
+      attr_reader typed: String
+
+      # Writes the frame from +booth+, shot by the camera named +camera+. Raises
+      # Refusal when the film doesn't have the moment.
+      def carry_out: (Booth booth, String camera) -> void
+    end
+
+    # One frame to shoot into a file.
+    class Shot < Data
+      # The frame of +film+ at +time+, with +label+ in the name of its file.
+      def self.new: (Rostrum::Film film, Float time, String label) -> instance
+
+      def initialize: (film: Rostrum::Film, time: Float, label: String) -> void
+
+      # The film.
+      attr_reader film: Rostrum::Film
+
+      # When the frame is.
+      attr_reader time: Float
+
+      # Which moments it has, for the file's name.
+      attr_reader label: String
+
+      # The bytes of a PNG file of it, shot by +camera+.
+      def png: (camera camera) -> String
+
+      # The bytes of a PNG file of +frame+: the camera's, where it gives one, or
+      # else one of the frame's pixels.
+      def self.file: (Rostrum::Frame frame) -> String
+    end
+  end
+end

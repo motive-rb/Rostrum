@@ -27,6 +27,9 @@ module Rostrum
       # +name+, and the page, for the asobi camera.
       def shoot: (String name) -> void
 
+      # A shift of the camera named +name+.
+      def shift: (String name) -> Shift
+
       # Writes the score's WAVE file, and NAME-AS.mp4, shot by +camera+.
       def render: (camera camera, as: String) -> Rostrum::Film
 

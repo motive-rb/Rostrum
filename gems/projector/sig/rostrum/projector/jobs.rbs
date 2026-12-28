@@ -11,8 +11,15 @@ module Rostrum
 
     # The jobs that a command's flags can ask for.
     class Jobs < Data
-      # The message for --camera without --render.
+      # What makes the job of each flag that says what to make, given the flag's
+      # value.
+      KINDS: Hash[Symbol, ^(untyped typed) -> _Job]
+
+      # The message for --camera without a flag that says what to make.
       ALONE: String
+
+      # The message for more than one such flag.
+      MANY: String
 
       # The jobs of +options+, which Flags#read read.
       def self.new: (Hash[Symbol, untyped] options) -> instance
@@ -23,8 +30,11 @@ module Rostrum
       attr_reader options: Hash[Symbol, untyped]
 
       # The one job that the options ask for. Raises Refusal for a flag that
-      # goes with another job.
+      # goes with another job, and for flags that ask for two.
       def chosen: () -> _Job
+
+      # Each job that a flag asks for.
+      private def asked: () -> Array[_Job]
 
       private def show: () -> _Job
     end

@@ -13,6 +13,8 @@ module Rostrum
 
       def shoot(name) = (name == "asobi") ? print_with_page : render(lineup.camera(name), as: name)
 
+      def shift(name) = Shift.new(feature:, output:, camera: lineup.camera(name), tag: (name unless name == "asobi"))
+
       def render(camera, as:) = take(camera, output.video(as))
 
       def print_with_page = output.save(screening(take(asobi)))

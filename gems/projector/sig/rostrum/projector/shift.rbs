@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # One camera at work on a film's files.
+    class Shift < Data
+      # The shift of +camera+ on +feature+, writing to +output+, with +tag+ in each
+      # file's name, if given.
+      def self.new: (feature: Feature, output: Output, camera: camera, tag: String?) -> instance
+
+      def initialize: (feature: Feature, output: Output, camera: camera, tag: String?) -> void
+
+      # The film's name, score, and block.
+      attr_reader feature: Feature
+
+      # The film's files.
+      attr_reader output: Output
+
+      # The camera.
+      attr_reader camera: camera
+
+      # The camera's name, or +nil+ for the asobi camera, which file names leave
+      # out.
+      attr_reader tag: String?
+
+      # Yields the film, without its score rendered, and writes the shot that the
+      # block answers.
+      def photograph: () { (Rostrum::Film film) -> Shot } -> Array[String]
+
+      private def keep: (Shot shot) -> Array[String]
+    end
+  end
+end

@@ -7,6 +7,11 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Added
+
+- `--still 7.25` writes a PNG of the frame that's on the screen at 7.25 seconds, without rendering the score or a video, so it takes only as long as one frame does, and doesn't need ffmpeg.
+- `--help` shows an example of each thing that the command can do.
+
 ## [0.1.1] - 2026-12-27
 
 ### Changed

@@ -14,9 +14,13 @@ module Rostrum
 
       def video(camera = nil) = file("#{[name, *camera].join('-')}.mp4")
 
+      def picture(moments, camera) = file("#{[name, *camera, moments].join('-')}.png")
+
       def write_once(feature) = File.exist?(wave) || write(feature.wave)
 
       def write(score) = written(wave) { File.binwrite(it, score.encoded) }
+
+      def keep(bytes, moments, camera) = written(picture(moments, camera)) { File.binwrite(it, bytes) }
 
       def record(film, camera, video) = film.tap { written(wave, video) { film_print(it).make(film, Meter.around(camera, film, it)) } }
 

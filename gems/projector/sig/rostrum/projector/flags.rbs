@@ -8,14 +8,12 @@ module Rostrum
       # The flags that ask for the help.
       HELP: Array[String]
 
-      # The first line of the help, with a place for the command's name.
+      # The help before the flags, with a place for the command's name: what someone
+      # can type, and an example of each thing to do.
       USAGE: String
 
-      # What the command does without flags, before the flags in the help.
-      SUMMARY: String
-
-      # The --render flag, as OptionParser takes it.
-      RENDER: Array[String]
+      # The flags that say what to make, as OptionParser takes them.
+      MAKERS: Array[Array[String]]
 
       # The flags after --camera, as OptionParser takes them.
       OTHERS: Array[Array[String]]

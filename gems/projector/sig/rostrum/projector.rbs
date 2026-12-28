@@ -3,8 +3,8 @@
 
 module Rostrum
   # The command for a film: shows it in asobi's live view while its code is
-  # edited, or writes its score, its page, and its video, shot by a camera
-  # chosen by name. A film's executable makes a projector and runs it with
+  # edited, or writes its score, its page, and its video, or one frame of it,
+  # shot by a camera chosen by name. A film's executable makes a projector and runs it with
   # its arguments.
   class Projector
     # What a projector shoots a film with: a camera that measures type, so
@@ -41,11 +41,15 @@ module Rostrum
     # WAVE file in the output folder, which it writes only when it's missing.
     # With --render, it writes the score's WAVE file and the video shot by
     # the camera that --camera names (+asobi+ unless given), and with the
-    # +asobi+ camera, the page. -h or --help prints the help and exits 0.
+    # +asobi+ camera, the page. With --still and a time in seconds, it writes a
+    # PNG of the frame that is on the screen then, NAME-SECONDS.png, or
+    # NAME-CAMERA-SECONDS.png with another camera, and renders neither the score
+    # nor a video, so it doesn't need ffmpeg. -h or --help prints the help and exits 0.
     # Exits 1 with a message on standard error for a flag, a camera, or an
-    # argument it doesn't know, for --camera without --render, for a camera
-    # whose library won't load, and when it can't find Chrome for the
-    # +asobi+ camera.
+    # argument it doesn't know, for a time that the film doesn't have, for
+    # --render and --still together, for --camera without either, for a camera
+    # whose library won't load, and when it can't find Chrome for the +asobi+
+    # camera.
     def run: (Array[String] arguments) -> void
 
     # Writes the score's WAVE file and the video NAME-AS.mp4, shot by

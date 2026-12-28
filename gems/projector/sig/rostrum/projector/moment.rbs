@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # A time that someone typed for a film.
+    class Moment < Data
+      # What a time looks like: digits, with or without a point among them. A
+      # minus sign is read too, so that the message is about the film's length.
+      NUMBER: Regexp
+
+      # The moment of +film+ that +typed+ says. Raises Refusal when it isn't a
+      # number.
+      def self.read: (Rostrum::Film film, String typed) -> Moment
+
+      # How long +film+ is, for the end of a message.
+      def self.length: (Rostrum::Film film) -> String
+
+      # +seconds+ as a person writes them, to the microsecond: 7, or 7.25.
+      def self.text: (Float seconds) -> String
+
+      # The moment of +film+ at +seconds+.
+      def self.new: (Rostrum::Film film, Float seconds) -> instance
+
+      def initialize: (film: Rostrum::Film, seconds: Float) -> void
+
+      # The film.
+      attr_reader film: Rostrum::Film
+
+      # When it is, in seconds from the film's start.
+      attr_reader seconds: Float
+
+      # The film's frame then. Raises Refusal when the film doesn't have the moment.
+      def shot: () -> Shot
+
+      # The time of the frame that is on the screen then: the last one that isn't
+      # later. Raises Refusal when the film doesn't have the moment.
+      def shown: () -> Float
+
+      # The moment as a file's name has it.
+      def to_s: () -> String
+
+      private def there?: () -> bool
+
+      # When the last frame that isn't later is.
+      private def frame: () -> Float
+
+      private def before: () -> Enumerator::Lazy[Float, void]
+    end
+  end
+end

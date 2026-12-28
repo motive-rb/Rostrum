@@ -6,9 +6,13 @@
 module Rostrum
   class Projector
     class Jobs < Data.define(:options)
-      ALONE = "--camera chooses the camera for --render, so it goes with --render"
+      KINDS = { render: -> (_) { Render }, still: -> (typed) { Still.new(typed) } }.freeze
+      ALONE = "--camera chooses the camera for --render or --still, so it goes with one of them."
+      MANY = "--render and --still each say what to make, so a command has one of them."
 
-      def chosen = options[:render] ? Render : show
+      def chosen = (asked.size > 1) ? raise(Refusal, MANY) : asked.first || show
+
+      private def asked = KINDS.filter_map { |flag, job| job.call(options[flag]) if options.key?(flag) }
 
       private def show = options.key?(:camera) ? raise(Refusal, ALONE) : Show
     end

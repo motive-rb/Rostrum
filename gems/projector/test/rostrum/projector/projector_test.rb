@@ -33,7 +33,7 @@ class ProjectorTest < Minitest::Test
 
   def test_an_unknown_camera_exits_1_and_lists_the_cameras = assert_equal [1, "There's no camera named metal. The cameras are asobi, core_graphics.\n"], command("--render", "--camera", "metal").drop(1)
 
-  def test_a_camera_without_render_exits_1 = assert_equal [1, "--camera chooses the camera for --render, so it goes with --render\n"], command("--camera", "core_graphics").drop(1)
+  def test_a_camera_without_render_exits_1 = assert_equal [1, "--camera chooses the camera for --render or --still, so it goes with one of them.\n"], command("--camera", "core_graphics").drop(1)
 
   def test_a_camera_whose_library_wont_load_exits_1_with_the_reason
     broken = { "metal" => -> { raise LoadError, "cannot load such file -- metal" } }

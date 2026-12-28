@@ -31,12 +31,20 @@ module Rostrum
       # NAME-CAMERA.mp4, or NAME.mp4 without one.
       def video: (?String? camera) -> String
 
+      # The path of the picture of +moments+ shot by the camera named +camera+,
+      # NAME-CAMERA-MOMENTS.png, or NAME-MOMENTS.png for +nil+.
+      def picture: (String moments, String? camera) -> String
+
       # Writes +feature+'s score to #wave, and prints its path, unless the
       # file is there.
       def write_once: (Feature feature) -> untyped
 
       # Writes +score+ to #wave, and prints its path.
       def write: (Rostrum::_Score score) -> Array[String]
+
+      # Writes +bytes+ to the #picture of +moments+ shot by the camera named
+      # +camera+, and prints its path.
+      def keep: (String bytes, String moments, String? camera) -> Array[String]
 
       # Writes +film+'s score to #wave and the video +video+, shot by
       # +camera+, and prints their paths. Answers +film+.

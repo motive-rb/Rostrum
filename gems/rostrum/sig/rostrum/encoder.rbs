@@ -40,27 +40,4 @@ module Rostrum
     # it fails.
     def close: (IO pipe) -> void
   end
-
-  # Frames on their way to ffmpeg: the first frame starts it, so that it
-  # reads frames of the format and size the camera gives.
-  class Recording
-    # A recording that +encoder+ writes.
-    def initialize: (Encoder encoder) -> void
-
-    # Has +camera+ shoot every frame of +film+, writes each as it comes,
-    # and waits for ffmpeg to finish.
-    def record: (Film film, _Camera camera) -> void
-
-    # Writes +frame+ alone, and waits for ffmpeg to finish.
-    def close_after: (Frame frame) -> void
-
-    # Writes +frame+'s bytes to ffmpeg, starting it at the first frame. Raises
-    # IOError when ffmpeg has stopped, as it does at once when it can't write
-    # the output.
-    def <<: (Frame frame) -> Integer
-
-    # Waits for ffmpeg to finish; raises IOError when it fails, and
-    # ArgumentError when no frame came.
-    def close: () -> void
-  end
 end

@@ -7,10 +7,4 @@ module Rostrum
 
     private def score: () -> Array[String]
   end
-
-  class Recording
-    @encoder: Encoder
-
-    @pipe: IO?
-  end
 end

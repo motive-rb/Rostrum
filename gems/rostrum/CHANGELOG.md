@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-28
+
 ### Added
 
 - Every picture answers `moved_since(earlier)`: how far the farthest-moving shape, line of words, or image in it went since an earlier picture, in pixels. It is `nil` when the two aren't made of the same parts, since nothing says what moved where. A picture with words needs a `ruler:`, as for `bounds`.
@@ -91,7 +93,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.7...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.8...HEAD
+[0.2.8]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.8
 [0.2.7]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.7
 [0.2.6]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.6
 [0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.5

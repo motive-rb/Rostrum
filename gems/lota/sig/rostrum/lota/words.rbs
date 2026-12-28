@@ -4,16 +4,11 @@
 module Rostrum
   module Lota
     # Words centered on their point, filled, and outlined by drawing them
-    # round a ring as wide as the line, since LÖVE can't stroke letters.
+    # round a ring as wide as the line, since LÖVE can't stroke letters. Those
+    # overlap, so a see-through line is drawn opaque, and faded as one.
     class Words
-      # Sixteen directions round a circle.
-      RING: Array[[Float, Float]]
-
-      # The offsets of +look+'s ring, its line's width across.
-      def self.ring: (Rostrum::Look look) -> Array[[Float, Float]]
-
-      # +words+ in +face+, drawn with +pen+.
-      def initialize: (Pen pen, Face face, Rostrum::Words words) -> void
+      # +words+ in +face+, drawn on +easel+.
+      def initialize: (Easel easel, Face face, Rostrum::Words words) -> void
 
       # Draws the words in +look+.
       def write: (Rostrum::Look look) -> void
@@ -22,19 +17,23 @@ module Rostrum
 
       private def fill: (Rostrum::Look look) -> void
 
-      private def letters: (Float right, Float down) -> void
+      private def letters: (Rostrum::Color color, Array[Way] ways) -> void
 
-      private def point: (Float right, Float down) -> [Float, Float]
+      private def print: (Way place) -> void
 
-      private def left: () -> Float
+      private def pen: () -> Pen
 
-      private def top: () -> Float
+      private def text: () -> String
 
-      @pen: Pen
+      private def corner: () -> Way
+
+      @easel: Easel
 
       @face: Face
 
       @words: Rostrum::Words
+
+      @corner: Way?
     end
   end
 end

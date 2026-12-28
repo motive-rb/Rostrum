@@ -19,12 +19,14 @@ module Rostrum
 
       def metrics = @metrics ||= Rostrum::Metrics.new(ascent: @lota.ascent.to_f, descent: -@lota.descent.to_f, cap_height: capital_height)
 
-      def rise = (@lota.ascent - @lota.descent) / 2.0
+      def corner(text, middle) = middle - Way.new(width(text) / 2.0, rise)
 
-      def write(graphics, text, point)
-        left, top = point
-        @tracking.letters(text, left).each { |letters, at| graphics.print(letters, @lota, at, top) }
+      def write(graphics, text, corner)
+        top = corner.down
+        @tracking.letters(text, corner.across).each { |letters, at| graphics.print(letters, @lota, at, top) }
       end
+
+      private def rise = (@lota.ascent - @lota.descent) / 2.0
 
       private def capital_height = capital.bearing.last / @lota.dpi_scale
 

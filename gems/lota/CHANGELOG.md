@@ -7,6 +7,10 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A see-through line round words is as opaque as its color says. The camera drew it several times over, so it came out nearly opaque.
+
 ## [0.2.6] - 2026-12-28
 
 ### Fixed

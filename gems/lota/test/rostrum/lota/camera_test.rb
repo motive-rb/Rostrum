@@ -164,6 +164,15 @@ class CameraTest < Minitest::Test
     assert_equal [16, 97.0, 93.0], [lefts.size, lefts.max.round(6), lefts.min.round(6)]
   end
 
+  # The ring's sixteen words overlap, so they are drawn opaque on a cel, which is
+  # laid as opaque as the line.
+  def test_a_see_through_line_round_words_is_as_opaque_everywhere
+    picture = line(Words.new(text: "a", font: MENLO, x: 100.0, y: 50.0), 4.0, RED.with(alpha: 0.5))
+
+    assert_equal [[[1, "a"]] * 16, [[0, 1, { color: [0.5] * 4 }]]], marks(picture).partition { it.last == "a" }
+    assert_includes draw(picture), [:color=, [1.0, 0.0, 0.0, 1.0]]
+  end
+
   def test_an_image_is_stretched_over_its_rectangle
     expected = [[:color=, [1.0, 1.0, 1.0, 1.0]], [:draw, StandInLota::Picture.new(["image.png", 3]), 1.0, 2.0, 0.0, 2.0, 2.0]]
 
@@ -351,7 +360,7 @@ class CameraTest < Minitest::Test
     (way - (side * along)).abs
   end
 
-  private def line(shape, width) = in_look(shape, fill: :none, stroke: RED, stroke_width: width)
+  private def line(shape, width, stroke = RED) = in_look(shape, fill: :none, stroke:, stroke_width: width)
 
   # The calls that draw +picture+ in a Lota of its own.
   private def asked(picture)

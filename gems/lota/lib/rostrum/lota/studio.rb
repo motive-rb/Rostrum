@@ -20,7 +20,7 @@ module Rostrum
         pictures.plate(image).draw(pen.graphics)
       end
 
-      def words(words) = Words.new(pen, typeface.face(words.font), words)
+      def words(words) = Words.new(easel, typeface.face(words.font), words)
     end
   end
 end

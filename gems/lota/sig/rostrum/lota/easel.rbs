@@ -25,6 +25,11 @@ module Rostrum
       # blur into it. The cel is for the block alone, and is used again after.
       def cel: (^() -> void drawing, ?Float reach) { (Cel cel) -> void } -> void
 
+      # Yields +color+ made opaque, to draw in, and makes all that the block draws
+      # as opaque as +color+, as one, so that parts which overlap don't show
+      # through each other.
+      def fade: (Rostrum::Color color) { (Rostrum::Color opaque) -> void } -> void
+
       private def beyond: (Float reach) -> Integer
 
       private def paint: (Cel cel) { () -> void } -> void

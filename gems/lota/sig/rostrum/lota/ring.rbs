@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # Where words are drawn, over and over, to give them an outline.
+    class Ring < Data
+      # Sixteen ways round a circle, each one pixel long.
+      WAYS: Array[Way]
+
+      # The ring for the line of +look+.
+      def self.of: (Rostrum::Look look) -> Ring
+
+      # The ring for an outline +width+ wide.
+      def self.new: (Float width) -> instance
+
+      def initialize: (width: Float) -> void
+
+      # How wide the outline is.
+      attr_reader width: Float
+
+      # The way to each place round it, from where the words are.
+      def ways: () -> Array[Way]
+    end
+  end
+end

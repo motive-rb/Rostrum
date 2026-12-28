@@ -17,13 +17,15 @@ module Rostrum
       # The font's ascent, descent, and cap height, measured on first use.
       def metrics: () -> Rostrum::Metrics
 
-      # How far the top of a line is above its middle: half its ascent and
-      # descent together.
-      def rise: () -> Float
+      # The top left of +text+ centered on +middle+: half its width to the left, and
+      # half the ascent and descent together above.
+      def corner: (String text, Way middle) -> Way
 
-      # Prints +text+ from +point+, its left and its top, with the font's
+      # Prints +text+ with its top left at +corner+, with the font's
       # kerning; letter by letter with spacing, or whole without.
-      def write: (_Graphics graphics, String text, [Float, Float] point) -> void
+      def write: (_Graphics graphics, String text, Way corner) -> void
+
+      private def rise: () -> Float
 
       private def capital_height: () -> Float
 

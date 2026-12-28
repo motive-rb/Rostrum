@@ -21,6 +21,13 @@ module Rostrum
         yield cel
       end
 
+      def fade(color)
+        opacity = color.alpha
+        return yield(color) unless opacity < 1.0
+
+        cel(-> { yield color.with(alpha: 1.0) }) { it.over(opacity) }
+      end
+
       private def beyond(reach) = @margin + ((reach / STEP).ceil * STEP)
 
       private def paint(cel, &) = on(cel.margin) { cel.paint(@pen.transforms.matrix, it, &) }

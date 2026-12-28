@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "rostrum-projector"
-  spec.version = "0.1.2"
+  spec.version = "0.1.3"
   spec.authors = ["setdef"]
   spec.summary = "The command for a film made with Rostrum: shows it in asobi's live view while you edit it, or writes its score, page, and video with a camera chosen by name"
   spec.homepage = "https://github.com/motive-rb/Rostrum"

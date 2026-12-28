@@ -38,5 +38,6 @@ module Rostrum
 
       private def shape(outlines, rule) = Brush.new(@studio.pen, @look).paint(outlines, rule)
     end
+    private_constant :Painter
   end
 end

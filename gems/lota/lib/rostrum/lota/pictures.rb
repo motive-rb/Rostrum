@@ -26,6 +26,7 @@ module Rostrum
 
       private def decode(png) = @image.new(@filesystem.new_file_data(png, "image.png").first)
     end
+    private_constant :Pictures
 
     class Plate < Data.define(:picture, :image)
       def draw(graphics) = graphics.draw(picture, *place)
@@ -36,5 +37,6 @@ module Rostrum
 
       def down = image.height / picture.height
     end
+    private_constant :Plate
   end
 end

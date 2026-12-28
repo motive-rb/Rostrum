@@ -26,5 +26,6 @@ module Rostrum
 
       private def scale = @scale ||= Slant.of(@transforms.matrix).length
     end
+    private_constant :Fineness
   end
 end

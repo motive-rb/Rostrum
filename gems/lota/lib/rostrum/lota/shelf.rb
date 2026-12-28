@@ -18,5 +18,6 @@ module Rostrum
         spare << cel
       end
     end
+    private_constant :Shelf
   end
 end

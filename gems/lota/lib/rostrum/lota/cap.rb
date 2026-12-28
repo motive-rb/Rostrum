@@ -12,5 +12,6 @@ module Rostrum
 
       private def corner(way) = middle + slant.toward(way.across, way.down)
     end
+    private_constant :Cap
   end
 end

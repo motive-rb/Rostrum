@@ -22,5 +22,6 @@ module Rostrum
 
       private def point(weights) = weights.each_with_index.sum(Way::NOWHERE) { |weight, corner| @corners.fetch(corner) * weight }
     end
+    private_constant :Curve
   end
 end

@@ -15,5 +15,6 @@ module Rostrum
 
       def ways = WAYS.map { it * (width / 2.0) }
     end
+    private_constant :Ring
   end
 end

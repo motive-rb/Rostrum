@@ -19,5 +19,6 @@ module Rostrum
 
       private def reach(corner) = corner - hub
     end
+    private_constant :Triangle
   end
 end

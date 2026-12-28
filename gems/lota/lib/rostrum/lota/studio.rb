@@ -22,5 +22,6 @@ module Rostrum
 
       def words(words) = Words.new(easel, typeface.face(words.font), words)
     end
+    private_constant :Studio
   end
 end

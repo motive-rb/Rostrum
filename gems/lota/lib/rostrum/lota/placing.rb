@@ -15,9 +15,10 @@ module Rostrum
         [red, green, blue, 1.0].map { it * alpha }
       end
 
-      WHOLE = faded(1.0)
+      WHOLE = Ractor.make_shareable(faded(1.0))
 
       def from(corner) = offset.to_a.map { it + corner }
     end
+    private_constant :Placing
   end
 end

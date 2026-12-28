@@ -8,7 +8,7 @@ module Rostrum
     class Cel
       OVER = %i[alpha premultiplied].freeze
       WINDOW = %i[add add zero zero srcalpha srcalpha].freeze
-      BLENDS = { multiply: [%i[add add dstcolor zero oneminussrcalpha one], %i[add add oneminusdstalpha oneminusdstalpha one one]], add: [%i[add add one one one one]] }.freeze #: Hash[Rostrum::blend, Array[Array[Symbol]]]
+      BLENDS = Ractor.make_shareable({ multiply: [%i[add add dstcolor zero oneminussrcalpha one], %i[add add oneminusdstalpha oneminusdstalpha one one]], add: [%i[add add one one one one]] }) #: Hash[Rostrum::blend, Array[Array[Symbol]]]
 
       attr_reader :margin
 
@@ -43,5 +43,6 @@ module Rostrum
         graphics.draw(@canvas, *placing.from(@easel.margin - @margin))
       end
     end
+    private_constant :Cel
   end
 end

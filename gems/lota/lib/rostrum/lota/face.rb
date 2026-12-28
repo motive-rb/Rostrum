@@ -32,5 +32,6 @@ module Rostrum
 
       private def capital = @typeface.rasterizer(@font, @lota).glyph_data("H")
     end
+    private_constant :Face
   end
 end

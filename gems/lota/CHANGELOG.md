@@ -7,6 +7,15 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Drawing in several Ractors at once no longer takes freezing constants of the camera's parts that only the main Ractor could read.
+
+### Removed
+
+- `Rostrum::Lota::Camera` is the one class of `Rostrum::Lota` that you can name. Every other one is private, with its constants.
+- The signatures and the reference have the camera and what it calls of Lota alone, so code that type-checks against the gem's other classes no longer does.
+
 ## [0.2.7] - 2026-12-28
 
 ### Fixed

@@ -26,5 +26,6 @@ module Rostrum
 
       private def offset = slant.toward(shadow.right, shadow.down)
     end
+    private_constant :Cast
   end
 end

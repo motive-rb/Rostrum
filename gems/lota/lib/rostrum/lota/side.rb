@@ -21,5 +21,6 @@ module Rostrum
 
       private def back = heading * -1.0
     end
+    private_constant :Side
   end
 end

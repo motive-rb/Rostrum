@@ -30,5 +30,6 @@ module Rostrum
       NOWHERE = new(0.0, 0.0)
       RIGHT = new(1.0, 0.0)
     end
+    private_constant :Way
   end
 end

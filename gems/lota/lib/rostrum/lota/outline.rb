@@ -21,5 +21,6 @@ module Rostrum
 
       def sides = Side.along(closed ? [*corners, start] : corners)
     end
+    private_constant :Outline
   end
 end

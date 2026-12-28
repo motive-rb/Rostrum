@@ -26,5 +26,6 @@ module Rostrum
 
       private def data(path) = @lota.const_get(:Filesystem).new_file_data(File.binread(path), File.basename(path)).first
     end
+    private_constant :Typeface
   end
 end

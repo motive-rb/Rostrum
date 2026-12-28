@@ -16,5 +16,6 @@ module Rostrum
 
       def marks = { replace: @outlines.flat_map(&:sides).map { it.points(@ways) } }
     end
+    private_constant :Line
   end
 end

@@ -14,5 +14,6 @@ module Rostrum
 
       def length = Math.hypot(right.length, down.length)
     end
+    private_constant :Slant
   end
 end

@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Films made into frames, by any camera. The gem rostrum has what a film is
+# made of, and Rostrum::Lota has what this gem adds to it.
 module Rostrum
   # A camera for Rostrum that draws films with Lota, LÖVE's engine for
   # Ruby, inside a running Lota game, which has the window and the graphics

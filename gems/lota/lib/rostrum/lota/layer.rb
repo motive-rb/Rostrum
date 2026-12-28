@@ -37,5 +37,6 @@ module Rostrum
         @drawing = -> { yield drawing }
       end
     end
+    private_constant :Layer
   end
 end

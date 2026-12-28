@@ -21,5 +21,6 @@ module Rostrum
 
       private def cel(drawing, &) = @easel.cel(drawing, @cast.reach, &)
     end
+    private_constant :Umbra
   end
 end

@@ -30,5 +30,6 @@ module Rostrum
 
       private def graphics = @studio.pen.graphics
     end
+    private_constant :Sheet
   end
 end

@@ -33,5 +33,6 @@ module Rostrum
         yield graphics
       end
     end
+    private_constant :Pen
   end
 end

@@ -42,5 +42,6 @@ module Rostrum
 
       private def corner = @corner ||= @face.corner(text, Way.new(@words.x, @words.y))
     end
+    private_constant :Words
   end
 end

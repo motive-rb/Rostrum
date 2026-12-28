@@ -16,5 +16,6 @@ module Rostrum
 
       private def start = triangles.first.then { [it.hub, it.from] }
     end
+    private_constant :Fan
   end
 end

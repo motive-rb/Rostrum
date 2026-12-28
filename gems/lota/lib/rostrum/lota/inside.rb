@@ -6,7 +6,7 @@
 module Rostrum
   module Lota
     class Inside < Data.define(:outlines, :rule)
-      COUNTS = { nonzero: { right: :incrementwrap, left: :decrementwrap }, evenodd: { right: :invert, left: :invert } }.freeze #: Hash[Symbol, Hash[Rostrum::Lota::turn, Symbol]]
+      COUNTS = Ractor.make_shareable({ nonzero: { right: :incrementwrap, left: :decrementwrap }, evenodd: { right: :invert, left: :invert } }) #: Hash[Symbol, Hash[Rostrum::Lota::turn, Symbol]]
 
       def marks = counted.transform_values { it.map(&:points) }
 
@@ -16,5 +16,6 @@ module Rostrum
 
       private def count = COUNTS.fetch(rule)
     end
+    private_constant :Inside
   end
 end

@@ -37,5 +37,6 @@ module Rostrum
 
       private def last = @outlines.last #: Outline
     end
+    private_constant :Outlines
   end
 end

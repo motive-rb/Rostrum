@@ -18,5 +18,6 @@ module Rostrum
         Way.new(Math.cos(angle), Math.sin(angle)) * @radius
       end
     end
+    private_constant :Bow
   end
 end

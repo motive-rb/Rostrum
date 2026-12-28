@@ -49,5 +49,6 @@ module Rostrum
 
       private def draw(polygons) = polygons.each { @graphics.polygon(:fill, it) }
     end
+    private_constant :Stencil
   end
 end

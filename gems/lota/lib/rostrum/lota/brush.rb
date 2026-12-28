@@ -33,5 +33,6 @@ module Rostrum
         Line.new(outlines, width, @pen.fineness)
       end
     end
+    private_constant :Brush
   end
 end

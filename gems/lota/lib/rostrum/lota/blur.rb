@@ -36,5 +36,6 @@ module Rostrum
         @graphics.shader = @shader
       end
     end
+    private_constant :Blur
   end
 end

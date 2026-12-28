@@ -24,10 +24,6 @@ module Rostrum
       # The width of +text+ in +font+, in pixels, its spacing included, as
       # the camera measures the words it centers.
       def width: (String text, Rostrum::Font font) -> Float
-
-      @lota: _Lota
-
-      @typeface: Typeface
     end
   end
 end

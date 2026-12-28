@@ -27,5 +27,6 @@ module Rostrum
 
       private def advance(text) = lota.width(text)
     end
+    private_constant :Tracking
   end
 end

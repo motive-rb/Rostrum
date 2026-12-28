@@ -40,5 +40,6 @@ module Rostrum
         @margin = outer
       end
     end
+    private_constant :Easel
   end
 end

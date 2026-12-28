@@ -44,5 +44,6 @@ module Rostrum
         transform
       end
     end
+    private_constant :Transforms
   end
 end

@@ -54,6 +54,21 @@ module Rostrum
     # The frame +camera+ shoots of the scene at +time+.
     def still: (_Camera camera, Float time) -> Frame
 
+    # The film from +from+ seconds to +to+, with that part of the score: a film
+    # like any other, whose second 0 is this film's second +from+.
+    #
+    #   film.stretch(12.0, 14.5).count # => 150, at 60 frames a second
+    #
+    # When +from+ is the time of one of this film's frames, each frame of the
+    # stretch is one of this film's too. The score is cut when its bytes are asked
+    # for, and what its WAVE file holds beside the sound is left out. A score that
+    # ends before the stretch does is as much shorter there.
+    #
+    # Raises ArgumentError when +from+ is below 0, +to+ is beyond the film's end,
+    # or +from+ isn't before +to+. Asking the stretch's score for its bytes raises
+    # ArgumentError when they aren't a WAVE file's, or its sound is compressed.
+    def stretch: (Float from, Float to) -> Film
+
     private def shoot_at: (_Camera camera, Float time) { (Frame frame) -> void } -> void
   end
 end

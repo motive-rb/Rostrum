@@ -1,0 +1,57 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Wave
+    # One of the parts that a WAVE file is made of, each with its type and its
+    # length before it.
+    class Chunk < Data
+      # How many bytes a WAVE file has before its first chunk.
+      RIFF: Integer
+
+      # How many bytes a chunk's type and length take.
+      HEAD: Integer
+
+      # Each chunk of +file+, in order.
+      def self.all: (String file) -> Array[Chunk]
+
+      # The next chunk of +bytes+. A program that writes a file as it records can
+      # say that the last chunk is longer than it is, and then the chunk has what
+      # is there.
+      def self.read: (StringIO bytes) -> Chunk
+
+      # The type and the length of the next chunk of +bytes+, whose length is
+      # +nil+ when the file ends inside it.
+      def self.head: (StringIO bytes) -> [String, Integer?]
+
+      # The bytes of a WAVE file of +chunks+.
+      def self.file: (Array[Chunk] chunks) -> String
+
+      # The chunk of +type+, four letters, that holds +data+.
+      def self.new: (String type, String data) -> instance
+
+      def initialize: (type: String, data: String) -> void
+
+      # Its four letters.
+      attr_reader type: String
+
+      # What it holds.
+      attr_reader data: String
+
+      # The chunk as a file has it.
+      def bytes: () -> String
+
+      # The chunk with only the bytes in +range+ of what it holds.
+      def part: (Range[Integer] range) -> Chunk
+
+      # Itself, once +bytes+, which it was read from, are past its padding.
+      def pass: (StringIO bytes) -> Chunk
+
+      # How many bytes a file has after the chunk, so that the next one starts at
+      # an even byte.
+      private def padding: () -> Integer
+
+      private def size: () -> Integer
+    end
+  end
+end

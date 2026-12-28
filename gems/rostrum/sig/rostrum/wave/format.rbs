@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Wave
+    # How a WAVE file's samples are laid out.
+    class Format < Data
+      # The layout that a +fmt+ chunk holding +bytes+ gives.
+      def self.of: (String bytes) -> Format
+
+      # The layout of these four numbers.
+      def self.new: (*untyped numbers) -> instance
+
+      def initialize: (channels: Integer, rate: Integer, step: Integer, bits: Integer) -> void
+
+      # How many channels the sound has.
+      attr_reader channels: Integer
+
+      # How many samples a second each channel has.
+      attr_reader rate: Integer
+
+      # How many bytes a sample of every channel takes together.
+      attr_reader step: Integer
+
+      # How many bits a sample of one channel has.
+      attr_reader bits: Integer
+
+      # Where the samples from +from+ seconds to +to+ are among the bytes.
+      # Raises ArgumentError for a compressed sound, whose bytes can't be told
+      # apart by time.
+      def between: (Float from, Float to) -> Range[Integer]
+
+      # Whether each sample takes only the whole bytes that its bits need, as it
+      # does in every sound that isn't compressed.
+      private def plain?: () -> bool
+
+      # How many bytes a sample of one channel takes when it isn't compressed.
+      private def whole_bytes: () -> Integer
+
+      private def place: (Float time) -> Integer
+    end
+  end
+end

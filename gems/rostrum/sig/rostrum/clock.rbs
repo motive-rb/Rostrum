@@ -4,6 +4,12 @@
 module Rostrum
   # When each frame of a film is, at its frames a second.
   class Clock < Data
+    # How far from a frame's time, in seconds, a time can be and still be that
+    # frame's. Where a stretch starts, how long after that a frame is, and the
+    # frame's time in the whole film are each rounded to the microsecond, so the
+    # sum of the first two can be 1.5 microseconds from the third.
+    NEAR: Float
+
     # A clock of +fps+ frames a second.
     def self.new: (Integer fps) -> instance
 
@@ -14,5 +20,11 @@ module Rostrum
 
     # When frame +frame+ is, counting from 0, to the microsecond.
     def time: (Integer frame) -> Float
+
+    # The time of the frame at +time+, or +time+ itself between two frames.
+    def shown: (Float time) -> Float
+
+    # The time of the frame that is nearest +time+.
+    private def nearest: (Float time) -> Float
   end
 end

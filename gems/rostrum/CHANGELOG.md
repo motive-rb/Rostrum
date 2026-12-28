@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Film#stretch` answers a part of a film, from one second to another, with that part of its score. It's a film like any other, so you can shoot it, print it, or show it without waiting for the rest.
+
 ## [0.2.9] - 2026-12-28
 
 ### Added

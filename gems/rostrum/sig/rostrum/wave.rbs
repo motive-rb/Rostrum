@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # A WAVE file, which can be cut. rostrum reads the file itself, since Ruby's
+  # standard library doesn't, and a gem that does would be rostrum's only
+  # dependency.
+  class Wave
+    # The WAVE file whose bytes are +file+. Raises ArgumentError when it isn't
+    # one.
+    def self.read: (String file) -> Wave
+
+    # Whether +file+ starts as a WAVE file does.
+    def self.riff?: (String file) -> bool
+
+    # A file of +chunks+.
+    def initialize: (Array[Chunk] chunks) -> void
+
+    # The bytes of a WAVE file of the sound from +from+ seconds to +to+, and
+    # nothing else, since what another chunk says, such as where a loop starts,
+    # can be wrong of a part. Raises ArgumentError for a compressed sound, and
+    # when the file lacks a chunk that every WAVE file has.
+    def cut: (Float from, Float to) -> String
+
+    # How the samples are laid out.
+    private def layout: () -> Format
+
+    private def format: () -> Chunk
+
+    private def chunk: (String type) -> Chunk
+
+    @chunks: Array[Chunk]
+  end
+
+  # The part of a score that goes with a stretch of its film, cut when its bytes
+  # are asked for.
+  class Excerpt < Data
+    # +score+ from +from+ seconds to +to+.
+    def self.new: (_Score score, Float from, Float to) -> instance
+
+    def initialize: (score: _Score, from: Float, to: Float) -> void
+
+    # The whole score.
+    attr_reader score: _Score
+
+    # Where the part starts.
+    attr_reader from: Float
+
+    # Where it ends.
+    attr_reader to: Float
+
+    # The bytes of the part's WAVE file.
+    def encoded: () -> String
+  end
+end

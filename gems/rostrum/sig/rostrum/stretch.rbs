@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Part of a film, and the scene of the film that is cut from it.
+  class Stretch < Data
+    # The part of +film+ from +from+ to +to+. Raises ArgumentError when the film
+    # doesn't have it, or nothing is in it.
+    def self.new: (Film film, Float from, Float to) -> instance
+
+    def initialize: (film: Film, from: Float, to: Float) -> void
+
+    # The whole film.
+    attr_reader film: Film
+
+    # Where the part starts, in seconds of the whole film.
+    attr_reader from: Float
+
+    # Where it ends.
+    attr_reader to: Float
+
+    # The part, as a film.
+    def cut: () -> Film
+
+    # The whole film's picture +time+ seconds after the part starts.
+    def at: (Float time) -> picture
+
+    # When +time+ of the part is in the whole film.
+    private def whole: (Float time) -> Float
+
+    # The part of the whole film's score, if it has one.
+    private def score: () -> _Score?
+
+    private def inside?: () -> bool
+  end
+end

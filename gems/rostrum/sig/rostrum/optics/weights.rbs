@@ -5,12 +5,14 @@ module Rostrum
   module Optics
     # Sums of numbers, each counted for as much as a weight says.
     module Weights
-      # The sum of +numbers+, each times the one of +weights+ at its place.
-      def self?.sum: (Array[Float] weights, Array[Float] numbers) -> Float
+      # What adds three numbers up.
+      type sum = ^(Float one, Float two, Float three) -> Float
 
-      # The numbers that are +amount+ of the way from +one+ to +other+, each from the
-      # number at its place.
-      def self?.between: (Array[Float] one, Array[Float] other, Float amount) -> Array[Float]
+      # What adds up three numbers, each times the weight of +row+ at its place.
+      def self?.of: ([Float, Float, Float] row) -> sum
+
+      # What adds up three numbers, the first times +first+, and so on.
+      def self?.sum: (Float first, Float second, Float third) -> sum
 
       # The number that is +amount+ of the way from +from+ to +to+, and just +to+ when
       # +amount+ is 1.

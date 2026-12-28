@@ -6,13 +6,14 @@
 module Rostrum
   module Optics
     class Glare < Data.define(:light, :lack)
-      WHITE = Seen.new([1.0] * 3)
+      WHITE = Seen.new(Trio.all(1.0))
+      AMOUNT = Slot.finite
 
       def self.of(light) = new(light, light.cut.lack / [1.0, light.peak].max)
 
-      def self.handed(**amounts) = of(Light.new(amounts.map { |name, amount| amount(name, amount) }))
+      def self.handed(red, green, blue) = of(Light.new(Trio.new(amount("red", red), amount("green", green), amount("blue", blue))))
 
-      def self.amount(name, given) = Slot.finite.keep(given) { "Color.of_light's #{name}" }.clamp(0.0..)
+      def self.amount(name, given) = AMOUNT.keep(given) { "Color.of_light's #{name}" }.clamp(0.0..)
 
       def shown = (light.peak > 1.0) ? eased.full : light
 

@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # Three numbers that go together: how much red, green, and blue light there is, or how
+    # strongly each kind of cone answers to it.
+    class Trio < Data
+      # The trio of the three +numbers+.
+      def self.of: (Array[Float] numbers) -> Trio
+
+      # A trio of +number+ three times.
+      def self.all: (Float number) -> Trio
+
+      # The trio of the three numbers.
+      def self.new: (Float first, Float second, Float third) -> instance
+
+      def initialize: (Float first, Float second, Float third) -> void
+
+      # The first number.
+      attr_reader first: Float
+
+      # The second number.
+      attr_reader second: Float
+
+      # The third number.
+      attr_reader third: Float
+
+      # The trio of what the block makes of each number.
+      def map: () { (Float number) -> Float } -> Trio
+
+      # The sum of its numbers, each times one of +weights+.
+      def sum: (Weights::sum weights) -> Float
+
+      # The trio that is +amount+ of the way to +other+.
+      def mix: (Trio other, Float amount) -> Trio
+
+      # The three numbers in an array.
+      def to_a: () -> [Float, Float, Float]
+    end
+  end
+end

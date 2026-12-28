@@ -8,16 +8,19 @@ module Rostrum
       # White, as people see it.
       WHITE: Seen
 
+      # The slot of an amount of light.
+      AMOUNT: Slot
+
       # What +light+ comes to on a screen.
       def self.of: (Light light) -> Glare
 
-      # What the light of the three amounts that Color.of_light got comes to, by their
-      # names, where one below 0 is none. Raises ArgumentError for what isn't a finite
+      # What the light of the three amounts that Color.of_light got comes to,
+      # where one below 0 is none. Raises ArgumentError for what isn't a finite
       # number.
-      def self.handed: (**untyped amounts) -> Glare
+      def self.handed: (untyped red, untyped green, untyped blue) -> Glare
 
       # The amount +given+ for +name+, or none when it is below 0.
-      def self.amount: (Symbol name, untyped given) -> Float
+      def self.amount: (String name, untyped given) -> Float
 
       # +light+, shown so that it lacks +lack+ of white's luminance.
       def self.new: (Light light, Float lack) -> instance

@@ -7,7 +7,7 @@ module Rostrum
     # shows.
     class Light < Data
       # How much each amount adds to the luminance, as sRGB defines its colors.
-      LUMINANCE: Array[Float]
+      LUMINANCE: Weights::sum
 
       # How far outside 0 to 1 an amount can be by rounding: far less than half a level.
       TRACE: Float
@@ -15,13 +15,16 @@ module Rostrum
       # The light of +color+.
       def self.of: (Color color) -> Light
 
-      # The light of +amounts+.
-      def self.new: (Array[Float] amounts) -> instance
+      # The light of the red, green, and blue +levels+ of a color.
+      def self.of_levels: (*Integer levels) -> Light
 
-      def initialize: (Array[Float] amounts) -> void
+      # The light of +amounts+.
+      def self.new: (Trio amounts) -> instance
+
+      def initialize: (Trio amounts) -> void
 
       # How much red, green, and blue.
-      attr_reader amounts: Array[Float]
+      attr_reader amounts: Trio
 
       # The color with the level nearest to each amount, at +alpha+.
       def color: (Float alpha) -> Color

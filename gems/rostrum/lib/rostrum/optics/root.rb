@@ -6,7 +6,17 @@
 module Rostrum
   module Optics
     class Root < Data.define(:number, :degree)
-      def self.of(number, degree) = number.zero? ? 0.0 : new(number, degree).below([1.0, number].max)
+      def self.of(number, degree) = new(number, degree).below([1.0, number].max)
+
+      def self.cube(number) = (number < Float::MIN) ? 0.0 : largest(number, Math.cbrt(number))
+
+      def self.largest(number, root) = lowered(number, raised(number, root))
+
+      def self.raised(number, root) = over?(number, root) ? root : raised(number, root.next_float)
+
+      def self.lowered(number, root) = over?(number, root) ? lowered(number, root.prev_float) : root
+
+      def self.over?(number, root) = root * root * root > number
 
       def below(guess)
         nearer = step(guess)

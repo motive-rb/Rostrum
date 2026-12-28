@@ -12,13 +12,13 @@ module Rostrum
       # How strongly each kind of cone answers to red, green, and blue light. This
       # table and the two after it are from Björn Ottosson's Oklab, whose code is in
       # the public domain: https://bottosson.github.io/posts/oklab/
-      CONES: Array[Array[Float]]
+      CONES: Table
 
       # How much red, green, and blue light the answers of the cones come from.
-      AMOUNTS: Array[Array[Float]]
+      AMOUNTS: Table
 
       # How much each cube root adds to the lightness.
-      LIGHTNESS: Array[Float]
+      LIGHTNESS: Weights::sum
 
       # How +light+ looks.
       def self.of: (Light light) -> Seen
@@ -27,12 +27,12 @@ module Rostrum
       def self.of_color: (Color color) -> Seen
 
       # What the cube roots +cones+ look like.
-      def self.new: (Array[Float] cones) -> instance
+      def self.new: (Trio cones) -> instance
 
-      def initialize: (Array[Float] cones) -> void
+      def initialize: (Trio cones) -> void
 
       # The cube root of each kind of cone's answer.
-      attr_reader cones: Array[Float]
+      attr_reader cones: Trio
 
       # The light that looks like this, whether or not a screen shows it.
       def light: () -> Light
@@ -47,7 +47,7 @@ module Rostrum
       # The gray of the same lightness.
       private def gray: () -> Seen
 
-      private def cubes: () -> Array[Float]
+      private def cubes: () -> Trio
     end
   end
 end

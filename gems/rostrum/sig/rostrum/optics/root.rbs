@@ -3,11 +3,32 @@
 
 module Rostrum
   module Optics
-    # A root of a number, by Newton's method.
+    # A root of a number, the same on every system: by Newton's method, or for a cube
+    # root, from the one that the C library works out, which takes an eighth as long.
     class Root < Data
-      # The root of +degree+, such as 3 for the cube root, of +number+, which must not
-      # be below 0.
+      # The root of +degree+, such as 5 for the fifth root, of +number+, which must be
+      # above 0.
       def self.of: (Float number, Integer degree) -> Float
+
+      # The cube root of +number+, which must not be below 0. It is 0 for less than
+      # Float::MIN, where so many floats have the same cube that the search for one of
+      # them wouldn't end.
+      def self.cube: (Float number) -> Float
+
+      # The largest float whose cube, as floats are multiplied, is no more than
+      # +number+, which must be above 0. The last digit of the C library's cube root
+      # differs from system to system, but this one is the same whichever +root+ near
+      # it the search starts from.
+      def self.largest: (Float number, Float root) -> Float
+
+      # The first float from +root+ up whose cube is above +number+.
+      def self.raised: (Float number, Float root) -> Float
+
+      # The first float from +root+ down whose cube isn't above +number+.
+      def self.lowered: (Float number, Float root) -> Float
+
+      # Whether the cube of +root+ is above +number+.
+      def self.over?: (Float number, Float root) -> bool
 
       # The root of +degree+ of +number+, which must be above 0.
       def self.new: (Float number, Integer degree) -> instance

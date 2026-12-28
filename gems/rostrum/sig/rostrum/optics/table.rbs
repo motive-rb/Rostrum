@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # A table that makes three numbers from three others, each of them a sum of all
+    # three.
+    class Table < Data
+      # The table of three rows, each of which has the weights of a sum.
+      def self.of: ([Float, Float, Float] first, [Float, Float, Float] second, [Float, Float, Float] third) -> Table
+
+      # The table of the three sums.
+      def self.new: (Weights::sum first, Weights::sum second, Weights::sum third) -> instance
+
+      def initialize: (Weights::sum first, Weights::sum second, Weights::sum third) -> void
+
+      # The sum that makes the first number.
+      attr_reader first: Weights::sum
+
+      # The sum that makes the second number.
+      attr_reader second: Weights::sum
+
+      # The sum that makes the third number.
+      attr_reader third: Weights::sum
+
+      # What it makes of +trio+.
+      def turn: (Trio trio) -> Trio
+    end
+  end
+end

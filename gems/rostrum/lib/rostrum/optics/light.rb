@@ -6,27 +6,29 @@
 module Rostrum
   module Optics
     class Light < Data.define(:amounts)
-      LUMINANCE = [0.2126, 0.7152, 0.0722].freeze
+      LUMINANCE = Weights.sum(0.2126, 0.7152, 0.0722)
       TRACE = 1e-5
 
-      def self.of(color) = new([color.red, color.green, color.blue].map { Levels.light(it) })
+      def self.of(color) = of_levels(color.red, color.green, color.blue)
+
+      def self.of_levels(*levels) = new(Trio.of(levels.map { Levels.light(it) }))
 
       def color(alpha)
-        red, green, blue = amounts.map { Levels.level(it) } #: [Integer, Integer, Integer]
+        red, green, blue = amounts.to_a.map { Levels.level(it) } #: [Integer, Integer, Integer]
         Color.new(red, green, blue, alpha)
       end
 
-      def lack = 1.0 - Weights.sum(LUMINANCE, amounts)
+      def lack = 1.0 - amounts.sum(LUMINANCE)
 
-      def peak = amounts.max
+      def peak = amounts.to_a.max
 
       def cut = Light.new(amounts.map { it.clamp(0.0, 1.0) })
 
       def full = Light.new(amounts.map { it / peak })
 
-      def shows? = amounts.all? { it.between?(-TRACE, 1.0 + TRACE) }
+      def shows? = amounts.to_a.all? { it.between?(-TRACE, 1.0 + TRACE) }
 
-      def mix(other, amount) = Light.new(Weights.between(amounts, other.amounts, amount))
+      def mix(other, amount) = Light.new(amounts.mix(other.amounts, amount))
     end
   end
 end

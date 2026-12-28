@@ -168,6 +168,21 @@ class MixTest < Minitest::Test
     assert_equal "ee912b137cf5c471d1ee1ab5fc801ed840c98b43b7454ce8cf2a8912c7319870", Digest::SHA256.hexdigest(mixes.flat_map { it.to_h.values }.pack("E*"))
   end
 
+  # The C library of each system can answer a cube root that differs in its last
+  # digits. No color shows such a difference often enough for a test to meet it.
+  def test_a_cube_root_is_the_same_whichever_one_near_it_the_c_library_answers
+    root = Rostrum.const_get(:Optics)::Root
+
+    [1e-9, 0.027, 0.3, 1.0, 5.0].each do |number|
+      near = [Math.cbrt(number) * (1 - 1e-15), Math.cbrt(number), Math.cbrt(number) * (1 + 1e-15)]
+
+      assert_equal [root.cube(number)] * 3, near.map { root.largest(number, it) }
+      assert_in_delta Math.cbrt(number), root.cube(number), 1e-15
+    end
+  end
+
+  def test_a_trace_of_a_color_mixes_as_black_does = assert_equal BLACK.mix(ROSE, 0.5), Color.new(1e-320, 0, 0).mix(ROSE, 0.5)
+
   def test_what_doesnt_mix_is_refused
     assert_refused("Color's mix takes a Rostrum::Color, not a String") { NAVY.mix("rose", 0.5) }
     assert_refused("Color's mix takes a finite number, not nil") { NAVY.mix(ROSE, nil) }

@@ -6,15 +6,9 @@
 module Rostrum
   module Optics
     module Weights
-      module_function def sum(weights, numbers)
-        pairs = weights.zip(numbers) #: Array[[Float, Float]]
-        pairs.sum { |weight, number| weight * number }
-      end
+      module_function def of(row) = row.then { |first, second, third| sum(first, second, third) }
 
-      module_function def between(one, other, amount)
-        pairs = one.zip(other) #: Array[[Float, Float]]
-        pairs.map { |from, to| part(from, to, amount) }
-      end
+      module_function def sum(first, second, third) = -> (one, two, three) { (first * one) + (second * two) + (third * three) }
 
       module_function def part(from, to, amount) = (from * (1.0 - amount)) + (to * amount)
     end

@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    class Brush
+      # The drawing mode for a path, by whether it fills, whether it strokes,
+      # and its fill rule.
+      PATHS: Hash[Array[bool | Symbol], Integer]
+
+      # The drawing mode for text, by whether it fills and whether it strokes.
+      TEXT: Hash[Array[bool], Integer]
+
+      private def ink: () -> true
+
+      private def fill: () -> void
+
+      private def stroke: () -> void
+
+      @canvas: Canvas
+
+      @look: Rostrum::Look
+    end
+  end
+end

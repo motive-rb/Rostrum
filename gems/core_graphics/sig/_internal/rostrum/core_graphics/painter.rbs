@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    class Painter
+      private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
+
+      private def layer: (Array[Rostrum::picture] pictures, Rostrum::Look look) -> Layer
+
+      private def draw: (Array[Rostrum::picture] pictures, Painter painter) -> void
+
+      private def wearing: (Rostrum::Look look) -> Painter
+
+      private def shape: (Symbol rule) { () -> void } -> void
+
+      @canvas: Canvas
+
+      @type: Type
+
+      @look: Rostrum::Look
+    end
+  end
+end

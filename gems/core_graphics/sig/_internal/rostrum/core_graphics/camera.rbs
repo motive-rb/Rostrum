@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    class Camera
+      # The frameworks it draws with, which it loads through Step.
+      FRAMEWORKS: Array[String]
+
+      @step: _Step
+
+      @type: Type
+    end
+  end
+end

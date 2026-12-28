@@ -7,6 +7,15 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Fixed
+
+- Drawing in several Ractors at once no longer takes freezing the drawing modes that `Brush` keeps. Only the main Ractor could read them.
+
+### Removed
+
+- The classes and modules of `Rostrum::CoreGraphics` that you can name are `Camera`, `Painter`, `Type`, `Canvas`, `Bitmap`, `Brush`, and `Umbra`. Every other one is private, as are `Camera::FRAMEWORKS`, `Brush::PATHS`, and `Brush::TEXT`. A camera of your own loads CoreGraphics, CoreText, and ImageIO with `step.framework`.
+- The signatures and the reference have only what you can use. `Canvas.matrix`, `Bitmap.context`, `Bitmap.srgb`, and the private methods and classes of the gem are gone from them, so code that type-checks against them no longer does.
+
 ## [0.2.5] - 2026-12-28
 
 ### Fixed

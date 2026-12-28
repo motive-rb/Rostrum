@@ -36,5 +36,6 @@ module Rostrum
 
       def draw_path(mode) = @step.CGContextDrawPath(@context, mode)
     end
+    private_constant :Paths
   end
 end

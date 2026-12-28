@@ -10,12 +10,6 @@ module Rostrum
       # A bitmap of +stage+'s size, made through +step+.
       def self.of: (_Step step, Rostrum::Stage stage) -> Bitmap
 
-      # A bitmap context +width+ by +height+ pixels.
-      def self.context: (_Step step, Integer width, Integer height) -> Object
-
-      # The sRGB color space.
-      def self.srgb: (_Step step) -> Object
-
       # A bitmap of +context+, the size of +stage+.
       def self.new: (_Step step, Object context, Rostrum::Stage stage) -> instance
 
@@ -38,25 +32,6 @@ module Rostrum
 
       # How many bytes its pixels take.
       def bytes: () -> Integer
-    end
-
-    # One bitmap, which every frame of a film is drawn on in turn.
-    class Sheet
-      # A sheet for frames of +stage+, drawn through +step+, its type set
-      # with +type+.
-      def initialize: (_Step step, Rostrum::Stage stage, Type type) -> void
-
-      # +picture+ drawn over the stage's backdrop, from the top left, as a
-      # frame.
-      def shot: (Rostrum::picture picture) -> Rostrum::Frame
-
-      @stage: Rostrum::Stage
-
-      @bitmap: Bitmap
-
-      @canvas: Canvas
-
-      @painter: Painter
     end
   end
 end

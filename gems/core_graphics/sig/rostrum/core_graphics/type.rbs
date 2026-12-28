@@ -29,17 +29,6 @@ module Rostrum
       # How far below its middle a line of +font+ stands: half the difference
       # of its ascent and descent, each rounded to whole pixels at its size.
       def middle: (Rostrum::Font font) -> Float
-
-
-      private def attributed: (Rostrum::Words words) -> Object
-
-      private def attributes: (Rostrum::Font font) -> Hash[Object, Object]
-
-      private def spaced: (Float spacing) -> Hash[Object, Object]
-
-      @step: _Step
-
-      @fonts: Fonts
     end
   end
 end

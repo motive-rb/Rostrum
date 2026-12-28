@@ -15,6 +15,10 @@ root "latest"
 // The site is for the people who use the gem, and the manifest is for RBS.
 exclude "sig/manifest.yaml"
 
+// The reference is made from the public signatures alone. RDoc gives a page to
+// every class it reads, the private ones too, from lib/ as from sig/_internal/.
+exclude "lib" "sig/_internal"
+
 // Hidden rather than excluded, because a page can link to them, and a link to an
 // excluded page fails the build.
 hide "LICENSE*.txt"

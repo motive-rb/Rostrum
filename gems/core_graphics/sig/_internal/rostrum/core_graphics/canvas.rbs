@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module CoreGraphics
+    class Canvas
+      include Paths
+
+      include Paints
+
+      # A Rostrum::Matrix of +transform+, a CGAffineTransform.
+      def self.matrix: (_Transform transform) -> Rostrum::Matrix
+
+      private def transparent: [T] () { () -> T } -> T
+    end
+  end
+end

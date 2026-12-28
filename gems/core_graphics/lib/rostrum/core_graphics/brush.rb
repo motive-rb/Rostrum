@@ -6,15 +6,16 @@
 module Rostrum
   module CoreGraphics
     class Brush
-      PATHS = {
+      PATHS = Ractor.make_shareable({
         [true, false, :nonzero] => 0,
         [true, false, :evenodd] => 1,
         [false, true, :nonzero] => 2,
         [false, true, :evenodd] => 2,
         [true, true, :nonzero] => 3,
         [true, true, :evenodd] => 4,
-      }.freeze
-      TEXT = { [true, false] => 0, [false, true] => 1, [true, true] => 2 }.freeze
+      })
+      TEXT = Ractor.make_shareable({ [true, false] => 0, [false, true] => 1, [true, true] => 2 })
+      private_constant :PATHS, :TEXT
 
       def initialize(canvas, look)
         @canvas = canvas

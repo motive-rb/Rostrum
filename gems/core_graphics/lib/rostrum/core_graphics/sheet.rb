@@ -32,5 +32,6 @@ module Rostrum
         @bitmap.frame
       end
     end
+    private_constant :Sheet
   end
 end

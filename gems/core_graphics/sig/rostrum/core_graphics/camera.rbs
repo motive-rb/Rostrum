@@ -14,11 +14,8 @@ module Rostrum
     # than half a pixel, as when a card turns over. Put the shadow around the
     # Placed picture, or leave out its blur.
     class Camera
-      # The frameworks it draws with, which it loads through Step.
-      FRAMEWORKS: Array[String]
-
       # A camera that draws through +step+, the Step module, and loads
-      # FRAMEWORKS with it.
+      # CoreGraphics, CoreText, and ImageIO with it.
       def initialize: (step: _Step) -> void
 
       # The ascent, descent, and cap height of +font+, in pixels at its size
@@ -35,10 +32,6 @@ module Rostrum
       # Draws each of +pictures+ on +stage+, over its backdrop, and yields
       # each frame. Raises ArgumentError at a picture with a look it can't draw.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
-
-      @step: _Step
-
-      @type: Type
     end
   end
 end

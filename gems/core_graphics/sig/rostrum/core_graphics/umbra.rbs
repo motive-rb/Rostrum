@@ -13,18 +13,6 @@ module Rostrum
 
       # Sets the shadow for what is drawn next.
       def cast: () -> void
-
-      private def offset: () -> Object
-
-      private def color: () -> Object
-
-      private def shade: () -> Rostrum::Color
-
-      @canvas: Canvas
-
-      @shadow: Rostrum::Shadow
-
-      @cast: Cast
     end
   end
 end

@@ -27,5 +27,6 @@ module Rostrum
 
       def draw_image(rect, image) = @step.CGContextDrawImage(@context, box(rect), image)
     end
+    private_constant :Paints
   end
 end

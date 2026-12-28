@@ -5,13 +5,6 @@ module Rostrum
   module CoreGraphics
     # A look's paint, in Core Graphics' terms.
     class Brush
-      # The drawing mode for a path, by whether it fills, whether it strokes,
-      # and its fill rule.
-      PATHS: Hash[Array[bool | Symbol], Integer]
-
-      # The drawing mode for text, by whether it fills and whether it strokes.
-      TEXT: Hash[Array[bool], Integer]
-
       # A brush in +look+ on +canvas+.
       def initialize: (Canvas canvas, Rostrum::Look look) -> void
 
@@ -22,16 +15,6 @@ module Rostrum
       # Sets the look's colors and answers the text drawing mode for it, or
       # +nil+ for a look with neither a fill nor a line.
       def text: () -> Integer?
-
-      private def ink: () -> true
-
-      private def fill: () -> void
-
-      private def stroke: () -> void
-
-      @canvas: Canvas
-
-      @look: Rostrum::Look
     end
   end
 end

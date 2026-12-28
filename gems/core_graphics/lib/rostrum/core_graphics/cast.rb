@@ -30,5 +30,6 @@ module Rostrum
 
       private def down = Complex(matrix.c, matrix.d)
     end
+    private_constant :Cast
   end
 end

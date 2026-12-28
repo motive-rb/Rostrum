@@ -22,7 +22,7 @@ module StandInStep
     def data_with_bytes(bytes, length:) = [name, bytes, length]
   end
 
-  ANSWERS = {
+  ANSWERS = Ractor.make_shareable({
 CGBitmapContextGetData: Data_.new("\x7F".b),
 CTLineGetTypographicBounds: 30.0,
 CTFontGetAscent: 9.3,
@@ -31,7 +31,7 @@ CTFontGetCapHeight: 6.5,
 CTFontCopyFamilyName: ".AppleSystemUIFont",
 CGBitmapContextGetBytesPerRow: 16,
 CGBitmapContextGetHeight: 2,
-}.freeze
+})
 
   # A frame drawn at twice its size, y growing up.
   DOUBLED = Matrix.new(2.0, 0.0, 0.0, -2.0, 0.0, 4.0)

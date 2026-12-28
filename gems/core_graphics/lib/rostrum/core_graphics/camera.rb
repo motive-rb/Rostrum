@@ -7,6 +7,7 @@ module Rostrum
   module CoreGraphics
     class Camera
       FRAMEWORKS = %w[CoreGraphics CoreText ImageIO].freeze
+      private_constant :FRAMEWORKS
 
       def initialize(step:)
         @step = step

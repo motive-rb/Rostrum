@@ -10,5 +10,6 @@ module Rostrum
 
       def middle = -metrics.middle(0.0)
     end
+    private_constant :Face
   end
 end

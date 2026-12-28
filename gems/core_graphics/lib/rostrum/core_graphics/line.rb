@@ -29,5 +29,6 @@ module Rostrum
 
       private def baseline = @words.y + @type.middle(@words.font)
     end
+    private_constant :Line
   end
 end

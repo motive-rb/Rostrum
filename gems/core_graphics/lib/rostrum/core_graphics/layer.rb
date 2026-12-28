@@ -37,5 +37,6 @@ module Rostrum
 
       private def wrap(drawing = @drawing, &setting) = @drawing = -> { @canvas.layer(setting, &drawing) }
     end
+    private_constant :Layer
   end
 end

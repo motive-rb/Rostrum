@@ -31,5 +31,6 @@ module Rostrum
 
       private def family(name) = (name == "system-ui") ? @step.CTFontCopyFamilyName(@step.CTFontCreateUIFontForLanguage(@step.const_get(:KCTFontUIFontSystem), 0.0, nil)) : name.split(", ").first
     end
+    private_constant :Fonts
   end
 end

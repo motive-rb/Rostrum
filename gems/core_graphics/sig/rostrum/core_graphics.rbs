@@ -1,11 +1,17 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Films made into frames, by any camera. The gem rostrum has what a film is
+# made of, and Rostrum::CoreGraphics has what this gem adds to it.
 module Rostrum
   # A camera for Rostrum that draws films with Apple's Core Graphics
   # and Core Text, on a Mac with Apple silicon, through Step, which calls
   # Apple's frameworks from Ruby. Give the camera the Step module your code
   # loaded; the gem doesn't load it. _Step declares what the camera calls.
+  #
+  # A camera of your own that draws something more draws with Painter, Type,
+  # Canvas, Bitmap, Brush, and Umbra. It first loads the frameworks
+  # CoreGraphics, CoreText, and ImageIO with <tt>step.framework</tt>.
   module CoreGraphics
   end
 end

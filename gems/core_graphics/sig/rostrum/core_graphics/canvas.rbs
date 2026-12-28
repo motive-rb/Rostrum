@@ -4,15 +4,9 @@
 module Rostrum
   module CoreGraphics
     # A Core Graphics context, as Ruby calls it through Step: its graphics
-    # state and its matrix, with its paths (Paths) and paints (Paints).
+    # state and its matrix, its paths and its paints. A path is built step by
+    # step, and each step of a Rostrum::Path has a method of its name.
     class Canvas
-      include Paths
-
-      include Paints
-
-      # A Rostrum::Matrix of +transform+, a CGAffineTransform.
-      def self.matrix: (_Transform transform) -> Rostrum::Matrix
-
       # A canvas of +context+, drawn on through +step+, joining and ending
       # lines round, scaling images smoothly, and drawing glyphs where they
       # fall, between pixels too.
@@ -47,7 +41,61 @@ module Rostrum
       # what +setting+ sets, such as a shadow.
       def layer: [T] ((^() -> void)? setting) { () -> T } -> T
 
-      private def transparent: [T] () { () -> T } -> T
+      # +rect+ as a CGRect.
+      def box: (Rostrum::Rect rect) -> Object
+
+      # Starts a new path.
+      def begin_path: () -> void
+
+      # Adds +rect+ to the path.
+      def add_rect: (Rostrum::Rect rect) -> void
+
+      # Adds +path+'s steps to the path.
+      def add_path: (Rostrum::Path path) -> void
+
+      # Starts a new outline at the step's point.
+      def move: (Rostrum::command command) -> void
+
+      # Adds a straight line to the step's point.
+      def line: (Rostrum::command command) -> void
+
+      # Adds a cubic Bézier curve through the step's control points to its
+      # point.
+      def cubic: (Rostrum::command command) -> void
+
+      # Closes the outline.
+      def close: (Rostrum::command command) -> void
+
+      # Paints the path in +mode+, one of Core Graphics' drawing modes.
+      def draw_path: (Integer mode) -> void
+
+      # Sets the color of +paint+, <tt>:fill</tt> or <tt>:stroke</tt>, to
+      # +color+.
+      def color: (Symbol paint, Rostrum::Color color) -> void
+
+      # Sets how opaque what follows is drawn.
+      def alpha: (Float alpha) -> void
+
+      # Sets how what follows mixes with what it lies on, by the name of Core
+      # Graphics' constant.
+      def blend: (:KCGBlendModeDestinationIn | :KCGBlendModeMultiply | :KCGBlendModePlusLighter mode) -> void
+
+      # Sets the width of lines.
+      def line_width: (Float width) -> void
+
+      # Sets Core Graphics' text drawing mode.
+      def text_mode: (Integer mode) -> void
+
+      # Puts the text position back at the origin, from where the last line
+      # drawn left it.
+      def text_home: () -> void
+
+      # Sets a shadow at +offset+, a CGSize, blurred by +blur+, in +color+, a
+      # CGColor.
+      def shadow: (Object offset, Float blur, Object color) -> void
+
+      # Draws +image+, a CGImage, over +rect+.
+      def draw_image: (Rostrum::Rect rect, Object image) -> void
     end
   end
 end

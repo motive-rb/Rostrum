@@ -22,5 +22,6 @@ module Rostrum
 
       private def data = @image.png.then { @step.const_get(:NSData).data_with_bytes(it, length: it.bytesize) }
     end
+    private_constant :Picture
   end
 end

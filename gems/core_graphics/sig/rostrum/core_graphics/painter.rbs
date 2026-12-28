@@ -34,22 +34,6 @@ module Rostrum
       # Draws the styled picture or the group in its look, and blends it with what
       # lies under it.
       def blended: (Rostrum::Styled | Rostrum::Group arrangement) -> void
-
-      private def within: (Rostrum::Styled | Rostrum::Group arrangement) -> void
-
-      private def layer: (Array[Rostrum::picture] pictures, Rostrum::Look look) -> Layer
-
-      private def draw: (Array[Rostrum::picture] pictures, Painter painter) -> void
-
-      private def wearing: (Rostrum::Look look) -> Painter
-
-      private def shape: (Symbol rule) { () -> void } -> void
-
-      @canvas: Canvas
-
-      @type: Type
-
-      @look: Rostrum::Look
     end
   end
 end

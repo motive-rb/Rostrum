@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-28
+
 ### Added
 
 - `Rostrum::Print#check_ffmpeg` raises `IOError` when ffmpeg can't be run, so a program can find out before it spends time on a film.
@@ -127,7 +129,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.12...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.13...HEAD
+[0.2.13]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.13
 [0.2.12]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.12
 [0.2.11]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.11
 [0.2.10]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.10

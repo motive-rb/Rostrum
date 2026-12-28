@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-28
+
 ### Added
 
 - Every picture answers its `bounds`: the rectangle that it reaches on the frame, its lines' widths and its shadows included, and no more of it than its clips leave. It is `nil` when the picture draws nothing. Only the camera has the font of a picture's words, so a picture with words raises `ArgumentError` unless you give a ruler, such as the camera, as `ruler:`.
@@ -85,7 +87,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.6...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.7...HEAD
+[0.2.7]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.7
 [0.2.6]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.6
 [0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.5
 [0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.4

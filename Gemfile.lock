@@ -51,7 +51,7 @@ PATH
 PATH
   remote: gems/rostrum
   specs:
-    rostrum (0.2.4)
+    rostrum (0.2.5)
 
 GEM
   remote: https://rubygems.org/
@@ -319,7 +319,7 @@ CHECKSUMS
   reek (6.5.0) sha256=d26d3a492773b2bbc228888067a21afe33ac07954a17dbd64cdeae42c4c69be1
   regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
-  rostrum (0.2.4)
+  rostrum (0.2.5)
   rostrum-asobi (0.2.1)
   rostrum-core_graphics (0.2.3)
   rostrum-lota (0.2.2)

@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "rostrum"
-  spec.version = "0.2.4"
+  spec.version = "0.2.5"
   spec.authors = ["setdef"]
   spec.summary = "Films made into files: a picture for every frame, shot by a camera you choose, a WAVE file for the score, and a video of both"
   spec.homepage = "https://github.com/motive-rb/Rostrum"

@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # Something that a picture draws: the path around it, and its setting.
+    class Mark < Data
+      # A mark along +path+, in +setting+.
+      def self.new: (Path path, Setting setting) -> instance
+
+      def initialize: (Path path, Setting setting) -> void
+
+      # The path around it.
+      attr_reader path: Path
+
+      # What is around it.
+      attr_reader setting: Setting
+
+      # Its path where it ends up on the frame, in the look it ends up in.
+      def outline: () -> Styled
+
+      # Its path on the frame.
+      private def trace: () -> Trace
+    end
+  end
+end

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- Every picture answers its `outlines`: its shapes, in the order they're drawn, each as a `Rostrum::Styled` path, where it ends up on the frame and in the look it ends up in. A picture with words raises `ArgumentError`, since only the camera has their font, so put a `Rostrum::Path` of the letters in their place first.
+
 ## [0.2.5] - 2026-12-28
 
 ### Added

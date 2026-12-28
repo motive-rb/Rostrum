@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # A painter that draws nothing, and marks down each thing that a picture draws.
+    class Surveyor < Data
+      include _Painter
+
+      # A survey that adds what is drawn in +setting+ to +marks+.
+      def self.new: (Array[Mark] marks, _Tracer tracer, Setting setting) -> instance
+
+      def initialize: (Array[Mark] marks, _Tracer tracer, Setting setting) -> void
+
+      # The marks so far.
+      attr_reader marks: Array[Mark]
+
+      # What traces each thing that is drawn.
+      attr_reader tracer: _Tracer
+
+      # What is around what is drawn.
+      attr_reader setting: Setting
+
+      private def mark: (Path? path) -> void
+
+      private def within: (Styled | Group arrangement) -> void
+
+      private def inside: (Setting setting, Array[picture] pictures) -> void
+    end
+  end
+end

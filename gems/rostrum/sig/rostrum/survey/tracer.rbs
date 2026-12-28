@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # What traces each kind of thing that makes a mark.
+    interface _Tracer
+      # The path around +rect+.
+      def rect: (Rect rect) -> Path?
+
+      # The path around +path+.
+      def path: (Path path) -> Path?
+
+      # The path around +words+.
+      def words: (Words words) -> Path?
+
+      # The path around +image+.
+      def image: (Image image) -> Path?
+    end
+
+    # Traces the shapes alone.
+    module Tracer
+      # The path around a pixel, clockwise from its top left corner.
+      SQUARE: Path
+
+      # The path around +rect+, clockwise from its top left corner.
+      def self?.rect: (Rect rect) -> Path
+
+      # +path+ itself.
+      def self?.path: (Path path) -> Path
+
+      # Raises ArgumentError, since only the camera has the font.
+      def self?.words: (Words words) -> bot
+
+      # Nothing, since an image isn't a shape.
+      def self?.image: (Image image) -> nil
+    end
+  end
+end

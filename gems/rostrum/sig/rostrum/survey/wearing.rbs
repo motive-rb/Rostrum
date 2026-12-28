@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # What something on the frame wears: a layer that a look is put on, which
+    # keeps what it is told in a look, rather than draw it.
+    class Wearing
+      include _Layer
+
+      # Something in +look+, on which a look under +matrix+ is put.
+      def initialize: (Look look, Matrix matrix) -> void
+
+      # All that it wears so far, as it is on the frame.
+      attr_reader look: Look
+
+      private def placed: (picture window) -> picture
+
+      private def add: (effect effect) -> void
+
+      private def wear: (**untyped members) -> void
+    end
+  end
+end

@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # A look around marks, and the matrix it is under.
+    class Around < Data
+      # +look+, under +matrix+.
+      def self.new: (Look look, Matrix matrix) -> instance
+
+      def initialize: (Look look, Matrix matrix) -> void
+
+      # The look.
+      attr_reader look: Look
+
+      # Where it is on the frame.
+      attr_reader matrix: Matrix
+
+      # The look +worn+ of something on the frame, with this look around it.
+      def put_on: (Look worn) -> Look
+    end
+  end
+end

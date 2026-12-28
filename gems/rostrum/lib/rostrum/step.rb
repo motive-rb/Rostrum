@@ -11,6 +11,10 @@ module Rostrum
 
     def known? = counted? && real?
 
+    def under(slant) = [name, points.map { slant.point(it) }]
+
+    private def points = numbers.each_slice(2).map { |across, along| Complex(across, along) }
+
     private def counted? = COUNTS[name] == numbers.size
 
     private def real? = numbers.all? { Kept.real?(it) }

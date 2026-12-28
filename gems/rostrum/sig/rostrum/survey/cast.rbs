@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # A shadow under a matrix.
+    class Cast < Data
+      # +shadow+ on a look that is under +matrix+.
+      def self.new: (Shadow shadow, Matrix matrix) -> instance
+
+      def initialize: (Shadow shadow, Matrix matrix) -> void
+
+      # The shadow.
+      attr_reader shadow: Shadow
+
+      # Where its look is on the frame.
+      attr_reader matrix: Matrix
+
+      # The shadow as it is on the frame.
+      def placed: () -> Shadow
+
+      # How far it falls from what casts it, on the frame.
+      def way: () -> Complex
+
+      # How far it falls from what casts it, under its matrix.
+      private def step: () -> Complex
+
+      # How far it is blurred on the frame.
+      private def blur: () -> Float
+    end
+  end
+end

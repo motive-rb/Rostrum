@@ -24,6 +24,12 @@ module Rostrum
     # Whether it is one of a path's four steps, with its real numbers.
     def known?: () -> bool
 
+    # Its name, and its points where +slant+ puts them.
+    def under: (Survey::Slant slant) -> [Symbol, Array[Complex]]
+
+    # The points that its numbers give, an x and a y for each.
+    private def points: () -> Array[Complex]
+
     private def counted?: () -> bool
 
     private def real?: () -> bool

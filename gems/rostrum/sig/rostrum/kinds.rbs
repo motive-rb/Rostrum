@@ -3,7 +3,37 @@
 
 module Rostrum
   # What a painter draws: each kind of picture.
-  module Drawable
+  module Drawable : _Drawn
+    # The picture's shapes, in the order they are drawn, each as a Styled Path:
+    # where the shape ends up on the frame, in the look it ends up in. A Rect
+    # comes as the path around it, clockwise from its top left corner.
+    #
+    #   gold = Rostrum::Look.new(fill: :none, stroke: Rostrum::Color.new(212, 175, 55))
+    #   Rostrum::Group.new(pictures: sign.outlines.map { it.with(look: gold) }) # a picture's outlines, in gold lines
+    #
+    # A look has every paint that the shape is drawn in, taken from the looks
+    # around it where its own has none, and what all those looks do to it: their
+    # opacities, multiplied, their effects, the innermost first, and the blend of
+    # the outermost that has one. It is the look on the frame, so its line's width
+    # and a shadow's blur are multiplied by the Matrix#stretch of the matrices
+    # around them, which is one number even where a matrix stretches one way more
+    # than the other.
+    #
+    # Shapes that a look fades together are faded one by one here, so where they
+    # overlap, they show through each other when their outlines are drawn.
+    #
+    # A shape that isn't painted, or that a clip hides, is among them too. An
+    # image isn't, since it isn't a shape. A picture with words raises
+    # ArgumentError, since only the camera has their font. Put a Path of their
+    # letters in their place first, such as one that Path.of makes from another
+    # gem's outlines.
+    def outlines: () -> Array[Styled]
+  end
+
+  # What a Drawable has.
+  interface _Drawn
+    # Hands the picture to +painter+.
+    def draw: (_Painter painter) -> void
   end
 
   # What a camera puts on a layer: each kind of effect.

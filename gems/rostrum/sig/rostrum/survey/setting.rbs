@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # What is around something that a picture draws: where it goes on the frame,
+    # and what it is drawn in.
+    class Setting < Data
+      # The matrix that leaves everything where it is.
+      LEVEL: Matrix
+
+      # The setting of the whole picture.
+      FRAME: Setting
+
+      # A setting under +matrix+, in the paints of +look+, with the looks
+      # +around+ it.
+      def self.new: (matrix: Matrix, look: Look, around: Array[Around]) -> instance
+
+      def initialize: (matrix: Matrix, look: Look, around: Array[Around]) -> void
+
+      # Where what is drawn here goes on the frame.
+      attr_reader matrix: Matrix
+
+      # The paints that what is drawn here takes, and nothing else.
+      attr_reader look: Look
+
+      # The looks around it, the innermost first.
+      attr_reader around: Array[Around]
+
+      # The setting inside this one that is under +placing+ too.
+      def under: (Matrix placing) -> Setting
+
+      # The setting inside this one that is in the look +inner+ too.
+      def inside: (Look inner) -> Setting
+
+      # The look that what is drawn here ends up in, as it is on the frame.
+      def worn: () -> Look
+
+      # The paints inside +inner+, here.
+      private def painted: (Look inner) -> Look
+
+      # How wide a line is on the frame.
+      private def line: () -> Float
+    end
+  end
+end

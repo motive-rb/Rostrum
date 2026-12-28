@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # All the marks that a picture makes, in the order it draws them.
+    class Marks < Data
+      # The marks that +picture+ makes, of all that +tracer+ traces.
+      def self.of: (_Drawn picture, _Tracer tracer) -> Marks
+
+      # The marks in +each+.
+      def self.new: (Array[Mark] each) -> instance
+
+      def initialize: (Array[Mark] each) -> void
+
+      # Each mark, in order.
+      attr_reader each: Array[Mark]
+
+      # Each mark's outline, in order.
+      def outlines: () -> Array[Styled]
+    end
+  end
+end

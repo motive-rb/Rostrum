@@ -22,6 +22,12 @@ module Asobi
     JS
   })
 
+  # The player in asobi 0.5.1 adds up the slices of a kaleidoscope, and has no way to
+  # say so of a look. CSS names the blend plus-lighter, as asobi's SVG does, and a
+  # canvas names it lighter.
+  Edits.add("check.js", { "B: word(/^(screen|" => "B: word(/^(plus-lighter|screen|" })
+  Edits.add("paint.js", { "sheet: o.sheet, blend: o.blend," => "sheet: o.sheet, blend: o.blend === \"plus-lighter\" ? \"lighter\" : o.blend," })
+
   # asobi 0.5.1 cuts a look's layer to the look's region, which it works out from
   # a guess at how wide words are: 0.6 of their size for each letter, where a
   # bold W takes 0.94.

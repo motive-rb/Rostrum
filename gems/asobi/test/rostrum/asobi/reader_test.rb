@@ -53,6 +53,8 @@ class ReaderTest < Minitest::Test
 
   def test_a_look_keeps_its_multiply = assert_equal Look.new(blend: :multiply), Reader.picture(rect.blended(:multiply)).look
 
+  def test_added_light_comes_back_from_asobi_as_it_was = assert_equal Styled.new(Look.new(blend: :add), Reader.picture(rect)), Reader.picture(Rostrum::Asobi::Writer.art(Styled.new(Look.new(blend: :add), Reader.picture(rect))))
+
   def test_a_look_that_changes_nothing_is_left_out = assert_equal Reader.picture(rect), Reader.picture(rect.blended(:normal))
 
   def test_words_lined_up_by_an_edge_are_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.picture([text("ruby"), text("gem")].to_art.in_column(align: :left)) }

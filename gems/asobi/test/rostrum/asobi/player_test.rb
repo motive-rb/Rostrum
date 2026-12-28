@@ -66,6 +66,15 @@ class PlayerTest < Minitest::Test
     leaning(calls).last.zip([2.0 * half, 2.0 * half, -0.5 * half, 0.5 * half]) { |drawn, expected| assert_in_delta expected, drawn }
   end
 
+  def test_light_is_added_to_what_is_under_it = assert_includes values(drawn(Styled.new(Look.new(blend: :add), SQUARE)), "globalCompositeOperation"), "lighter"
+
+  def test_asobis_check_lets_added_light_through
+    reel = Rostrum::Asobi::Paper.new(STAGE).reel(Rostrum::Asobi::Writer.art(Styled.new(Look.new(blend: :add), SQUARE)))
+    script = "#{::Asobi::Reel.inline_js(::Asobi::Reel::PAINTER.first)}\nconsole.log(JSON.stringify(module.exports.reel(#{JSON.generate(reel)}).scene))"
+
+    assert_equal reel.fetch("scene"), JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
+  end
+
   private def soft_shadow = Styled.new(Look.new(effects: [Shadow.new(color: RED, blur: 4.0)]), SQUARE)
 
   # How many windows cut along an outline, and how many keep what lies on them.

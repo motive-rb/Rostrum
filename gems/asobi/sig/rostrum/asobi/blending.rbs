@@ -5,7 +5,8 @@ module Rostrum
   module Asobi
     # Blends, which asobi's style holds as the last of its effects.
     module Blending
-      # asobi's name for each blend that it has too.
+      # The name of each blend in asobi's style: asobi's own, or for <tt>:add</tt>,
+      # which asobi has no word for, the one in CSS.
       NAMES: Hash[Rostrum::blend, String]
 
       # The blend that asobi calls +name+, as a member of a look, or no member for
@@ -16,7 +17,8 @@ module Rostrum
       # a look without one, or one of a rostrum from before looks had blends.
       def self?.entries: (Rostrum::Look look) -> Array[[Symbol, untyped]]
 
-      # asobi's name for +blend+; raises ArgumentError for one that asobi lacks.
+      # The name of +blend+ in asobi's style. Raises ArgumentError for one that
+      # isn't in NAMES, as a later release of rostrum may have.
       def self?.name: (untyped blend) -> String
     end
   end

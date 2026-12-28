@@ -12,8 +12,7 @@ module Rostrum
         def write: (untyped value) -> untyped
       end
 
-      # +picture+ as asobi art, with its images inside it. Raises ArgumentError
-      # for a blend that asobi lacks.
+      # +picture+ as asobi art, with its images inside it.
       def self.art: (Rostrum::picture picture) -> untyped
 
       # A writer whose rectangles, paths, words, and images each go to a
@@ -34,7 +33,7 @@ module Rostrum
       # What writes its images.
       attr_reader images: _Translation
 
-      # +picture+ as asobi art. Raises ArgumentError for a blend that asobi lacks.
+      # +picture+ as asobi art.
       def art: (Rostrum::picture picture) -> untyped
 
       # Each of +pictures+ as asobi art.
@@ -61,8 +60,7 @@ module Rostrum
       # A group.
       def group: (Rostrum::Group group) -> untyped
 
-      # A styled picture or a group whose look has a blend. Raises ArgumentError
-      # for <tt>:add</tt>, which asobi lacks.
+      # A styled picture or a group whose look has a blend.
       def blended: (Rostrum::Styled | Rostrum::Group arrangement) -> untyped
     end
   end

@@ -9,6 +9,7 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ### Added
 
+- Draw a look's blend `:add`, which adds the layer's light to what lies under it. The camera and `Rostrum::Asobi::Writer` raised `ArgumentError` at one.
 - `Rostrum::Asobi::Reader` reads an image that asobi paints in a color, as its shape in that color, and one with a line around it.
 
 ### Changed

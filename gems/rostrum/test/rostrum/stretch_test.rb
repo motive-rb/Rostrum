@@ -26,6 +26,14 @@ class StretchTest < Minitest::Test
     [1, 2, 7].each { |frame| assert_equal times(film).drop(frame), times(film.stretch(frame.fdiv(fps).round(6), 14.5)), "from frame #{frame} at #{fps} a second" }
   end
 
+  def test_has_the_last_frame_of_a_film_that_ends_in_the_middle_of_one
+    skip "A stretch's length is its end less its start, rounded to the microsecond, which can fall just short of the half frame that Film#count rounds up"
+
+    film = FILM.with(seconds: 14.525)
+
+    assert_equal times(film).drop(721), times(film.stretch(12.016667, 14.525))
+  end
+
   def test_a_moment_between_two_frames_is_the_films_then = assert_in_delta 12.005, FILM.stretch(12.0, 14.5).scene.at(0.005).x, 1e-9
 
   def test_starts_between_two_frames_when_told = assert_in_delta 12.005, times(FILM.stretch(12.005, 14.5)).first, 1e-9

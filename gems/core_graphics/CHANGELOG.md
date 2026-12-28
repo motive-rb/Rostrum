@@ -7,6 +7,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-28
+
 ### Added
 
 - Draw a look's blend: `:multiply`, which darkens what lies under the layer, or `:add`, which brightens it.
@@ -48,7 +50,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 - Shoot a film with Apple's Core Graphics and Core Text on macOS, and measure its type, with `Rostrum::CoreGraphics::Camera`. You give it Step, which the gem doesn't install.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.3...HEAD
+[0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.0

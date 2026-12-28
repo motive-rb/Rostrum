@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    class Reader
+      # What reads one kind of asobi's values.
+      interface _Translation
+        # What asobi hands a painter, as Rostrum's.
+        def read: (?) -> untyped
+      end
+
+      # A reader whose rectangles, paths, and words each go to a translation, those
+      # of this gem unless given, and its images to +photos+.
+      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?photos: Photos) -> instance | ...
+
+      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?photos: Photos) -> void | ...
+
+      # What reads its rectangles.
+      attr_reader rects: _Translation
+
+      # What reads its paths.
+      attr_reader paths: _Translation
+
+      # What reads its words.
+      attr_reader texts: _Translation
+
+      # What reads its images, in the paints around them.
+      attr_reader photos: Photos
+
+      # +parts+ in a group, in +look+ when given.
+      def together: (Array[untyped] parts, ?look: Rostrum::Look) -> Rostrum::Group
+
+      private def inside: (Hash[Symbol, untyped] style) -> Reader
+    end
+  end
+end

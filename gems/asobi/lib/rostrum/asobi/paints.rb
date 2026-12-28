@@ -11,6 +11,7 @@ module Rostrum
       module_function def own?(css) = [nil, ::Asobi::Style::OWN].include?(css)
 
       NONE = :none
+      private_constant :NONE
 
       module_function def color(css) = ::Asobi::Canvas.rgba(css)&.then { |red, green, blue, alpha| Rostrum::Color.new(red:, green:, blue:, alpha: alpha.to_f) } || NONE
 
@@ -26,5 +27,6 @@ module Rostrum
 
       module_function def write(number) = number
     end
+    private_constant :Numbers
   end
 end

@@ -22,7 +22,7 @@ class CameraTest < Minitest::Test
     shoot(folder, 1)
     switches = notes(folder).first
 
-    assert_equal [*Rostrum::Asobi::Chrome::SWITCHES, "about:blank"], switches.reject { it.start_with?("--user-data-dir=", "--remote-debugging-io-pipes=") }
+    assert_equal [*Rostrum::Asobi.const_get(:Chrome)::SWITCHES, "about:blank"], switches.reject { it.start_with?("--user-data-dir=", "--remote-debugging-io-pipes=") }
   end
 
   def test_a_tab_of_the_stages_size_loads_one_page_and_draws_picture_by_picture = in_folder do |folder|
@@ -89,7 +89,7 @@ end
 class PaperTest < Minitest::Test
   include Rostrum
 
-  PAPER = Rostrum::Asobi::Paper.new(Stage.new(1920, 1080, Color.new(18, 16, 13)))
+  PAPER = Rostrum::Asobi.const_get(:Paper).new(Stage.new(1920, 1080, Color.new(18, 16, 13)))
 
   def test_the_paper_is_the_stage_in_its_color = assert_equal [[-960, -540, 1920, 1080], [18, 16, 13, 1]], reel(Rect.new(0.0, 0.0, 10.0, 10.0)).values_at("view", "background")
 

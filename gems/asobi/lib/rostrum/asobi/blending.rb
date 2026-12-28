@@ -14,5 +14,6 @@ module Rostrum
 
       module_function def name(blend) = NAMES.fetch(blend) { raise ArgumentError, "rostrum-asobi can't draw the blend #{blend.inspect}" }
     end
+    private_constant :Blending
   end
 end

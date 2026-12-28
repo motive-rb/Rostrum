@@ -6,38 +6,16 @@ module Rostrum
     # The painter that Rostrum hands a picture to, which writes it as asobi art,
     # as asobi's words would make it. Writer.art is all that most callers need.
     class Writer < Data
-      # What writes one kind of Rostrum's values.
-      interface _Translation
-        # +value+ as asobi art, where it lies.
-        def write: (untyped value) -> untyped
-      end
-
       # +picture+ as asobi art, with its images inside it.
       def self.art: (Rostrum::picture picture) -> untyped
 
-      # A writer whose rectangles, paths, words, and images each go to a
-      # translation, those of this gem unless given.
-      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> instance
+      # A writer. A subclass writes a kind of value in its own way.
+      def self.new: () -> instance
 
-      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> void
-
-      # What writes its rectangles.
-      attr_reader rects: _Translation
-
-      # What writes its paths.
-      attr_reader paths: _Translation
-
-      # What writes its words.
-      attr_reader texts: _Translation
-
-      # What writes its images.
-      attr_reader images: _Translation
+      def initialize: () -> void
 
       # +picture+ as asobi art.
       def art: (Rostrum::picture picture) -> untyped
-
-      # Each of +pictures+ as asobi art.
-      def arts: (Array[Rostrum::picture] pictures) -> Array[untyped]
 
       # A rectangle.
       def rect: (Rostrum::Rect rect) -> untyped
@@ -54,7 +32,7 @@ module Rostrum
       # A placed picture.
       def placed: (Rostrum::Placed placed) -> untyped
 
-      # A styled picture, its look put on as asobi's words put one (Dressing.around).
+      # A styled picture, its look put on as asobi's words put one.
       def styled: (Rostrum::Styled styled) -> untyped
 
       # A group.

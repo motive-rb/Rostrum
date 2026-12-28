@@ -45,8 +45,9 @@ module Asobi
         respond(socket, "200 OK", type, Reel.inline_js(path).b)
       end
     end
-  end
 
-  Reel.singleton_class.prepend(Edits::Player)
-  Live::Server.prepend(Edits::Serve)
+    ::Asobi::Reel.singleton_class.prepend(Player)
+    ::Asobi::Live::Server.prepend(Serve)
+    private_constant :LIST, :Script, :Player, :Serve
+  end
 end

@@ -1,0 +1,32 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    module Paints
+      # No paint at all.
+      NONE: :none
+
+      # Whether +css+ is no paint: +nil+, or an image's own colors.
+      def self?.own?: (untyped css) -> bool
+
+      # The paint of a CSS color.
+      def self?.color: (String css) -> Rostrum::paint
+
+      # The color of a shadow's CSS; raises Unsupported for none.
+      def self?.shade: (String css) -> Rostrum::Color
+
+      # +paint+ as CSS.
+      def self?.css: (Rostrum::paint paint) -> String
+    end
+
+    # Numbers, which are the same in both.
+    module Numbers
+      # +number+.
+      def self?.read: (Float? number) -> Float?
+
+      # +number+.
+      def self?.write: (Float? number) -> Float?
+    end
+  end
+end

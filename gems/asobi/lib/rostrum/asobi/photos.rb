@@ -16,6 +16,7 @@ module Rostrum
 
       private def lined? = stroke != "none"
     end
+    private_constant :Photos
 
     class Photo < Data.define(:image, :own, :lined)
       def picture = lined ? Rostrum::Group.new(pictures: [shown, edges]) : shown
@@ -28,5 +29,6 @@ module Rostrum
 
       private def frame = Rects.read(*image.to_h.except(:png).values)
     end
+    private_constant :Photo
   end
 end

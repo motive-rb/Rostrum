@@ -24,7 +24,7 @@ end
 class FontNamesTest < Minitest::Test
   include Rostrum
 
-  FontNames = Rostrum::Asobi::FontNames
+  FontNames = Rostrum::Asobi.const_get(:FontNames)
 
   def test_a_font_goes_to_asobi_with_its_tags = assert_equal "asobi-spacing-0.75, asobi-weight-700, system-ui", FontNames.of(Font.new(family: "system-ui", size: 26.5, weight: 700, spacing: 0.75)).to_s
 

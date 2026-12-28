@@ -20,5 +20,6 @@ module Rostrum
 
       module_function def shadow_style(shadow) = shadow.to_h.merge(color: Paints.css(shadow.color))
     end
+    private_constant :Effects
   end
 end

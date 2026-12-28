@@ -9,8 +9,8 @@ module Rostrum
     class Screening < Data
       # A screening of +film+, with +score+, the path of an audio file that asobi
       # plays, or silent without one. Raises ArgumentError for a film that isn't
-      # at the player's Page::FPS frames a second, or has more frames than
-      # Page::MINUTE.
+      # at 60 frames a second, as asobi's player is, or has more than 3600
+      # frames, which is a minute.
       def self.new: (film: Rostrum::Film, ?score: String?) -> instance
 
       # The film.
@@ -32,60 +32,6 @@ module Rostrum
       # Asobi::Edits::Moved, a RuntimeError, with a release of asobi whose player
       # this gem doesn't know.
       def show: () -> untyped
-
-      # Yields the film's frames as asobi's motion, played once from a click,
-      # and the options of a page that shows it.
-      private def on_page: [T] () { (untyped motion, Hash[Symbol, untyped] setting) -> T } -> T
-
-      # The film's score, or Silence.
-      private def sound: () -> (Score | singleton(Silence))
-    end
-
-    # A film's score: an audio file whose song asobi's player plays once from a
-    # click, restarts with the film's picture, and keeps the picture to.
-    class Score < Data
-      # The score of the audio file at +path+, or Silence without one.
-      def self.of: (String? path) -> (Score | singleton(Silence))
-
-      # Whether the audio file at +path+, a full path, is a film's score.
-      def self.film?: (String path) -> bool
-
-      # Remembers the audio file at +path+, a full path, as a film's score.
-      def self.mark: (String path) -> true
-
-      self.@files: Hash[String, true]
-
-      # The score of the audio file at +path+, a full path.
-      def self.new: (String path) -> instance
-
-      # The full path of its audio file.
-      attr_reader path: String
-
-      # asobi's song of it.
-      def song: () -> ::Asobi::Song
-
-      # Has the sketch running now play it while it shows.
-      def play: () -> nil
-
-      # Its path, remembered as a film's score.
-      private def marked: () -> String
-
-      # A song's entry in a reel, marked "film": true when the song is a film's
-      # score.
-      module Entry : ::Asobi::Song
-        # The song as a reel carries it, with "film": true when its audio file
-        # is a film's score.
-        def entry: (*untyped) -> Hash[String, untyped]
-      end
-    end
-
-    # The sound of a film without a score: no song, and nothing to play.
-    module Silence
-      # No song.
-      def self.song: () -> nil
-
-      # Plays nothing.
-      def self.play: () -> nil
     end
   end
 end

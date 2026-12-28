@@ -16,5 +16,6 @@ module Rostrum
 
       module_function def png(file) = (file.kind == :png) ? file.data : raise(Unsupported, "#{file.name}, which isn't a PNG file")
     end
+    private_constant :Images
   end
 end

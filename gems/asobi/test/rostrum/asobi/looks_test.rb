@@ -60,7 +60,7 @@ class LooksTest < Minitest::Test
 
   def test_light_is_added_by_a_picture_and_by_a_group = [Styled.new(Look.new(blend: :add), SQUARE), Group.new(pictures: [SQUARE], look: Look.new(blend: :add))].each { assert_equal [{ "blend" => "plus-lighter" }], looks(it) }
 
-  def test_a_blend_that_the_gem_doesnt_know_is_refused = assert_equal "rostrum-asobi can't draw the blend :screen", assert_raises(ArgumentError) { Rostrum::Asobi::Blending.name(:screen) }.message
+  def test_a_blend_that_the_gem_doesnt_know_is_refused = assert_equal "rostrum-asobi can't draw the blend :screen", assert_raises(ArgumentError) { Rostrum::Asobi.const_get(:Blending).name(:screen) }.message
 
   def test_a_drawing_that_asobi_saves_adds_light_too = assert_includes Rostrum::Asobi::Writer.art(in_look(SQUARE, blend: :add)).to_svg, "mix-blend-mode:plus-lighter"
 

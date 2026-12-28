@@ -19,6 +19,7 @@ module Rostrum
 
       private def reel(picture) = paper.reel(album.art(picture))
     end
+    private_constant :Sheet
 
     class Undrawable < ArgumentError
       def self.in_frame(number)

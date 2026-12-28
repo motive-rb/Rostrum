@@ -33,13 +33,13 @@ module Rostrum
       module Exempt
         def check_together(files) = super(files.grep_v(Plate))
       end
+      ::Asobi::ImageFile.singleton_class.prepend(Exempt)
     end
+    private_constant :Plate
   end
 end
 
 module Asobi
-  ImageFile.singleton_class.prepend(Rostrum::Asobi::Plate::Exempt)
-
   Edits.add("check.js", {
     "list(v, 1, 16, \"images\")" => "list(v, 1, Infinity, \"images\")",
     "MAX_IMAGE: 14000000" => "MAX_IMAGE: 20000000",

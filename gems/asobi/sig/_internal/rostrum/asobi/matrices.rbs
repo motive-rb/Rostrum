@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    module Matrices
+      # +placed+ as asobi art, its picture as +writer+ writes it.
+      def self?.placed: (Rostrum::Placed placed, Writer writer) -> untyped
+
+      # +art+ moved to +point+, [right, down], or +art+ itself for no move.
+      def self?.moved: ([Float, Float] point, untyped art) -> untyped
+    end
+  end
+end

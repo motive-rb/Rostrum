@@ -54,10 +54,6 @@ module Rostrum
       # Raises Asobi::Edits::Moved, a RuntimeError, with a release of asobi whose
       # player this gem doesn't know, and IOError when Chrome stops answering.
       def shoot: (Rostrum::Stage stage, Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
-
-      @chrome: Array[String]
-
-      @ruler: Ruler
     end
   end
 end

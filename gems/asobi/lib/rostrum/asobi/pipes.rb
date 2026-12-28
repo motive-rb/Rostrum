@@ -16,9 +16,11 @@ module Rostrum
 
       def read = JSON.parse(output.gets("\0", chomp: true) || raise(IOError, "Chrome stopped answering"))
     end
+    private_constant :Pipes
 
     class Command < Data.define(:id, :method, :params, :session)
       def to_s = "#{JSON.generate({ id:, method:, params:, sessionId: session }.compact)}\0"
     end
+    private_constant :Command
   end
 end

@@ -32,5 +32,6 @@ module Rostrum
 
       private def paths(names) = names.map { File.join(@page, it) }
     end
+    private_constant :Album
   end
 end

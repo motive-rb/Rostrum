@@ -12,5 +12,6 @@ module Rostrum
 
       def reel = ::Asobi::Reel.of(Writer.art(Rostrum::Words.new(text:, font:, x: 0.0, y: 0.0)), paper: [SIDE, SIDE])
     end
+    private_constant :Specimen
   end
 end

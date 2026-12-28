@@ -54,5 +54,6 @@ module Rostrum
 
       private def answer = until_message { it["id"] == @id }
     end
+    private_constant :Chrome
   end
 end

@@ -12,10 +12,13 @@ theme "folio"
 // A reader arrives at the newest release's docs, not at a list of versions.
 root "latest"
 
-// The site is for the people who use the gem. The manifest is for RBS, and the
-// others declare what the gem calls of asobi, Fiddle, and Ruby, whose docs are
-// elsewhere.
-exclude "sig/manifest.yaml" "sig/asobi.rbs" "sig/fiddle.rbs" "sig/kernel.rbs"
+// The site is for the people who use the gem. The manifest is for RBS, and
+// sig/asobi.rbs declares asobi's classes, whose docs are elsewhere.
+exclude "sig/manifest.yaml" "sig/asobi.rbs"
+
+// The reference is made from the public signatures alone. RDoc gives a page to
+// every class it reads, the private ones too, from lib/ as from sig/_internal/.
+exclude "lib" "sig/_internal"
 
 // Hidden rather than excluded, because a page can link to them, and a link to an
 // excluded page fails the build.

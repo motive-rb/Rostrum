@@ -1,6 +1,8 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
+# Films made into frames, by any camera. The gem rostrum has what a film is
+# made of, and Rostrum::Asobi has what this gem adds to it.
 module Rostrum
   # asobi and Rostrum together: asobi's pictures read as Rostrum's,
   # and Rostrum's written as asobi's, so that a picture drawn with asobi's

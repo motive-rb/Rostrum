@@ -29,6 +29,7 @@ module Rostrum
 
       private def command(method, **) = @chrome.call(method, @session, **)
     end
+    private_constant :Tab
 
     class Outcome < Data.define(:answer)
       def value = thrown ? raise(ArgumentError, reason) : answer.dig("result", "value")
@@ -37,5 +38,6 @@ module Rostrum
 
       private def reason = thrown.dig("exception", "description").lines(chomp: true).first
     end
+    private_constant :Outcome
   end
 end

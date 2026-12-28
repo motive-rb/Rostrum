@@ -49,5 +49,6 @@ module Rostrum
 
       WAYS = { true => Handles, false => Descriptors }.freeze
     end
+    private_constant :Inheritance
   end
 end

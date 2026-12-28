@@ -10,7 +10,7 @@ class AlbumTest < Minitest::Test
 
   def setup
     @folder = Dir.mktmpdir("rostrum-asobi-")
-    @album = Rostrum::Asobi::Album.new(@folder)
+    @album = Rostrum::Asobi.const_get(:Album).new(@folder)
   end
 
   def teardown = FileUtils.rm_rf(@folder)

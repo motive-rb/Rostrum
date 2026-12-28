@@ -52,7 +52,7 @@ class ScreeningTest < Minitest::Test
   end
 
   def test_a_film_longer_than_the_player_keeps_is_refused
-    long = FILM.with(seconds: (Rostrum::Asobi::Page::MINUTE + 1).fdiv(FILM.fps))
+    long = FILM.with(seconds: (Rostrum::Asobi.const_get(:Page)::MINUTE + 1).fdiv(FILM.fps))
     assert_raises(ArgumentError) { Rostrum::Asobi::Screening.new(film: long) }
   end
 
@@ -68,7 +68,7 @@ class ScreeningTest < Minitest::Test
 
     room = "a page of asobi's player holds 15.0 MB of a film's images, and the image at 1.0, 0.5, 2.0 wide and 1.0 tall makes them 18.0 MB"
 
-    assert_equal "Frame 2, counting from 0, can't be drawn: #{room}. #{Rostrum::Asobi::Inset::ADVICE}", error.message
+    assert_equal "Frame 2, counting from 0, can't be drawn: #{room}. #{Rostrum::Asobi.const_get(:Inset)::ADVICE}", error.message
   end
 
   def test_an_image_that_every_frame_has_counts_once = assert_equal 1, saved(film: FILM.with(scene: Grain.new([Dots.png(1) + ("\0" * 6_000_000)]))).fetch("images").size
@@ -86,7 +86,7 @@ class ScreeningTest < Minitest::Test
     assert_raises(::Asobi::Edits::Moved) { live { Rostrum::Asobi::Screening.new(film: FILM, score: wave).show } }
     assert_nil ::Asobi::Sketch.song
   ensure
-    ::Asobi::Edits::LIST.delete("flat.js")
+    ::Asobi::Edits.const_get(:LIST).delete("flat.js")
   end
 
   # An empty mono WAVE file at 48 kHz, which asobi plays as a song.

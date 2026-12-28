@@ -69,7 +69,7 @@ class PlayerTest < Minitest::Test
   def test_light_is_added_to_what_is_under_it = assert_includes values(drawn(Styled.new(Look.new(blend: :add), SQUARE)), "globalCompositeOperation"), "lighter"
 
   def test_asobis_check_lets_added_light_through
-    reel = Rostrum::Asobi::Paper.new(STAGE).reel(Rostrum::Asobi::Writer.art(Styled.new(Look.new(blend: :add), SQUARE)))
+    reel = Rostrum::Asobi.const_get(:Paper).new(STAGE).reel(Rostrum::Asobi::Writer.art(Styled.new(Look.new(blend: :add), SQUARE)))
     script = "#{::Asobi::Reel.inline_js(::Asobi::Reel::PAINTER.first)}\nconsole.log(JSON.stringify(module.exports.reel(#{JSON.generate(reel)}).scene))"
 
     assert_equal reel.fetch("scene"), JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
@@ -152,7 +152,7 @@ class PlayerTest < Minitest::Test
   private def values(calls, name) = calls.select { it[1] == name }.map(&:last)
 
   private def drawn(picture)
-    reel = Rostrum::Asobi::Paper.new(STAGE).reel(Rostrum::Asobi::Writer.art(picture))
+    reel = Rostrum::Asobi.const_get(:Paper).new(STAGE).reel(Rostrum::Asobi::Writer.art(picture))
     script = "#{STAND_IN}\n#{PLAYER}\nconsole.log(JSON.stringify(draw(#{JSON.generate(reel)}, 400, 300)))"
     JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
   end

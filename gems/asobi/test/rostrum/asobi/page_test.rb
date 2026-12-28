@@ -8,7 +8,7 @@ require "open3"
 require "test_helper"
 
 class PageTest < Minitest::Test
-  PAGE = Rostrum::Asobi::Page.html
+  PAGE = Rostrum::Asobi.const_get(:Page).html
 
   # Stands in for a browser and for asobi's check and painter: the painter's
   # photos are those of PHOTOS, each of which comes, or fails, after the script
@@ -29,7 +29,7 @@ class PageTest < Minitest::Test
 
   def test_the_page_brings_asobis_check_and_painter = %w[AsobiCheck AsobiPaint].each { assert_match(/\.#{it} = /, PAGE) }
 
-  def test_the_page_is_kept_in_the_folder_its_given = Dir.mktmpdir("rostrum-asobi-") { assert_equal PAGE, File.read(Rostrum::Asobi::Page.kept_in(it)) }
+  def test_the_page_is_kept_in_the_folder_its_given = Dir.mktmpdir("rostrum-asobi-") { assert_equal PAGE, File.read(Rostrum::Asobi.const_get(:Page).kept_in(it)) }
 
   def test_a_picture_is_drawn_once_its_photos_have_come = assert_equal [[], [[true, [[8, 4]]]]], draw({ width: 8, height: 8, copies: [{ width: 8, height: 8 }, { width: 4, height: 4 }] })
 
@@ -44,7 +44,7 @@ class PageTest < Minitest::Test
   # What the page tells of drawing a reel with +photos+, and what it had drawn.
   private def draw(*photos)
     reel = { images: photos.zip("a".."z").map { |_, src| { src: } } }
-    script = "const PHOTOS = #{JSON.generate(photos)};\n#{STAND_IN}\n#{Rostrum::Asobi::Page::SCRIPT}\ndraw(#{JSON.generate(reel)}).then((told) => console.log(JSON.stringify([told, DRAWN])))"
+    script = "const PHOTOS = #{JSON.generate(photos)};\n#{STAND_IN}\n#{Rostrum::Asobi.const_get(:Page)::SCRIPT}\ndraw(#{JSON.generate(reel)}).then((told) => console.log(JSON.stringify([told, DRAWN])))"
     JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
   end
 end

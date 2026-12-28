@@ -1,0 +1,59 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Rostrum
+  module Asobi
+    # A text's weight and spacing, for asobi 0.5.1, which has neither: tags in
+    # the list of the text's font names, which a browser skips as fonts it
+    # can't find, and which the player and the SVG writer read.
+    module FontTags
+      # The weights by name.
+      WEIGHTS: Hash[Symbol, Integer]
+
+      # A tag in a list of font names, where Chrome 159, Firefox 162, and WebKit
+      # 27.2 skip a name they can't find and use the next one.
+      TAG: Regexp
+
+      # The SVG attribute of each tag.
+      ATTRIBUTES: Hash[String, String]
+
+      # How the spacing is given, for its error message.
+      SPACED: String
+
+      # +weight+, <tt>:normal</tt>, <tt>:bold</tt>, or a whole number from 1
+      # to 1000, as a number; raises ArgumentError for any other.
+      def self.weight: (untyped weight) -> Integer
+
+      # The SVG attribute of the tag +tag+ at +value+.
+      def self.attribute: (String tag, String value) -> String
+
+      # The text word, with a weight and a spacing.
+      module Word : ::Asobi::Shapes
+        # Letters as a picture, centered on the origin:
+        #
+        #   text("ruby", weight: :bold)
+        #   text("ruby", font: "system-ui", weight: 300)
+        #   text("ruby", spacing: 2)     2 more units after every letter
+        #   text("ruby", spacing: -0.5)  closer together
+        #
+        # +weight+ is :normal, :bold, or a CSS font weight from 1 to 1000;
+        # raises ArgumentError for any other weight, and TypeError when
+        # +spacing+ isn't a number.
+        def text: (?String string, **untyped options) -> untyped
+      end
+
+      # The SVG writer, writing tags as attributes.
+      module WriteSVG : _SVGText
+        # The SVG of words in a font with tags.
+        def text: (*untyped painted) -> String
+      end
+    end
+
+    # What writes words as SVG.
+    interface _SVGText
+      # The SVG of words: a string, its size, its font, its origin, and
+      # where it is.
+      def text: (*untyped words) -> String
+    end
+  end
+end

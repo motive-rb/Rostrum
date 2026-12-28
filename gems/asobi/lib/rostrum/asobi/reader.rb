@@ -16,7 +16,7 @@ module Rostrum
 
       def path(commands, fill_rule) = paths.read(commands, fill_rule)
 
-      def text(*painted) = texts.read(::Asobi::FontTags::Words.new(*painted))
+      def text(*painted) = texts.read(FontTags::Words.new(*painted))
 
       def image(...) = photos.read(...)
 

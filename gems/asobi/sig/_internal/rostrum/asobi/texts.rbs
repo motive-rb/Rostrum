@@ -7,13 +7,13 @@ module Rostrum
     module Texts
       # Words asobi hands a painter, as Rostrum's; raises Unsupported for
       # words lined up by an edge.
-      def self?.read: (::Asobi::FontTags::Words words) -> Rostrum::Words
+      def self?.read: (FontTags::Words words) -> Rostrum::Words
 
       # Centered words, as Rostrum's.
-      def self?.centered: (::Asobi::FontTags::Words words) -> Rostrum::Words
+      def self?.centered: (FontTags::Words words) -> Rostrum::Words
 
       # The font of words asobi hands a painter.
-      def self?.font: (::Asobi::FontTags::Words words) -> Rostrum::Font
+      def self?.font: (FontTags::Words words) -> Rostrum::Font
 
       # +words+ as asobi's, which are centered on the origin, moved to their middle.
       def self?.write: (Rostrum::Words words) -> untyped

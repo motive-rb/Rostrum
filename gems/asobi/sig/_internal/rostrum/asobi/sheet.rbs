@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A stage on the page of a tab, where a camera shoots one picture after
+    # another.
+    class Sheet < Data
+      # The sheet of +stage+ in a tab of +chrome+.
+      def self.on: (Chrome chrome, Rostrum::Stage stage) -> Sheet
+
+      # The sheet of +paper+ in +tab+, whose page finds its images in +album+.
+      def self.new: (Paper paper, Tab tab, Album album) -> instance
+
+      # The stage, as asobi lays it out.
+      attr_reader paper: Paper
+
+      # The tab.
+      attr_reader tab: Tab
+
+      # The images of the picture that the tab draws.
+      attr_reader album: Album
+
+      # Shoots each of +pictures+, and yields its frame before it asks for the
+      # next. Raises Undrawable for one that asobi or its player can't draw.
+      def shoot: (Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
+
+      private def shot: (Rostrum::picture picture, Integer number) -> Rostrum::Frame
+
+      private def draw: (Rostrum::picture picture) -> void
+
+      private def reel: (Rostrum::picture picture) -> Hash[String, untyped]
+    end
+
+    class Undrawable
+      # What the block answers. Raises Undrawable for frame +number+, from 0, when
+      # the block raises ArgumentError.
+      def self.in_frame: [T] (Integer number) { () -> T } -> T
+    end
+  end
+end

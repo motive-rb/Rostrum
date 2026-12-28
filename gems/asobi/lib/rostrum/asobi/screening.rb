@@ -46,16 +46,15 @@ module Rostrum
       module Entry
         def entry(*) = Score.film?(path) ? super.merge("film" => true) : super
       end
+      ::Asobi::Song.prepend(Entry)
     end
+    private_constant :Score
 
     module Silence
       def self.song = nil
 
       def self.play = nil
     end
+    private_constant :Silence
   end
-end
-
-module Asobi
-  Song.prepend(Rostrum::Asobi::Score::Entry)
 end

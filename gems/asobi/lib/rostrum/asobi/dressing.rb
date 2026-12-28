@@ -23,5 +23,6 @@ module Rostrum
         else false
       end
     end
+    private_constant :Dressing
   end
 end

@@ -17,5 +17,6 @@ module Rostrum
 
       def frame(png) = Rostrum::Frame.new(stage.width, stage.height, :png, png)
     end
+    private_constant :Paper
   end
 end

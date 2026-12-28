@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    class Writer
+      # What writes one kind of Rostrum's values.
+      interface _Translation
+        # +value+ as asobi art, where it lies.
+        def write: (untyped value) -> untyped
+      end
+
+      # A writer whose rectangles, paths, words, and images each go to a
+      # translation, those of this gem unless given.
+      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> instance | ...
+
+      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> void | ...
+
+      # What writes its rectangles.
+      attr_reader rects: _Translation
+
+      # What writes its paths.
+      attr_reader paths: _Translation
+
+      # What writes its words.
+      attr_reader texts: _Translation
+
+      # What writes its images.
+      attr_reader images: _Translation
+
+      # Each of +pictures+ as asobi art.
+      def arts: (Array[Rostrum::picture] pictures) -> Array[untyped]
+    end
+  end
+end

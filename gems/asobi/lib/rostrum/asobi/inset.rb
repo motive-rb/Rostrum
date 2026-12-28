@@ -27,5 +27,6 @@ module Rostrum
 
       private def full(image) = "a page of asobi's player holds #{Inset.megabytes(LIMIT)} of a film's images, and #{Images.place(image)} makes them #{Inset.megabytes(@size)}. #{ADVICE}"
     end
+    private_constant :Inset
   end
 end

@@ -15,5 +15,6 @@ module Rostrum
         (last && !last.key?(kind)) ? last : layers.push({}).last
       end
     end
+    private_constant :Layers
   end
 end

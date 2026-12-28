@@ -7,6 +7,12 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Removed
+
+- The classes and modules that you can name are `Rostrum::Asobi::Camera`, `Screening`, `Reader`, `Writer`, `Undrawable`, `Unsupported`, `Paints`, `Looks`, `Matrices`, `Rects`, and `Paths`, and `Asobi::Edits::Moved`. Every other one, `Asobi::FontTags` included, and every constant of theirs, is private.
+- `Rostrum::Asobi::Reader.new` and `Writer.new` are documented without arguments. To read or write a kind of value in your own way, subclass and override the method for it.
+- The signatures and the reference have only what you can use. Of `Paints`, `Looks`, and `Matrices`, that's `read` and `write`, so code that type-checks against their other methods, or against `Writer#arts`, `Reader#together`, or the private parts of the gem, no longer does.
+
 ## [0.3.3] - 2026-12-28
 
 ### Fixed

@@ -8,6 +8,7 @@ module Rostrum
     module Looks
       FIELDS = { fill: Paints, stroke: Paints, stroke_width: Numbers, opacity: Numbers }.freeze
       PLAIN = Rostrum::Look.new
+      private_constant :FIELDS, :PLAIN
 
       module_function def read(style)
         known!(unknown(style))

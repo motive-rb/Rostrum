@@ -57,5 +57,6 @@ module Rostrum
 
       def self.kept_in(folder) = File.join(folder, "page.html").tap { File.write(it, html) }
     end
+    private_constant :Page
   end
 end

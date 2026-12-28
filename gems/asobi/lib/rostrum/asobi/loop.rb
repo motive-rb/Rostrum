@@ -25,5 +25,6 @@ module Rostrum
 
       def index(position) = (position * frames).round
     end
+    private_constant :Loop
   end
 end

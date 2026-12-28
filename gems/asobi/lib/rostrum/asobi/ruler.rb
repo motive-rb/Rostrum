@@ -38,5 +38,6 @@ module Rostrum
         end
       end
     end
+    private_constant :Ruler
   end
 end

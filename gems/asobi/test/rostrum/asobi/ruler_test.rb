@@ -73,7 +73,7 @@ class RulerTest < Minitest::Test
 
   def test_chrome_finished_is_gone_with_its_profile_and_finishing_again_does_nothing = in_folder do |folder|
     log = File.join(folder, "chrome.log")
-    chrome = Rostrum::Asobi::Chrome.start([Gem.ruby, CHROME, log])
+    chrome = Rostrum::Asobi.const_get(:Chrome).start([Gem.ruby, CHROME, log])
     chrome.finish
     chrome.finish
     switches = File.readlines(log).map { JSON.parse(it) }.first
@@ -85,7 +85,7 @@ class RulerTest < Minitest::Test
   def test_the_page_measures_the_reel_of_the_text = in_folder do |folder|
     camera(folder).width("rake test", MENLO)
 
-    assert_equal ["measure(#{JSON.generate(Rostrum::Asobi::Specimen.new(MENLO, 'rake test').reel)})"], measured(folder)
+    assert_equal ["measure(#{JSON.generate(Rostrum::Asobi.const_get(:Specimen).new(MENLO, 'rake test').reel)})"], measured(folder)
   end
 
   private def camera(folder) = Rostrum::Asobi::Camera.new(chrome: [Gem.ruby, CHROME, File.join(folder, "chrome.log")])
@@ -106,7 +106,7 @@ class SpecimenTest < Minitest::Test
 
   FONT = Font.new(family: "Menlo", size: 46.0, weight: 700, spacing: 2.0)
 
-  def specimen = Rostrum::Asobi::Specimen.new(FONT, "0")
+  def specimen = Rostrum::Asobi.const_get(:Specimen).new(FONT, "0")
 
   def test_the_reel_has_the_text_in_the_font_for_asobis_player = assert_equal [["text", "0", 46, 0, "center", 0, 0]], specimen.reel.fetch("shapes").then { [it.first.first(7)] }
 

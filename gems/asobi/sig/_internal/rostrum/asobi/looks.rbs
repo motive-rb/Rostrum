@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    module Looks
+      # How each of a look's paints, and its opacity, is translated.
+      FIELDS: Hash[Symbol, untyped]
+
+      # The look that changes nothing.
+      PLAIN: Rostrum::Look
+
+      # +picture+ in +look+, or alone when the look changes nothing about it.
+      def self?.around: (Rostrum::Look look, Rostrum::picture picture) -> Rostrum::picture
+
+      # Whether +look+ changes nothing about +picture+, as a paint doesn't about an
+      # image.
+      def self?.idle?: (Rostrum::Look look, Rostrum::picture picture) -> bool
+
+      # Raises Unsupported unless +keys+ is empty.
+      def self?.known!: (Array[Symbol] keys) -> bool
+
+      # The keys of +style+ that a look can't hold.
+      def self?.unknown: (Hash[Symbol, untyped] style) -> Array[Symbol]
+
+      # The effects and the blend of +style+, as members of a look.
+      def self?.layered: (Hash[Symbol, untyped] style) -> Hash[Symbol, untyped]
+
+      # Each field through its translation, +way+ (<tt>:read</tt> or
+      # <tt>:write</tt>), of the value the block gives for it.
+      def self?.translated: (Symbol way) { (Symbol name) -> untyped } -> Hash[Symbol, untyped]
+    end
+  end
+end

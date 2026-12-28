@@ -16,5 +16,6 @@ module Rostrum
 
       module_function def letters(text, font) = ::Asobi::Text.new(string: text, size: font.size, font: FontNames.of(font).to_s)
     end
+    private_constant :Texts
   end
 end

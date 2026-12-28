@@ -11,6 +11,10 @@ module Rostrum
       # than rounding puts them out.
       SLIVER: Float
 
+      # How far a point may be outside what holds it, as a part of how far away it
+      # is: a billionth. No curve is halved forever to come nearer than numbers do.
+      HAIR: Float
+
       # Whether +ways+ all lie along one line, so that nothing between them has an
       # area.
       def self?.flat?: (Array[Complex] ways) -> bool
@@ -20,6 +24,9 @@ module Rostrum
 
       # The longest of +ways+, or a step that goes nowhere when there are none.
       def self?.longest: (Array[Complex] ways) -> Complex
+
+      # How far any of +points+ may be outside what holds them.
+      def self?.hair: (Array[Complex] points) -> Float
 
       # How long a step is that goes each of +lengths+ in turn, each at a right
       # angle to all before it.

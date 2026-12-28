@@ -20,7 +20,7 @@ module Rostrum
         @box |= @box + cast.box if cast.visible?
       end
 
-      def clip(clip) = @box = Box.union(@around.windows(clip).map { @box & it })
+      def clip(clip) = @box = Box.union(@around.windows(clip).map { @box & it }.reject(&:empty?))
 
       def blend(_mode) = nil
     end

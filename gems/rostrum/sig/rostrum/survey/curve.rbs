@@ -6,10 +6,6 @@ module Rostrum
     # A Bézier curve, or a straight line, by its ends and the control points between
     # them.
     class Curve < Data
-      # How far a curve may reach beyond its box, as a part of how far its points are
-      # from the frame's corner: a billionth.
-      HAIR: Float
-
       # The curve of +points+, in order.
       def self.new: (Array[Complex] points) -> instance
 
@@ -18,10 +14,10 @@ module Rostrum
       # Its start, its control points, and its end.
       attr_reader points: Array[Complex]
 
-      # +box+, grown to hold the curve too. +box+ has to hold its ends already. The
-      # curve itself can stay inside its control points, so it is halved wherever
-      # those are outside, until they are not.
-      def grow: (Box box) -> Box
+      # +region+, grown to hold the curve too. +region+ has to hold its ends
+      # already. The curve itself can stay inside its control points, so it is
+      # halved wherever those are outside, until they are not.
+      def grow: [R < _Region[R]] (R region) -> R
 
       # Its start and its end.
       def ends: () -> [Complex, Complex]
@@ -29,13 +25,17 @@ module Rostrum
       # Its two halves, each from its end to its middle.
       private def halves: () -> Array[Curve]
 
-      # The box of the point that its halves have in common.
-      private def middle: () -> Box
+      # The point that its halves have in common.
+      private def middle: () -> Complex
+    end
 
-      # Whether one of its points is outside +box+.
-      private def beyond?: (Box box) -> bool
+    # What a curve can grow, such as a box.
+    interface _Region[R]
+      # This region, grown to hold +points+ too.
+      def to: (Array[Complex] points) -> R
 
-      private def hair: () -> Float
+      # Whether it holds +points+, or all but a hair of them.
+      def holds?: (Array[Complex] points) -> bool
     end
   end
 end

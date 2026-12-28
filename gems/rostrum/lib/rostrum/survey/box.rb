@@ -10,9 +10,14 @@ module Rostrum
 
       def |(other) = Box.new(beside(other).map(&:max))
 
-      def &(other) = Box.new(beside(other).map(&:min)).then { it.empty? ? NOWHERE : it }
+      def &(other) = Box.new(beside(other).map(&:min))
 
-      def beyond(other) = beside(other).map { |side, inner| side - inner }.max
+      def to(points) = self | Box.around(points)
+
+      def holds?(points)
+        hair = Ways.hair(points)
+        beside(Box.around(points)).none? { |side, far| far - side > hair }
+      end
 
       def empty? = !size.all?(&:positive?)
 

@@ -6,19 +6,13 @@
 module Rostrum
   module Survey
     class Curve < Data.define(:points)
-      HAIR = 1e-9
-
-      def grow(box) = beyond?(box) ? halves.reduce(box | middle) { |grown, half| half.grow(grown) } : box
+      def grow(region) = region.holds?(points) ? region : halves.reduce(region.to([middle])) { |grown, half| half.grow(grown) }
 
       def ends = [points.first, points.last]
 
       private def halves = [points, points.reverse].map { Curve.new(Ways.half(it)) }
 
-      private def middle = Box.at(Ways.half(points).last)
-
-      private def beyond?(box) = Box.around(points).beyond(box) > hair
-
-      private def hair = HAIR * Ways.longest(points).abs
+      private def middle = Ways.half(points).last
     end
   end
 end

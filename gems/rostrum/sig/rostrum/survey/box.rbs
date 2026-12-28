@@ -6,6 +6,8 @@ module Rostrum
     # An upright box on the frame, by how far it reaches from the frame's top left
     # corner: left, up, right, and down.
     class Box < Data
+      include _Region[Box]
+
       # A box that reaches as far as +sides+ say.
       def self.new: (Array[Float] sides) -> instance
 
@@ -21,11 +23,8 @@ module Rostrum
       # The box that reaches as far as both do.
       def |: (Box other) -> Box
 
-      # The box that is in both, or NOWHERE.
+      # The box that is in both, which is empty when they are apart.
       def &: (Box other) -> Box
-
-      # How far this box reaches beyond +other+ on the side where it does most.
-      def beyond: (Box other) -> Float
 
       # Whether it has no inside.
       def empty?: () -> bool

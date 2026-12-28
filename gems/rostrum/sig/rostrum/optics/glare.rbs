@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # Light that may be too bright to show, and what is shown for it.
+    class Glare < Data
+      # White, as people see it.
+      WHITE: Seen
+
+      # What +light+ comes to on a screen.
+      def self.of: (Light light) -> Glare
+
+      # What the light of the three amounts that Color.of_light got comes to, by their
+      # names, where one below 0 is none. Raises ArgumentError for what isn't a finite
+      # number.
+      def self.handed: (**untyped amounts) -> Glare
+
+      # The amount +given+ for +name+, or none when it is below 0.
+      def self.amount: (Symbol name, untyped given) -> Float
+
+      # +light+, shown so that it lacks +lack+ of white's luminance.
+      def self.new: (Light light, Float lack) -> instance
+
+      def initialize: (Light light, Float lack) -> void
+
+      # The light.
+      attr_reader light: Light
+
+      # How much of white's luminance is lacking from what is shown. That is what the
+      # light lacks once its amounts are cut off at 1, divided by its largest amount.
+      # Neither grows when an amount does, so more light never makes it darker.
+      attr_reader lack: Float
+
+      # The light itself, when a screen shows it. Otherwise it is as bright as it can
+      # be at its hue, and nearer to white by as much as #lack takes.
+      def shown: () -> Light
+
+      # The first light on the way to white that lacks no more than #lack, which is
+      # at the light's hue. Dimmed or brightened, it keeps that hue.
+      private def eased: () -> Light
+
+      # The way to white from the light at its brightest.
+      private def whiter: () -> Search
+
+      private def white_enough?: (Light light) -> bool
+    end
+  end
+end

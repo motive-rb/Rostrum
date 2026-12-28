@@ -25,7 +25,7 @@ module Rostrum
       # The circle that holds how far each end of a curve went.
       private def farthest_end: () -> Circle
 
-      # How far each point of each curve went, as a curve of its own.
+      # How far each point of each curve went, as a curve.
       private def ways: () -> Array[Curve]
 
       private def pairs: () -> Array[[Curve, Curve]]

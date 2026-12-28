@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # A root of a number, by Newton's method.
+    class Root < Data
+      # The root of +degree+, such as 3 for the cube root, of +number+, which must not
+      # be below 0.
+      def self.of: (Float number, Integer degree) -> Float
+
+      # The root of +degree+ of +number+, which must be above 0.
+      def self.new: (Float number, Integer degree) -> instance
+
+      def initialize: (Float number, Integer degree) -> void
+
+      # What it is the root of.
+      attr_reader number: Float
+
+      # How many times the root, multiplied by itself, makes the number.
+      attr_reader degree: Integer
+
+      # The root, found from +guess+, which must not be below it. Each step from
+      # above comes nearer to the root and stays above it, until rounding keeps the
+      # next from being any lower.
+      def below: (Float guess) -> Float
+
+      # A number nearer to the root than +guess+ is.
+      private def step: (Float guess) -> Float
+
+      # What is left of the number when all but one of its factors are +guess+.
+      private def rest: (Float guess) -> Float
+
+      private def power: (Float guess) -> Float
+
+      private def others: () -> Integer
+    end
+  end
+end

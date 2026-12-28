@@ -4,6 +4,9 @@
 module Rostrum
   # A color in sRGB: #red, #green, and #blue, each a whole number from 0
   # to 255, and #alpha, how opaque it is, from 0 to 1.
+  #
+  # Those three numbers don't add up as light does, and halfway between two of
+  # them doesn't look halfway. Mix colors with #mix, and add them up as #light.
   class Color < Kept
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]
@@ -14,6 +17,25 @@ module Rostrum
     # A color of +red+, +green+, and +blue+, at +alpha+, 1 unless given.
     def self.new: (red: Integer, green: Integer, blue: Integer, ?alpha: Float) -> instance
                 | (Integer red, Integer green, Integer blue, ?Float alpha) -> instance
+
+    # The color of light, given how much of it is red, green, and blue, each from 0
+    # to 1. It is the opposite of #light, so light can be added up, averaged, or
+    # worked out in any way, and then shown:
+    #
+    #   both = lamp.light.zip(candle.light).map(&:sum)
+    #   Rostrum::Color.of_light(*both) # what a white wall looks like in the light of both
+    #
+    # Light with an amount above 1 is too bright to show. Its color keeps its hue and
+    # eases toward white, the brighter the light the nearer: the largest of its red,
+    # green, and blue is 255, and its luminance is as far below white's as it would
+    # be if each amount stopped at 1, divided by the largest amount. So red light of
+    # 2 is half as far below white as red light of 1, and red light of 10 a tenth as
+    # far. More of any amount never makes the luminance lower, but for the rounding
+    # to whole levels.
+    #
+    # An amount below 0 is no light. Raises ArgumentError for what isn't a finite
+    # number.
+    def self.of_light: (Float | Integer | Rational red, Float | Integer | Rational green, Float | Integer | Rational blue) -> Color
 
     def initialize: (red: Integer, green: Integer, blue: Integer, ?alpha: Float) -> void
 
@@ -32,6 +54,37 @@ module Rostrum
     # Its red, green, blue, and alpha, each from 0 to 1, as Core Graphics
     # and LÖVE take a color.
     def fractions: () -> [Float, Float, Float, Float]
+
+    # How much red, green, and blue light it is, each from 0 to 1, whatever its
+    # opacity. These amounts add up, as the light of two lamps does. A level of 128
+    # is about a fifth as much light as one of 255:
+    #
+    #   Rostrum::Color.new(255, 128, 0).light # => [1.0, 0.2158605001138992, 0.0]
+    #
+    # Color.of_light turns the amounts back into the color, at full opacity.
+    def light: () -> [Float, Float, Float]
+
+    # The color that is +amount+ of the way from this one to +other+: 0 is this one,
+    # and 1 is +other+. It is evenly between them as people see it, in the color
+    # space Oklab. With <tt>as: :light</tt>, it is evenly between them as light, as
+    # when a lens blurs the two together:
+    #
+    #   navy.mix(rose, 0.4)
+    #   black.mix(white, 0.5)             # a gray of 99, which looks halfway
+    #   black.mix(white, 0.5, as: :light) # a gray of 188, which is half as much light as white
+    #
+    # Its opacity is evenly between theirs, whichever way the colors are mixed. Each
+    # color counts for as much as it is opaque, so mixing a color with a clear one
+    # fades it and keeps its hue.
+    #
+    # What is between two vivid colors, such as green and blue, can be more vivid
+    # than can be shown. The mix is then as vivid as can be shown at that lightness
+    # and hue. Its red, green, and blue are whole numbers.
+    #
+    # An +amount+ below 0 counts as 0, and one above 1 as 1, so an ease that swings
+    # past its end can give the amount. Raises ArgumentError when +other+ isn't a
+    # Color, when +amount+ isn't a finite number, and for another way to mix.
+    def mix: (Color other, Float | Integer amount, ?as: :seen | :light) -> Color
 
     # The color, +opacity+ times as opaque.
     def faded: (Float opacity) -> Color

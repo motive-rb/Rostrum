@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # The way from one color to another, as people see it, searched for the first light
+    # that will do.
+    class Search < Data
+      # How many steps the way has.
+      PARTS: Integer
+
+      # The way from +from+ to +to+.
+      def self.new: (Seen from, Seen to) -> instance
+
+      def initialize: (Seen from, Seen to) -> void
+
+      # Where it starts.
+      attr_reader from: Seen
+
+      # Where it ends.
+      attr_reader to: Seen
+
+      # The first light on the way for which the block is true, or its end. The block
+      # must be true from there on.
+      def first: () { (Light light) -> bool } -> Light
+
+      private def at: (Integer part) -> Light
+    end
+  end
+end

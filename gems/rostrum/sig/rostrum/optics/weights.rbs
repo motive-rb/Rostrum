@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # Sums of numbers, each counted for as much as a weight says.
+    module Weights
+      # The sum of +numbers+, each times the one of +weights+ at its place.
+      def self?.sum: (Array[Float] weights, Array[Float] numbers) -> Float
+
+      # The numbers that are +amount+ of the way from +one+ to +other+, each from the
+      # number at its place.
+      def self?.between: (Array[Float] one, Array[Float] other, Float amount) -> Array[Float]
+
+      # The number that is +amount+ of the way from +from+ to +to+, and just +to+ when
+      # +amount+ is 1.
+      def self?.part: (Float from, Float to, Float amount) -> Float
+    end
+  end
+end

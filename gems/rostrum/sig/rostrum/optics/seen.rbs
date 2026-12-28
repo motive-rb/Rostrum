@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # A color as people see it, in Oklab, which is made so that steps of the same size
+    # look the same: by the cube roots of how strongly the eye's three kinds of cones
+    # answer to it. Oklab's lightness, green to red, and blue to yellow are weighted
+    # sums of the three, so what is evenly between two colors here is evenly between
+    # them there. Light that is only more or less bright has the same hue.
+    class Seen < Data
+      # How strongly each kind of cone answers to red, green, and blue light. This
+      # table and the two after it are from Björn Ottosson's Oklab, whose code is in
+      # the public domain: https://bottosson.github.io/posts/oklab/
+      CONES: Array[Array[Float]]
+
+      # How much red, green, and blue light the answers of the cones come from.
+      AMOUNTS: Array[Array[Float]]
+
+      # How much each cube root adds to the lightness.
+      LIGHTNESS: Array[Float]
+
+      # How +light+ looks.
+      def self.of: (Light light) -> Seen
+
+      # How +color+ looks, when it is opaque.
+      def self.of_color: (Color color) -> Seen
+
+      # What the cube roots +cones+ look like.
+      def self.new: (Array[Float] cones) -> instance
+
+      def initialize: (Array[Float] cones) -> void
+
+      # The cube root of each kind of cone's answer.
+      attr_reader cones: Array[Float]
+
+      # The light that looks like this, whether or not a screen shows it.
+      def light: () -> Light
+
+      # The light that looks the most like this of what a screen shows: at the same
+      # lightness and hue, and as much nearer to gray as it takes.
+      def shown: () -> Light
+
+      # The color that looks +amount+ of the way to +other+.
+      def mix: (Seen other, Float amount) -> Seen
+
+      # The gray of the same lightness.
+      private def gray: () -> Seen
+
+      private def cubes: () -> Array[Float]
+    end
+  end
+end

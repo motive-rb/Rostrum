@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # An amount of red, of green, and of blue light, where 1 is as much as a screen
+    # shows.
+    class Light < Data
+      # How much each amount adds to the luminance, as sRGB defines its colors.
+      LUMINANCE: Array[Float]
+
+      # How far outside 0 to 1 an amount can be by rounding: far less than half a level.
+      TRACE: Float
+
+      # The light of +color+.
+      def self.of: (Color color) -> Light
+
+      # The light of +amounts+.
+      def self.new: (Array[Float] amounts) -> instance
+
+      def initialize: (Array[Float] amounts) -> void
+
+      # How much red, green, and blue.
+      attr_reader amounts: Array[Float]
+
+      # The color with the level nearest to each amount, at +alpha+.
+      def color: (Float alpha) -> Color
+
+      # How much of white's luminance it lacks.
+      def lack: () -> Float
+
+      # The largest of its amounts.
+      def peak: () -> Float
+
+      # This light with each amount cut off at 0 and at 1.
+      def cut: () -> Light
+
+      # This light, as bright as it is when its largest amount is 1.
+      def full: () -> Light
+
+      # Whether a screen shows it as it is.
+      def shows?: () -> bool
+
+      # The light that is +amount+ of the way to +other+, as light adds up.
+      def mix: (Light other, Float amount) -> Light
+    end
+  end
+end

@@ -8,9 +8,17 @@ module Rostrum
     SLOTS = { red: Slot.count, green: Slot.count, blue: Slot.count, alpha: Slot.number }.freeze
     private_constant :SLOTS
 
+    def self.of_light(red, green, blue) = Optics::Glare.handed(red:, green:, blue:).shown.color(1.0)
+
     def initialize(red:, green:, blue:, alpha: 1.0) = super
 
     def fractions = [red / 255.0, green / 255.0, blue / 255.0, alpha]
+
+    def light
+      Optics::Light.of(self).amounts #: [Float, Float, Float]
+    end
+
+    def mix(other, amount, as: :seen) = Optics::Mixture.of(self, other, amount).color(as)
 
     def faded(opacity) = with(alpha: alpha * opacity)
 

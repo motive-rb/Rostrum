@@ -1,0 +1,11 @@
+# frozen_string_literal: true
+
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+%w[weights root levels].each { require_relative "optics/#{it}" }
+%w[light seen search glare opacity mixture].each { require_relative "optics/#{it}" }
+
+module Rostrum
+  private_constant :Optics
+end

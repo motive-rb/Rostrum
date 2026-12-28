@@ -7,6 +7,11 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Color#light` answers how much red, green, and blue light a color is, and `Rostrum::Color.of_light` makes a color from such amounts, so you can add lamps together or average exposures. Light that is too bright to show keeps its hue and eases toward white.
+- `Rostrum::Color#mix` blends a color with another, so that the middle of the blend looks like the middle. Give it `as: :light` to blend them as light does. An opacity is blended evenly either way.
+
 ## [0.2.8] - 2026-12-28
 
 ### Added

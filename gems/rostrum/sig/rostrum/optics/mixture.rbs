@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # What can be mixed with another of its kind.
+    interface _Mixes[M]
+      # What is +amount+ of the way to +other+.
+      def mix: (M other, Float amount) -> M
+    end
+
+    # Two colors, mixed.
+    class Mixture < Data
+      # The slot of a color to mix with.
+      COLOR: Slot
+
+      # The slot of a way to mix.
+      WAY: Slot
+
+      # The mix that Color#mix asks for. Raises ArgumentError for what isn't a color
+      # or a finite number.
+      def self.of: (Color color, untyped other, untyped amount) -> Mixture
+
+      # The mix of +amount+ of +other+ into +one+.
+      def self.new: (Color one, Color other, Float amount) -> instance
+
+      def initialize: (Color one, Color other, Float amount) -> void
+
+      # The first color.
+      attr_reader one: Color
+
+      # The second color.
+      attr_reader other: Color
+
+      # How much of the second there is, from 0 to 1.
+      attr_reader amount: Float
+
+      # The mix as a color. +way+ is <tt>:seen</tt> or <tt>:light</tt>. Raises
+      # ArgumentError for any other.
+      def color: (untyped way) -> Color
+
+      # The mix, evenly as people see it.
+      def seen: () -> Light
+
+      # The mix, as light adds up.
+      def light: () -> Light
+
+      # What is between the two colors, given each as light, or as it looks.
+      private def between: [M < _Mixes[M]] (M from, M to) -> M
+
+      private def opacity: () -> Opacity
+    end
+  end
+end

@@ -11,6 +11,12 @@ module Rostrum
     # A slot for a real number.
     def self.number: () -> Slot
 
+    # A slot for a real number that is neither infinite nor NaN.
+    def self.finite: () -> Slot
+
+    # Whether +value+ is such a number.
+    def self.finite?: (untyped value) -> bool
+
     # A slot for a real number or +nil+.
     def self.optional_number: () -> Slot
 

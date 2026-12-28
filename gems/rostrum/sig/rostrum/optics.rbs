@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Works out colors as light, and as people see them. It adds, multiplies, and
+  # divides, which every system does alike to the last digit, and doesn't ask for
+  # a power or a root, whose last digit differs from one C library to another.
+  module Optics
+  end
+end

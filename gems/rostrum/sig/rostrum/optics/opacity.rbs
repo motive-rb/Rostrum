@@ -1,0 +1,31 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # The opacity of a mix of two colors.
+    class Opacity < Data
+      # The opacity that is +amount+ of the way from +one+ to +other+.
+      def self.new: (Float one, Float other, Float amount) -> instance
+
+      def initialize: (Float one, Float other, Float amount) -> void
+
+      # How opaque the first color is.
+      attr_reader one: Float
+
+      # How opaque the second color is.
+      attr_reader other: Float
+
+      # How much of the second is in the mix, from 0 to 1.
+      attr_reader amount: Float
+
+      # The opacity of the mix.
+      def mixed: () -> Float
+
+      # How much of what shows in the mix is the second color.
+      def share: () -> Float
+
+      private def added: () -> Float
+    end
+  end
+end

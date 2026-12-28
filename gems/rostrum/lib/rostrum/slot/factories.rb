@@ -9,6 +9,10 @@ module Rostrum
 
     def self.number = one_of("a real number", Kept.method(:real?))
 
+    def self.finite = one_of("a finite number", method(:finite?))
+
+    def self.finite?(value) = Kept.real?(value) && Float(value).finite?
+
     def self.optional_number = one_of("a real number or nil", Kept.method(:real?), NilClass)
 
     def self.count = number.with(form: Kept.method(:count))

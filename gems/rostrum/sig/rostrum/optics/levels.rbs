@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Optics
+    # The levels of an sRGB color, from 0 to 255, and how much light each is, from 0
+    # to 1.
+    module Levels
+      # How much light each whole level is.
+      LIGHT: Hash[Integer | Float, Float]
+
+      # How much light is halfway in levels from each level to the next, so that less
+      # rounds to the one, and that much or more to the other.
+      EDGES: Array[Float]
+
+      # How much light +level+ is. A level below 0 is as much as 0, and one above 255 as
+      # much as 255.
+      def self?.light: (Integer | Float level) -> Float
+
+      # The whole level that is nearest to +light+.
+      def self?.level: (Float light) -> Integer
+
+      # How much light an sRGB +value+ from 0 to 1 is, as CSS Color 4 has it.
+      def self?.decoded: (Float value) -> Float
+
+      # +value+ to the power of 2.4: its square, times the fifth root of its square.
+      def self?.raised: (Float value) -> Float
+    end
+  end
+end

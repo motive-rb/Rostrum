@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # What a command can be asked to do.
+    interface _Job
+      # Does it with +booth+ and the camera named +camera+.
+      def carry_out: (Booth booth, String camera) -> void
+    end
+
+    # The jobs that a command's flags can ask for.
+    class Jobs < Data
+      # The message for --camera without --render.
+      ALONE: String
+
+      # The jobs of +options+, which Flags#read read.
+      def self.new: (Hash[Symbol, untyped] options) -> instance
+
+      def initialize: (options: Hash[Symbol, untyped]) -> void
+
+      # The options, by each flag's long name.
+      attr_reader options: Hash[Symbol, untyped]
+
+      # The one job that the options ask for. Raises Refusal for a flag that
+      # goes with another job.
+      def chosen: () -> _Job
+
+      private def show: () -> _Job
+    end
+
+    # Shows the film in asobi's live view.
+    module Show
+      # Shows it from +booth+, whatever the camera is.
+      def self.carry_out: (Booth booth, String _camera) -> void
+    end
+
+    # Writes the whole film's files.
+    module Render
+      # Writes them from +booth+, shot by the camera named +camera+.
+      def self.carry_out: (Booth booth, String camera) -> void
+    end
+  end
+end

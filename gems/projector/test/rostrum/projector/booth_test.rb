@@ -56,7 +56,7 @@ class BoothTest < Minitest::Test
     cameras = { "asobi" => -> { Camera.new }, "plain" => -> { Camera.new } }
     feature = Rostrum::Projector::Feature.new(name: "film", score: @score, film: method(:film))
     order = Rostrum::Projector::Order.parse(["--render", "--camera", name], cameras.keys)
-    Rostrum::Projector::Booth.new(feature:, output:, lineup: Rostrum::Projector::Lineup.new(cameras)).run(order)
+    order.job.carry_out(Rostrum::Projector::Booth.new(feature:, output:, lineup: Rostrum::Projector::Lineup.new(cameras)), order.shooter)
   end
 
   private def output = Rostrum::Projector::Output.new(folder: "out", name: "film", ffmpeg: FFMPEG)

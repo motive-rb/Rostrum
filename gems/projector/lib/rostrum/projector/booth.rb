@@ -6,8 +6,6 @@
 module Rostrum
   class Projector
     class Booth < Data.define(:feature, :output, :lineup)
-      def run(order) = order.render ? shoot(order.shooter) : show
-
       def show
         output.write_once(feature)
         screening(preview).show

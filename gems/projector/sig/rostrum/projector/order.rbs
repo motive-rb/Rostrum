@@ -9,24 +9,20 @@ module Rostrum
 
     # The command's arguments, read.
     class Order < Data
-      # The message for --camera without --render.
-      ALONE: String
-
       # The order that +arguments+ give, with +cameras+, by name, to choose
       # from. Raises Refusal for a flag, an argument, or a camera it doesn't
-      # know, and for --camera without --render.
+      # know, and for a flag without the one it goes with.
       def self.parse: (Array[String] arguments, Array[String] cameras) -> Order
 
       # The order of the options that Flags#read read.
       def self.of: (Hash[Symbol, untyped] options) -> Order
 
-      # An order to write the film's files with +render+, or else to show
-      # it, with the camera named +camera+, if given, to the folder
+      # An order to do +job+, with the camera named +camera+, if given, to the folder
       # +folder+, with the Chrome at +chrome+, if given.
-      def self.new: (render: bool, camera: String?, folder: String, chrome: String?) -> instance
+      def self.new: (job: _Job, camera: String?, folder: String, chrome: String?) -> instance
 
-      # Whether to write the film's files, rather than show it.
-      attr_reader render: bool
+      # What to do.
+      attr_reader job: _Job
 
       # The name of the camera --camera gave, or nil.
       attr_reader camera: String?
@@ -37,19 +33,14 @@ module Rostrum
       # The path of Chrome that --chrome gave, or nil.
       attr_reader chrome: String?
 
-      # Raises Refusal for a camera without rendering, and for a camera not
-      # among +cameras+, by name.
-      def check: (Array[String] cameras) -> void
+      # Raises Refusal for a camera not among +cameras+, by name.
+      def check: (Array[String] cameras) -> bool
 
-      # The name of the camera that shoots the video: +asobi+ unless given.
+      # The name of the camera that does the job: +asobi+ unless given.
       def shooter: () -> String
 
-      # Writes or shows +feature+'s film, with a camera from +catalog+.
+      # Does the job with +feature+'s film and a camera from +catalog+.
       def carry_out: (Feature feature, Cameras catalog) -> void
-
-      private def alone_without_render: () -> nil
-
-      private def known_among: (Array[String] cameras) -> bool
     end
   end
 end

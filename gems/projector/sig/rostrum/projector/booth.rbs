@@ -19,9 +19,6 @@ module Rostrum
       # The cameras, by name.
       attr_reader lineup: Lineup
 
-      # Carries out +order+: writes the film's files, or shows it.
-      def run: (Order order) -> void
-
       # Shows the film in asobi's live view, measured with the asobi camera,
       # with the score's WAVE file, written first only when it's missing.
       def show: () -> untyped

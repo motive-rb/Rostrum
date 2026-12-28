@@ -6,7 +6,7 @@
 require "fileutils"
 require "optparse"
 require "rostrum/asobi"
-%w[feature flags order chrome cameras lineup output meter booth].each { require_relative "projector/#{it}" }
+%w[feature flags order jobs chrome cameras lineup output meter booth].each { require_relative "projector/#{it}" }
 
 module Rostrum
   class Projector

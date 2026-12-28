@@ -18,9 +18,16 @@ module StandInLota
     def glyph_data(text) = Glyph.new(text, [2, (size * dpiscale * 0.75).to_i])
   end
   Glyph = Data.define(:text, :bearing)
-  Picture = Data.define(:data) do
+  # Equal to any other of the same file, whatever calls it is noted in.
+  Picture = Data.define(:data, :calls) do
+    def initialize(data:, calls: []) = super
+
     def width = 4.0
     def height = 2.0
+
+    def ==(other) = data == other.data
+
+    def release = calls << [:release, data]
   end
   Pixels = Data.define(:string)
   # A canvas, its options in a Hash after its size, as Lota takes them.
@@ -63,7 +70,7 @@ module StandInLota
       define_method(:send) { |name, value| calls << [:send, name, value] }
     end)
     graphics.const_set(:Font, Module.new { define_singleton_method(:new) { |data, size| Font.new(data, size, dpi_scale).tap { made << it } } })
-    graphics.const_set(:Image, Picture)
+    graphics.const_set(:Image, Module.new { define_singleton_method(:new) { |data| Picture.new(data, calls) } })
     lota = Module.new
     lota.const_set(:Graphics, graphics)
     lota.const_set(:Filesystem, Module.new { def self.new_file_data(bytes, name) = [[name, bytes.bytesize]] })

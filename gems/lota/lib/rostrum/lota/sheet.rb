@@ -24,7 +24,7 @@ module Rostrum
         @stage.frame(:rgba, graphics.readback_texture(@canvas).string)
       end
 
-      private def draw(picture) = @studio.pen.on(@canvas) { picture.draw(Painter.new(@studio)) }
+      private def draw(picture) = @studio.pictures.turn { @studio.pen.on(@canvas) { picture.draw(Painter.new(@studio)) } }
 
       private def graphics = @studio.pen.graphics
     end

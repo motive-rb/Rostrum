@@ -86,6 +86,15 @@ class CameraTest < Minitest::Test
     assert_equal expected, draw(Image.new(png: "png".b, x: 1.0, y: 2.0, width: 8.0, height: 4.0))
   end
 
+  def test_an_image_is_kept_while_each_picture_has_it_and_then_freed
+    still, *moving = Array.new(3) { Image.new(png: "p" * (it + 1), x: 0.0, y: 0.0, width: 1.0, height: 1.0) }
+    calls = shoot(*moving.map { Group.new(pictures: [still, it]) }, SQUARE).filter_map do |name, image|
+      { draw: -> { [:draw, image.data.last] }, release: -> { [:release, image.last] } }[name]&.call
+    end
+
+    assert_equal [[:draw, 1], [:draw, 2], [:draw, 1], [:draw, 3], [:release, 2], [:release, 1], [:release, 3]], calls
+  end
+
   def test_an_opacity_fades_the_parts_as_one = assert_equal [[1, :fill], [1, :fill], [0, 1, { color: [0.5] * 4 }]], marks(Group.new(pictures: [SQUARE, SQUARE], look: Look.new(opacity: 0.5)))
 
   # A canvas holds colors that are times their alpha already, so it is laid so.

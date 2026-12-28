@@ -3,10 +3,16 @@
 
 module Rostrum
   module Lota
-    # Pictures decoded from PNG files, each once.
+    # Pictures decoded from PNG files, each once while one frame after another has
+    # it.
     class Pictures
       # The pictures decoded through +lota+.
       def initialize: (_Lota lota) -> void
+
+      # Yields for one frame, then frees the pictures of the frame before it that
+      # it didn't draw, so that a film with other images in every frame doesn't fill
+      # the graphics card.
+      def turn: () { () -> void } -> void
 
       # +image+ decoded, over its rectangle.
       def plate: (Rostrum::Image image) -> Plate
@@ -14,9 +20,13 @@ module Rostrum
       # The picture of +png+.
       def []: (String png) -> _Picture
 
+      private def decode: (String png) -> _Picture
+
       @image: _ImageClass
 
       @filesystem: _Filesystem
+
+      @before: Hash[String, _Picture]
 
       @decoded: Hash[String, _Picture]
     end

@@ -170,6 +170,9 @@ module Rostrum
 
       # How many pixels tall it is.
       def height: () -> Float
+
+      # Frees its memory on the graphics card, and answers whether it had any.
+      def release: () -> bool
     end
 
     # Pixels read back from a canvas.

@@ -7,6 +7,10 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A film of any length can have another image in every frame. The camera kept every image of the film on the graphics card until it had shot the last frame, and now frees one once a frame doesn't have it.
+
 ## [0.2.2] - 2026-12-28
 
 ### Added

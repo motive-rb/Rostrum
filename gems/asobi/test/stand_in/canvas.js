@@ -15,9 +15,13 @@ class Path2D {
 
 const plain = (value) => value instanceof OffscreenCanvas ? { canvas: value.number } : value instanceof Path2D ? value.steps : value;
 
+// A font's lines are as far from its baseline as its size is large.
 const context = (canvas) => new Proxy({
   canvas,
-  measureText: (text) => ({ width: 10 * text.length, fontBoundingBoxAscent: 8, fontBoundingBoxDescent: 2 }),
+  measureText(text) {
+    const [, size] = /([\d.]+)px/.exec(this.font);
+    return { width: 10 * text.length, fontBoundingBoxAscent: 0.93 * size, fontBoundingBoxDescent: 0.24 * size };
+  },
   getImageData: () => ({ data: [0, 0, 0, 1] }),
 }, {
   get: (kept, name) => name in kept ? kept[name] : (...values) => { CALLS.push([canvas.number, name, ...values.map(plain)]); },

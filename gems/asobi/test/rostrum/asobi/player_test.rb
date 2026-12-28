@@ -75,6 +75,16 @@ class PlayerTest < Minitest::Test
     assert_equal reel.fetch("scene"), JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
   end
 
+  # At four times its size, rounding the lines there would stand the words
+  # elsewhere than rounding them at the size of their font.
+  def test_words_stand_in_one_place_however_large_they_are_drawn
+    skip "Fails until issue 24 is fixed: https://github.com/motive-rb/Rostrum/issues/24"
+    words = Words.new(text: "H", font: Font.new(family: "Menlo", size: 10.0), x: 100.0, y: 50.0)
+    baselines = [1.0, 4.0].map { values(drawn(Placed.new(Matrix.scale(it), words)), "fillText") }
+
+    assert_equal [[3.5], [3.5]], baselines
+  end
+
   private def soft_shadow = Styled.new(Look.new(effects: [Shadow.new(color: RED, blur: 4.0)]), SQUARE)
 
   # How many windows cut along an outline, and how many keep what lies on them.

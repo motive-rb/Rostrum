@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A line along outlines, whose corners and ends are round.
+    class Line
+      # The line along +outlines+, each back to its first corner, +width+ wide, its round corners and ends as
+      # fine as +fineness+ says.
+      def initialize: (Array[Array[Way]] outlines, Float width, Fineness fineness) -> void
+
+      # What a stencil paints it by: a polygon round each side, whose round ends
+      # overlap at a corner and make it round.
+      def marks: () -> marks
+
+      @outlines: Array[Array[Way]]
+
+      @ways: Array[Way]
+    end
+  end
+end

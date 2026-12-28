@@ -18,10 +18,7 @@ module Rostrum
 
       def paint(marks) = @stencil.paint(marks)
 
-      def outline(corners, width)
-        @graphics.line_width = width
-        @graphics.polygon(:line, corners.flat_map(&:to_a))
-      end
+      def fineness = Fineness.new(@transforms)
 
       def afresh
         @graphics.push(:all)

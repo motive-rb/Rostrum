@@ -10,6 +10,14 @@ module Rostrum
         pairs = corners.each_cons(2).to_a #: Array[[Way, Way]]
         pairs.map { |from, to| new(from, to) }
       end
+
+      def points(ways) = caps.flat_map { it.points(ways) }
+
+      private def caps = [Cap.toward(to, heading), Cap.toward(from, back)]
+
+      private def heading = (to - from).unit
+
+      private def back = heading * -1.0
     end
   end
 end

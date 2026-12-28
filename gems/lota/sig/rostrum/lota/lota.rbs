@@ -64,11 +64,8 @@ module Rostrum
       # Sets the shader that draws what comes next.
       def shader=: (_Shader shader) -> void
 
-      # Draws a polygon of +points+, <tt>:fill</tt> or <tt>:line</tt>.
+      # Draws a polygon of +points+, <tt>:fill</tt> to fill it.
       def polygon: (Symbol mode, Array[Float] points) -> void
-
-      # Sets the width of lines.
-      def line_width=: (Float width) -> void
 
       # Applies +transform+ to what follows.
       def apply_transform: (_Transform transform) -> void

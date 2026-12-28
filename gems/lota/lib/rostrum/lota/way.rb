@@ -21,13 +21,14 @@ module Rostrum
 
       def length = Math.hypot(across, down)
 
-      def unit = length.zero? ? self : self * (1.0 / length)
+      def unit = length.zero? ? RIGHT : self * (1.0 / length)
 
       def over(width, height) = [across / width, down / height]
 
       def to_a = [across, down]
 
       NOWHERE = new(0.0, 0.0)
+      RIGHT = new(1.0, 0.0)
     end
   end
 end

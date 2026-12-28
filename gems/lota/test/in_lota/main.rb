@@ -18,6 +18,9 @@ class PathsInLotaTest < Minitest::Test
   # Its middle is a hole by either rule, since the inner square goes the other way
   # round, as the inside of a letter does in a font.
   RING = Path.new(commands: [[:move, 20, 20], [:line, 80, 20], [:line, 80, 80], [:line, 20, 80], [:close], [:move, 40, 40], [:line, 40, 60], [:line, 60, 60], [:line, 60, 40], [:close]])
+  SQUARE = Rect.new(30, 30, 40, 40)
+  # Two lines that cross in the middle, drawn in one go.
+  CROSS = Path.new(commands: [[:move, 20, 20], [:line, 80, 80], [:line, 80, 20], [:line, 20, 80], [:close]])
   # Drawn in one line, it winds twice round its middle.
   STAR = [[:move, 50, 10], [:line, 74, 82], [:line, 12, 38], [:line, 88, 38], [:line, 26, 82], [:close]].freeze
 
@@ -29,10 +32,32 @@ class PathsInLotaTest < Minitest::Test
     # On the ring, outside it, and in the middle of its hole.
     define_method(:"test_a_hole_isnt_filled#{where}") { assert_equal %w[red white white], pixels(draw.call(Styled.new(Look.new(fill: RED), RING)), [30, 50], [10, 50], [50, 50]) }
 
+    # The square's corner is at 30, 30, and half its line is 10 wide: 9 pixels from
+    # the corner, outside the line, and 12 pixels from the corner.
+    define_method(:"test_a_corner_is_round#{where}") { assert_equal %w[red white white], pixels(draw.call(line(SQUARE, 20)), [23, 23], [10, 10], [21, 21]) }
+
+    # A dot of 0.8 by a matrix that makes it 80: all round it, 2 pixels inside its
+    # edge, and 2 pixels outside.
+    define_method(:"test_a_corner_is_round_at_the_size_that_a_matrix_gives_it#{where}") do
+      dot = Placed.new(Matrix.new(100, 0, 0, 100, 0, 0), line(Path.new(commands: [[:move, 0.5, 0.5], *[[:line, 0.5, 0.5]] * 2]), 0.8))
+      inside, outside = [38, 42].map { |far| (0...32).map { [50 + (far * Math.cos(it * Math::PI / 16)), 50 + (far * Math.sin(it * Math::PI / 16))].map(&:floor) } }
+
+      assert_equal [%w[red], %w[white]], [inside, outside].map { pixels(draw.call(dot), *it).uniq }
+    end
+
+    # On a side, where two sides cross, at a corner, and at an end.
+    define_method(:"test_a_see_through_line_is_as_opaque_everywhere#{where}") do
+      colors = pixels(draw.call(line(CROSS, 10, RED.with(alpha: 0.5))), [35, 35], [50, 50], [80, 80], [20, 80])
+
+      assert_equal [1, false], [colors.uniq.size, %w[red white].include?(colors.first)]
+    end
+
     # In its middle, in its top point, and in the notch between its two lowest.
     define_method(:"test_a_path_is_filled_where_it_winds_round#{where}") { assert_equal %w[red red white], pixels(draw.call(Styled.new(Look.new(fill: RED), Path.new(commands: STAR))), [50, 50], [50, 25], [50, 75]) }
     define_method(:"test_a_path_is_filled_where_it_winds_round_an_odd_number_of_times#{where}") { assert_equal %w[white red white], pixels(draw.call(Styled.new(Look.new(fill: RED), Path.new(commands: STAR, fill_rule: :evenodd))), [50, 50], [50, 25], [50, 75]) }
   end
+
+  private def line(shape, width, color = RED) = Styled.new(Look.new(fill: :none, stroke: color, stroke_width: width), shape)
 
   # The color of each of +points+ in a frame of +picture+.
   private def pixels(picture, *points)

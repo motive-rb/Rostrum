@@ -24,9 +24,13 @@ module Rostrum
 
       private def stroke(outlines)
         color = @look.stroke #: Rostrum::Color
-        width = @look.stroke_width #: Float
         @pen.ink(color)
-        outlines.each { @pen.outline(it, width) }
+        @pen.paint(line(outlines).marks)
+      end
+
+      private def line(outlines)
+        width = @look.stroke_width #: Float
+        Line.new(outlines, width, @pen.fineness)
       end
     end
   end

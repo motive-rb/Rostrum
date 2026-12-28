@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # How many straight steps a curve is drawn in, so that nobody sees them at
+    # the size that the curve has on the canvas. A curve in twice as many steps is
+    # a fourth as far from them, so the steps go by a square root.
+    class Fineness
+      # How far a step may be from the curve, in pixels.
+      OFF: Float
+
+      # The most steps that a curve is drawn in, however large it is.
+      MOST: Integer
+
+      # How far one step is from half a circle, as a share of the circle's
+      # radius, by the first term of the cosine's series.
+      HALF_TURN: Float
+
+      # The steps for a curve that one step would be +square+ times as far from as
+      # it may be.
+      def self.steps: (Float square) -> Integer
+
+      # The fineness for what is drawn under +transforms+.
+      def initialize: (Transforms transforms) -> void
+
+      # The steps for half a circle of +radius+.
+      def half_turn: (Float radius) -> Integer
+
+      private def parts: (Float length) -> Float
+
+      private def scale: () -> Float
+
+      @transforms: Transforms
+
+      @scale: Float?
+    end
+  end
+end

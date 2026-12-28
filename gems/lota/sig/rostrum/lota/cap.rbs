@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A round end of a straight line. LÖVE ends a line square, and joins two in a
+    # point or a slant.
+    class Cap < Data
+      # The end round +middle+ of a line that heads +heading+, one pixel long.
+      def self.toward: (Way middle, Way heading) -> Cap
+
+      # The end round +middle+ of a line that heads by +slant+.
+      def self.new: (Way middle, Slant slant) -> instance
+
+      def initialize: (middle: Way, slant: Slant) -> void
+
+      # Where the line ends.
+      attr_reader middle: Way
+
+      # Which way it heads there.
+      attr_reader slant: Slant
+
+      # The points round it, across and down in turn, +ways+ being those round the
+      # end of a line that heads right.
+      def points: (Array[Way] ways) -> Array[Float]
+
+      private def corner: (Way way) -> Way
+    end
+  end
+end

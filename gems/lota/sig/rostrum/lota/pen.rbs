@@ -20,8 +20,8 @@ module Rostrum
       # Paints the shape that +marks+ mark.
       def paint: (marks marks) -> void
 
-      # Draws a line +width+ wide round the polygon of +corners+.
-      def outline: (Array[Way] corners, Float width) -> void
+      # How finely it draws curves, under the matrix so far.
+      def fineness: () -> Fineness
 
       # Yields the graphics, with no transforms, and puts all of their state
       # back.

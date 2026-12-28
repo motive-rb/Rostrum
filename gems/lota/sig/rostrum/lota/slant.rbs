@@ -8,6 +8,9 @@ module Rostrum
       # +matrix+'s.
       def self.of: (Rostrum::Matrix matrix) -> Slant
 
+      # A turn, which takes a pixel to the right to +way+, one pixel long.
+      def self.heading: (Way way) -> Slant
+
       # The two ways.
       def self.new: (Way right, Way down) -> instance
 

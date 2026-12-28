@@ -7,6 +7,11 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A line's corners are round, at any size that a matrix gives the picture. They came to a point.
+- A see-through line is as opaque where its sides meet or cross as it is anywhere else.
+
 ## [0.2.4] - 2026-12-28
 
 ### Fixed

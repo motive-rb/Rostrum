@@ -48,9 +48,35 @@ class CameraTest < Minitest::Test
   def test_a_shape_is_filled_black_unless_told = assert_equal [[:color=, [0.0, 0.0, 0.0, 1.0]], [:polygon, :fill, [0.0, 0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 2.0]]], draw(SQUARE)
 
   def test_a_line_is_drawn_round_the_shape_at_its_width
-    calls = draw(Styled.new(Look.new(fill: :none, stroke: RED, stroke_width: 7.0), SQUARE))
+    square = Rect.new(10.0, 10.0, 20.0, 20.0)
 
-    assert_equal [[:color=, [1.0, 0.0, 0.0, 1.0]], [:line_width=, 7.0], [:polygon, :line, [0.0, 0.0, 2.0, 0.0, 2.0, 2.0, 0.0, 2.0]]], calls
+    assert_equal [true, true, false, false], painted(line(square, 6.0), [7.1, 20.0], [12.9, 20.0], [6.9, 20.0], [13.1, 20.0])
+  end
+
+  # A corner at 10, 10, and points as far from it as a corner that came to a point
+  # would be, and as near as a round one is.
+  def test_a_lines_corners_are_round = assert_equal [false, true], painted(line(Rect.new(10.0, 10.0, 20.0, 20.0), 6.0), [7.5, 7.5], [8.0, 8.0])
+
+  # A dot around 0, 0 is as round at any size: the middles of its sides, which are
+  # nearest to its middle, are a tenth of a pixel inside the circle at most.
+  def test_a_lines_ends_are_as_round_at_any_size_that_a_matrix_gives_them
+    off = [1.0, 30.0, 2000.0].map do |size|
+      corners = polygons(Placed.new(Matrix.new(size, 0.0, 0.0, size, 0.0, 0.0), line(Path.new(commands: [[:move, 0.0, 0.0], *[[:line, 0.0, 0.0]] * 2]), 2.0))).last.each_slice(2)
+      size * (1.0 - corners.each_cons(2).map { |from, to| Math.hypot(*from.zip(to).map(&:sum)) / 2.0 }.min)
+    end
+
+    assert_operator off.max, :<=, 0.1
+  end
+
+  def test_a_corner_has_no_more_steps_than_1024_however_large = assert_equal 4 * 1025, polygons(Placed.new(Matrix.new(1e9, 0.0, 0.0, 1e9, 0.0, 0.0), line(SQUARE, 1.0))).last.size
+
+  # LÖVE's terms for marking where the line's sides are, however often, and then
+  # painting there once.
+  def test_a_see_through_line_is_painted_once_where_its_sides_overlap
+    calls = draw(line(Path.new(commands: [[:move, 0.0, 0.0], [:line, 9.0, 9.0], [:line, 9.0, 0.0], [:line, 0.0, 9.0], [:close]]), 2.0))
+    sides = calls.select { it.first == :polygon }.first(4)
+
+    assert_equal [[:push, :all], [:color_mask=, [false] * 4], [:stencil_state=, [:replace, :always, 1]], *sides, [:color_mask=, [true] * 4], [:stencil_state=, [:zero, :notequal, 0]], *sides, [:pop]], calls.drop(1)
   end
 
   # LÖVE's terms for counting the outlines round each point, one way up and the
@@ -179,7 +205,7 @@ class CameraTest < Minitest::Test
   def test_a_clip_keeps_the_cel_where_its_window_is_painted
     window = Styled.new(Look.new(fill: :none, stroke: RED, stroke_width: 7.0), SQUARE)
 
-    assert_equal [[1, :fill], [2, :line], [1, 2, { blend: WINDOW }], [0, 1, {}]], marks(in_look(SQUARE, effects: [Clip.new(window)]))
+    assert_equal [[1, :fill], [2, :fill], [1, 2, { blend: WINDOW }], [0, 1, {}]], marks(in_look(SQUARE, effects: [Clip.new(window)]))
   end
 
   def test_a_clip_holds_for_every_part_of_a_group_whatever_looks_they_have
@@ -279,6 +305,15 @@ class CameraTest < Minitest::Test
 
   # The points of each polygon that draws +picture+, or marks where to.
   private def polygons(picture) = draw(picture).select { it.first == :polygon }.map(&:last)
+
+  # Whether each of +points+ is in a polygon that draws +picture+, each of which
+  # goes round clockwise and has no dent.
+  private def painted(picture, *points)
+    shapes = polygons(picture).map { |shape| shape.each_slice(2).to_a.then { it.zip(it.rotate) } }
+    points.map { |x, y| shapes.any? { |sides| sides.all? { |(left, top), (right, bottom)| ((right - left) * (y - top)) >= ((bottom - top) * (x - left)) } } }
+  end
+
+  private def line(shape, width) = in_look(shape, fill: :none, stroke: RED, stroke_width: width)
 
   # The calls that draw +picture+ in a Lota of its own.
   private def asked(picture)

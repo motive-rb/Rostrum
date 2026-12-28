@@ -9,6 +9,9 @@ module Rostrum
       # To no other place.
       NOWHERE: Way
 
+      # One pixel to the right.
+      RIGHT: Way
+
       # The ways to points, given as the numbers of each in turn, how far right
       # and how far down.
       def self.each_of: (Array[Float] numbers) -> Array[Way]
@@ -40,7 +43,7 @@ module Rostrum
       # How far it goes.
       def length: () -> Float
 
-      # The same way for one pixel, or itself when it goes nowhere.
+      # The same way for one pixel, or one to the right when it goes nowhere.
       def unit: () -> Way
 
       # How far right as a share of +width+, and how far down of +height+.

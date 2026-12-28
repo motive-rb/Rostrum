@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The round end of a line that heads right: half a circle, in straight steps.
+    class Bow
+      # Half a circle of +radius+, in +steps+.
+      def initialize: (Float radius, Integer steps) -> void
+
+      # The ways from the circle's middle to where each step starts and ends,
+      # clockwise from its top.
+      def ways: () -> Array[Way]
+
+      private def way: (Float share) -> Way
+
+      @radius: Float
+
+      @steps: Integer
+    end
+  end
+end

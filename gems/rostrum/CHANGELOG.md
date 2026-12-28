@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-28
+
 ### Added
 
 - `Rostrum::Look` takes a `blend:`, by which the finished layer mixes with what lies under it. `:multiply` darkens, as shade and a paper's grain do, and `:add` brightens, as light does. It takes a release of your camera's gem that can blend: `rostrum-core_graphics` and `rostrum-lota` draw both, and `rostrum-asobi` draws `:multiply`. An earlier release raises `NoMethodError` at a picture with a blend.
@@ -67,7 +69,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.4...HEAD
+[0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.1

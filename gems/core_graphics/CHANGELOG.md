@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Fixed
+
+- Words without spacing keep their font's kerning, so pairs such as "AV" and "To" sit as close as the font sets them, and `Camera#width` answers that width. Words come out narrower wherever the font kerns, so check a layout that you measured with an earlier release.
+
 ## [0.2.3] - 2026-12-28
 
 ### Added

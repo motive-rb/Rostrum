@@ -97,6 +97,12 @@ class CameraTest < Minitest::Test
     assert_in_delta 0.75, @step.named(:CTLineCreateWithAttributedString).first.last.last.fetch(:KCTKernAttributeName)
   end
 
+  def test_words_without_spacing_keep_their_fonts_kerning
+    camera.width("AV", MENLO.with(family: "Helvetica"))
+
+    refute_includes @step.named(:CTLineCreateWithAttributedString).first.last.last, :KCTKernAttributeName
+  end
+
   def test_a_font_is_made_once_for_every_spacing
     draw(Group.new(pictures: [Words.new(text: "a", font: MENLO, x: 0.0, y: 0.0), Words.new(text: "b", font: MENLO.with(spacing: 2.0), x: 0.0, y: 0.0)]))
 

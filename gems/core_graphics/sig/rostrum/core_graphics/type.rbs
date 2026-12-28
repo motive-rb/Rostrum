@@ -11,8 +11,8 @@ module Rostrum
       # The Step module.
       attr_reader step: _Step
 
-      # A Core Text line of +words+, in their font, with their spacing after
-      # each letter, in the context's colors.
+      # A Core Text line of +words+, in their font, with the font's kerning,
+      # and their spacing after each letter, in the context's colors.
       def line: (Rostrum::Words words) -> Object
 
       # How wide +line+ is: the advance of its letters.
@@ -35,6 +35,8 @@ module Rostrum
       private def attributed: (Rostrum::Words words) -> Object
 
       private def attributes: (Rostrum::Font font) -> Hash[Object, Object]
+
+      private def spaced: (Float spacing) -> Hash[Object, Object]
 
       @step: _Step
 

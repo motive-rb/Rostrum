@@ -25,7 +25,11 @@ module Rostrum
 
       def middle(font, scale) = @fonts.middle(font, scale)
 
-      private def attributes(font) = { @step.const_get(:KCTFontAttributeName) => @fonts[font], @step.const_get(:KCTForegroundColorFromContextAttributeName) => true, @step.const_get(:KCTKernAttributeName) => font.spacing }
+      private def attributes(font) = { @step.const_get(:KCTFontAttributeName) => @fonts[font], @step.const_get(:KCTForegroundColorFromContextAttributeName) => true }.merge(spaced(font.spacing))
+
+      # Core Text kerns a line only while it has no kern attribute: one of 0
+      # turns the font's kerning off, and any other is added to it.
+      private def spaced(spacing) = spacing.zero? ? {} : { @step.const_get(:KCTKernAttributeName) => spacing }
     end
   end
 end

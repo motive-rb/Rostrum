@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # The images of the picture that a page draws, each a file beside the page, so
+    # that a reel stays short whatever they hold. It can be a Writer's images.
+    class Album
+      # An album for the page in the folder +page+.
+      def initialize: (String page) -> void
+
+      # +picture+ as asobi art, whose images are in the album. Those of the picture
+      # before it that it doesn't have go.
+      def art: (Rostrum::picture picture) -> untyped
+
+      # +image+ as asobi's, whose file is in the album.
+      def write: (Rostrum::Image image) -> untyped
+
+      # Raises ArgumentError for the first of +unread+, the addresses of the images
+      # that Chrome couldn't read, and does nothing when there are none.
+      def refuse: (Array[String] unread) -> void
+
+      # Where +image+ is and how large, in words.
+      def self.place: (Rostrum::Image image) -> String
+
+      private def drop: (Hash[String, Rostrum::Image] before) -> void
+
+      private def paths: (Array[String] names) -> Array[String]
+
+      @page: String
+
+      @images: Hash[String, Rostrum::Image]
+    end
+  end
+end

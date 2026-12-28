@@ -6,36 +6,37 @@
 require_relative "edits"
 
 module Asobi
-  # The paint.js in asobi 0.4.0 cuts by the outline of any window of one shape,
+  # The paint.js in asobi 0.5.1 cuts by the outline of any window of one shape,
   # where asobi's SVG shows as much as the window covers.
   Edits.add("paint.js", {
-    "x[1].k === DRAW && p.shapes[x[1].s][0] !== \"text\"" => "x[1].k === DRAW && outlined(p, x[1])",
+    "x[1].k === DRAW && !/text|image/.test(p.reel.shapes[x[1].s][0])" => "x[1].k === DRAW && outlined(p, x[1])",
     "function cut(p, w, L, a, b, c, d, e, f) {" => <<~'JS'.chomp,
       // Is what node n draws just what its shape's outline has inside it?
       function outlined(p, n) {
+        now(p, n);
         var look = p.looks[n.l];
-        return !/^(text|image)$/.test(p.shapes[n.s][0]) && look.s === null && /,1\)$/.test(look.f);
+        return !/^(text|image)$/.test(p.reel.shapes[n.s][0]) && look.s === null && /,1\)$/.test(look.f);
       }
 
       function cut(p, w, L, a, b, c, d, e, f) {
     JS
   })
 
-  # asobi 0.4.0 cuts a look's layer to the look's region, which it works out from
+  # asobi 0.5.1 cuts a look's layer to the look's region, which it works out from
   # a guess at how wide words are: 0.6 of their size for each letter, where a
   # bold W takes 0.94.
   Edits.add("paint.js", {
-    "box: o.region && corners(o.region), // a look" => "region: o.region && corners(o.region), // a look",
+    "room: o.region, // a look" => "region: o.region, // a look",
     "  else box = k === HOLE ? null : bounds(p, n.n);" => "  else box = k === HOLE ? null : n.region ? reach(p, n) : bounds(p, n.n);",
     "// Grows box by the corners of q under the matrix a ... f." => <<~JS.chomp,
       // How far look n draws: its region, and what is in it, whose words this file
       // guesses large, with how far each effect goes beyond that.
       function reach(p, n) {
-        var q = bounds(p, n.n), box = q && spread(n.region.slice(), q, 1, 0, 0, 1, 0, 0);
-        return box && n.fx.reduce((box, x) => {
-          var shadow = x[0] === "shadow", m = shadow ? 3 * x[3] : x[0] === "glow" || x[0] === "blur" ? 3 * x[1] : 0;
-          return spread(box, [box[0] - m, box[1] - m, box[2] + m, box[3] + m], 1, 0, 0, 1, shadow ? x[1] : 0, shadow ? x[2] : 0);
-        }, box);
+        var q = bounds(p, n.n), [x, y, w, h] = n.region.map(num);
+        return q && n.fx.reduce((box, x) => {
+          var shadow = x[0] === "shadow", m = shadow ? 3 * num(x[3]) : x[0] === "glow" || x[0] === "blur" ? 3 * num(x[1]) : 0;
+          return spread(box, [box[0] - m, box[1] - m, box[2] + m, box[3] + m], 1, 0, 0, 1, shadow ? num(x[1]) : 0, shadow ? num(x[2]) : 0);
+        }, spread([x, y, x + w, y + h], q, 1, 0, 0, 1, 0, 0));
       }
 
       // Grows box by the corners of q under the matrix a ... f.
@@ -43,7 +44,7 @@ module Asobi
   })
 
   # A canvas blurs a shadow as far one way as the other, and so did the paint.js
-  # in asobi 0.4.0 under any matrix.
+  # in asobi 0.5.1 under any matrix.
   Edits.add("paint.js", {
     "    if (color) { // a canvas shadow (shadowBlur" => "    if (color && shadow && sd > 0 && stretched(p, x, L, O, color, sd, a, b, c, d)) home(O);\n    else if (color) { // a canvas shadow (shadowBlur",
     "function clamp(v, m) {" => <<~JS.chomp,
@@ -65,7 +66,7 @@ module Asobi
         o.shadowColor = color; o.shadowBlur = 2 * sd; o.shadowOffsetX = off;
         o.setTransform(C / r, -S * r, S / r, C * r, -B.ox - off, -B.oy);
         o.drawImage(L.canvas, 0, 0, L.w, L.h, 0, 0, L.w, L.h);
-        O.ctx.setTransform(C * r, S * r, -S / r, C / r, clamp(a * x[1] + c * x[2], p.far), clamp(b * x[1] + d * x[2], p.far));
+        O.ctx.setTransform(C * r, S * r, -S / r, C / r, clamp(a * num(x[1]) + c * num(x[2]), p.far), clamp(b * num(x[1]) + d * num(x[2]), p.far));
         O.ctx.drawImage(B.canvas, 0, 0, B.w, B.h, B.ox, B.oy, B.w, B.h);
         release(p, B);
         return true;

@@ -9,8 +9,8 @@ module Rostrum
       # The sheet of +stage+ in a tab of +chrome+.
       def self.on: (Chrome chrome, Rostrum::Stage stage) -> Sheet
 
-      # The sheet of +paper+ in +tab+.
-      def self.new: (Paper paper, Tab tab) -> instance
+      # The sheet of +paper+ in +tab+, whose page finds its images in +album+.
+      def self.new: (Paper paper, Tab tab, Album album) -> instance
 
       # The stage, as asobi lays it out.
       attr_reader paper: Paper
@@ -18,15 +18,18 @@ module Rostrum
       # The tab.
       attr_reader tab: Tab
 
+      # The images of the picture that the tab draws.
+      attr_reader album: Album
+
       # Shoots each of +pictures+, and yields its frame before it asks for the
       # next. Raises Undrawable for one that asobi or its player can't draw.
       def shoot: (Enumerable[Rostrum::picture] pictures) { (Rostrum::Frame frame) -> void } -> void
 
       private def shot: (Rostrum::picture picture, Integer number) -> Rostrum::Frame
 
-      private def reel: (Rostrum::picture picture) -> Hash[String, untyped]
+      private def draw: (Rostrum::picture picture) -> void
 
-      private def taken: (Hash[String, untyped] reel) -> Rostrum::Frame
+      private def reel: (Rostrum::picture picture) -> Hash[String, untyped]
     end
 
     # A picture that asobi or its player can't draw, named by its frame.

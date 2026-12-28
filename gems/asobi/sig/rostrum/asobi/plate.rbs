@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # A PNG as one of asobi's image files, which asobi made no copy of and doesn't
+    # count: a picture can have more than the 16 images, and larger ones, that
+    # asobi lets a sketch have.
+    class Plate < ::Asobi::ImageFile
+      # The style of an image in its own colors, whatever is around it: Rostrum's
+      # images take no paint, and asobi paints and lines one that says nothing.
+      OWN: Hash[Symbol, String]
+
+      # The plate of the PNG file +png+, which has no address yet.
+      def self.of: (String png) -> Plate
+
+      # What names +png+ among the images of a page, as asobi names one: the first 12
+      # hexadecimal digits of its SHA-256.
+      def self.id: (String png) -> String
+
+      # How many pixels wide and tall +png+ says it is, or +nil+ for each when it
+      # ends before that.
+      def self.size: (String png) -> [Integer?, Integer?]
+
+      # The plate with the whole file as its address, so that the reel of a
+      # picture has it inside.
+      def inside: () -> Plate
+
+      # The plate as a file in +assets+ beside the page, in the folder +page+,
+      # which it writes unless it is there.
+      def beside: (String page) -> Plate
+
+      # An image of asobi's of it, +width+ by +height+ and centered on the origin.
+      def art: (Float width, Float height) -> untyped
+
+      # asobi's rule for the image files of one picture, but for plates.
+      module Exempt : _Counting
+        # Raises ArgumentError when those of +files+ that aren't plates are more, or
+        # larger, than asobi lets one picture have.
+        def check_together: (Array[::Asobi::ImageFile] files) -> void
+      end
+
+      # What counts the image files of one picture.
+      interface _Counting
+        # Raises ArgumentError when +files+ are too many or too large.
+        def check_together: (Array[::Asobi::ImageFile] files) -> void
+      end
+    end
+  end
+end

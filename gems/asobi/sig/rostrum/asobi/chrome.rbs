@@ -20,6 +20,9 @@ module Rostrum
       # Chrome's arguments, with the profile in +profile+.
       def self.arguments: (String profile) -> Array[String]
 
+      # The folder of its profile, where the page and its images are too.
+      attr_reader profile: String
+
       # Starts +command+ with its profile in +profile+.
       def initialize: (Array[String] command, String profile) -> void
 

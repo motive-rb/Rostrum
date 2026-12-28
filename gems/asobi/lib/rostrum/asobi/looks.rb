@@ -7,11 +7,16 @@ module Rostrum
   module Asobi
     module Looks
       FIELDS = { fill: Paints, stroke: Paints, stroke_width: Numbers, opacity: Numbers }.freeze
+      PLAIN = Rostrum::Look.new
 
       module_function def read(style)
         known!(unknown(style))
         Rostrum::Look.new(**translated(:read) { style[it] }, **layered(style))
       end
+
+      module_function def around(look, picture) = idle?(look, picture) ? picture : Rostrum::Styled.new(look, picture)
+
+      module_function def idle?(look, picture) = look == PLAIN || (picture.is_a?(Rostrum::Image) && !look.layer?)
 
       module_function def layered(style) = { effects: Effects.read(style[:effects]), **Blending.read(style[:blend]) }
 

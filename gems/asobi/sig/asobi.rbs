@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# The parts of the asobi gem, 0.4.0, that rostrum-asobi uses: asobi ships no
+# The parts of the asobi gem, 0.5.1, that rostrum-asobi uses: asobi ships no
 # signatures, so these say what this gem relies on.
 module Asobi
   # A circle of asobi's.
@@ -15,15 +15,9 @@ module Asobi
   # asobi's version.
   VERSION: String
 
-  # The transform that moves nothing.
-  IDENTITY: Affine
-
   # +number+ written short, as asobi writes numbers into SVG: no trailing
   # zeros, never "-0".
   def self.fmt: (Numeric number) -> String
-
-  # Shows a picture in asobi's live view.
-  def self.show: (untyped picture, **untyped) -> untyped
 
   # A picture with +style+ merged into it, inside its moves, as asobi's
   # words restyle one.
@@ -37,12 +31,6 @@ module Asobi
 
     # The picture moved.
     def move: (?left: Float, ?up: Float, ?right: Float, ?down: Float) -> untyped
-  end
-
-  # The kinds of asobi's pictures.
-  module Picture
-    # A Data class of a picture with +fields+.
-    def self.define: (*Symbol fields) { () -> void } -> untyped
   end
 
   # An affine transform of asobi's: six numbers, as Canvas 2D gives them.
@@ -64,6 +52,43 @@ module Asobi
   class Path < Data
     # A path of +commands+, filled by +fill_rule+.
     def self.new: (commands: Array[untyped], fill_rule: Symbol) -> instance
+  end
+
+  # An image file that a picture shows: a PNG, a JPEG, or an SVG.
+  class ImageFile < Data
+    # The file at +path+, whose bytes are +data+ and whose id is +id+, found by a
+    # page at +src+, or served by the live view without one.
+    def self.new: (path: String, id: String, kind: Symbol, width: Integer?, height: Integer?, turn: Integer, data: String, ?src: String?) -> instance
+
+    # What names it: 12 hexadecimal digits.
+    attr_reader id: String
+
+    # Its kind: <tt>:png</tt>, <tt>:jpg</tt>, or <tt>:svg</tt>.
+    attr_reader kind: Symbol
+
+    # Its bytes.
+    attr_reader data: String
+
+    # Where a page finds it, or +nil+ when the live view serves it.
+    attr_reader src: String?
+
+    # Its name, without its folder.
+    def name: () -> String
+
+    # Its bytes as a data URI.
+    def data_uri: () -> String
+  end
+
+  # An image of asobi's, centered on the origin.
+  class Image < Data
+    # The image in +file+, +w+ by +h+.
+    def self.new: (ImageFile file, Float w, Float h) -> instance
+  end
+
+  # asobi's styles.
+  module Style
+    # The fill of an image in its own colors.
+    OWN: String
   end
 
   # Words of asobi's, centered on the origin.
@@ -99,25 +124,6 @@ module Asobi
     attr_reader style: Hash[Symbol, untyped]
   end
 
-  # The box a picture takes up.
-  class Box < Data
-    # The box of a rectangle +width+ by +height+, centered on the origin,
-    # under +matrix+.
-    def self.of_rect: (Float width, Float height, Affine matrix) -> Box
-
-    # The left side.
-    attr_reader x0: Float
-
-    # The top.
-    attr_reader y0: Float
-
-    # How wide it is.
-    def width: () -> Float
-
-    # How tall it is.
-    def height: () -> Float
-  end
-
   # Checks of the values asobi's words are given.
   module Check
     # +value+ as a Float; raises TypeError with a teaching message for one
@@ -136,19 +142,8 @@ module Asobi
 
   # asobi's words for shapes, which a sketch calls.
   module Shapes
-    # +value+ as a length a shape word takes; raises with a teaching message
-    # for one that isn't.
-    def self.size: (untyped value, Symbol word, Symbol name, String example) -> Float
-
     # Words in a font.
     def text: (?String string, **untyped options) -> untyped
-  end
-
-  # Answers that asobi works out once and recalls.
-  module Memo
-    # Recalls each picture's box.
-    module Boxes
-    end
   end
 
   # A picture as drawing instructions, with asobi's rules applied.
@@ -156,15 +151,12 @@ module Asobi
     # The font of text without one.
     FONT: String
 
+    # The paints around a whole picture.
+    DEFAULTS: Hash[Symbol, untyped]
+
     # Hands +node+ to +painter+.
     def self.draw: (untyped node, untyped painter) -> untyped
 
-    # The drawing instructions as plain data.
-    def self.data: (untyped node) -> untyped
-
-    # The painter that writes the instructions as plain data.
-    module Recorder
-    end
   end
 
   # The SVG renderer.
@@ -187,21 +179,6 @@ module Asobi
     # A CSS color as [red, green, blue, alpha], or +nil+ for "none".
     def self.rgba: (String css) -> [Integer, Integer, Integer, Float | Integer]?
 
-    # The painter that builds a Canvas reel.
-    class Builder
-      # +number+ as the reel writes it.
-      def num: (Numeric number) -> Numeric
-
-      # A node of the scene that draws +shape+.
-      def draw: (Array[untyped] shape) -> Array[untyped]
-
-      # A node of the scene that draws nothing.
-      def nothing: () -> Array[untyped]
-
-      private def fade: (Array[untyped] node, Float alpha) -> Array[untyped]?
-
-      @shapes: Array[Array[untyped]]
-    end
   end
 
   # The pages asobi saves and serves.

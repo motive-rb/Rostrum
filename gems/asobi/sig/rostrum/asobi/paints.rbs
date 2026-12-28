@@ -8,9 +8,12 @@ module Rostrum
       # No paint at all.
       NONE: :none
 
-      # +css+ as a paint, or +nil+ for +nil+; raises Unsupported for a
-      # gradient.
+      # +css+ as a paint, or +nil+ for +nil+ and for an image's own colors; raises
+      # Unsupported for a gradient.
       def self?.read: (untyped css) -> Rostrum::paint?
+
+      # Whether +css+ is no paint: +nil+, or an image's own colors.
+      def self?.own?: (untyped css) -> bool
 
       # The paint of a CSS color.
       def self?.color: (String css) -> Rostrum::paint

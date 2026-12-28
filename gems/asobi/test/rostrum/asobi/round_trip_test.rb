@@ -6,7 +6,8 @@
 require "test_helper"
 
 # A picture asobi's words make, read into Rostrum's pictures and written
-# back, draws the same Canvas reel, to the byte.
+# back, makes the same Canvas reel, to the byte. A picture's images are inside the
+# reel that a page has, however asobi found them.
 class RoundTripTest < Minitest::Test
   Reader = Rostrum::Asobi::Reader
   Writer = Rostrum::Asobi::Writer
@@ -18,6 +19,7 @@ class RoundTripTest < Minitest::Test
     "a path, outlined" => -> { Asobi::Path.build { it.move(0, 0).line(10, 0).curve(10, 5, 5, 10, 0, 10).close }.outlined(:red, width: 7) },
     "words with a weight and a spacing" => -> { text("Ship it", font: "Avenir Next", size: 84, weight: 600, spacing: 0.75).colored("#f4efe4") },
     "words outlined under the same words" => -> { [text("Uh-oh!", size: 200).outlined("#12100d", width: 16), text("Uh-oh!", size: 200)].to_art.scale(1.6).rotate(-9) },
+    "an image" => -> { image(Red::PATH) },
     "an image, clipped" => -> { image(Red::PATH, width: 40).clipped_by(rect(width: 30, height: 20)) },
     "a glow" => -> { text(">", font: "Menlo").shadowed(down: 0, blur: 5.6, color: :red, opacity: 1) },
     "a group faded as one" => -> { [rect, rect.move(right: 5)].to_art.opacity(0.25) },
@@ -33,9 +35,11 @@ class RoundTripTest < Minitest::Test
     define_method(:"test_#{name.tr(' ,', '__')}_draws_the_same_reel") do
       art = instance_exec(&picture)
 
-      assert_equal Asobi::Reel.of(art), Asobi::Reel.of(RoundTripTest.again(art))
+      assert_equal reel(art), reel(RoundTripTest.again(art))
     end
   end
+
+  private def reel(art) = Asobi::Reel.of(art).then { |reel| reel.merge("images" => reel.fetch("images", []).map { Asobi::Reel.embedded(it) }) }
 
   def test_a_rostrum_rectangle_away_from_the_origin_is_moved_there
     art = Writer.art(Rostrum::Rect.new(0.0, 0.0, 1920.0, 1080.0))

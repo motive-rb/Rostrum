@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Asobi
+    # asobi's image files as Rostrum's pictures, in the paints around them. asobi
+    # draws an image in its own colors, or as its shape in the fill around it, and
+    # a line around it goes along its edges.
+    class Photos < Data
+      # The photos inside +fill+ and +stroke+, in asobi's words, a black fill and no
+      # line unless given.
+      def self.new: (?fill: untyped, ?stroke: untyped) -> instance
+
+      def initialize: (?fill: untyped, ?stroke: untyped) -> void
+
+      # The fill around.
+      attr_reader fill: untyped
+
+      # The line around.
+      attr_reader stroke: untyped
+
+      # The photos inside +style+ too.
+      def inside: (Hash[Symbol, untyped] style) -> Photos
+
+      # The picture of +file+, +width+ by +height+ around the origin, in these
+      # paints (Photo). Raises Unsupported for a file that isn't a PNG.
+      def read: (::Asobi::ImageFile file, Float width, Float height) -> Rostrum::picture
+
+      private def own?: () -> bool
+
+      private def lined?: () -> bool
+    end
+
+    # One of asobi's images as Rostrum's pictures have it.
+    class Photo < Data
+      # +image+, in its own colors when +own+ is true, and with a line along its
+      # edges when +lined+ is.
+      def self.new: (Rostrum::Image image, bool own, bool lined) -> instance
+
+      # The image.
+      attr_reader image: Rostrum::Image
+
+      # Whether it is in its own colors.
+      attr_reader own: bool
+
+      # Whether a line goes along its edges.
+      attr_reader lined: bool
+
+      # The image, or its shape, which takes the fill around it, and its edges,
+      # which take the line around them.
+      def picture: () -> Rostrum::picture
+
+      private def shown: () -> Rostrum::picture
+
+      private def shape: () -> Rostrum::Styled
+
+      private def edges: () -> Rostrum::Styled
+
+      private def frame: () -> Rostrum::Rect
+    end
+  end
+end

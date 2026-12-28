@@ -10,3 +10,4 @@ dependencies:
   - name: json
   - name: tmpdir
   - name: fileutils
+  - name: digest

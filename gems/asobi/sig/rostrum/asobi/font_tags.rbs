@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT-0
 
 module Asobi
-  # A text's weight and spacing, for asobi 0.4.0, which has neither: tags in
+  # A text's weight and spacing, for asobi 0.5.1, which has neither: tags in
   # the list of the text's font names, which a browser skips as fonts it
   # can't find, and which the player and the SVG writer read.
   module FontTags

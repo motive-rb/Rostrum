@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: MIT-0
 
 module Asobi
-  # Edits to the scripts of asobi 0.4.0's player, which this gem's patches
-  # make so that the player draws images, weights, and spacing.
+  # Edits to the scripts of asobi 0.5.1's player, by their text, which make it
+  # draw weights, spacing, and looks as Rostrum has them. Of a later release, a
+  # script whose text differs at an edit raises Moved wherever asobi or a camera
+  # puts it on a page.
   module Edits
     # The edits to each script, by its file's name: each passage to replace,
     # and what replaces it.
@@ -40,7 +42,7 @@ module Asobi
       def replaced: (String old, String new) -> Script
     end
 
-    # A passage to edit that isn't where asobi 0.4.0 has it, as in another
+    # A passage to edit that isn't where asobi 0.5.1 has it, as in another
     # version of asobi.
     class Moved < RuntimeError
       # The error for the passage +old+ of the script +name+.

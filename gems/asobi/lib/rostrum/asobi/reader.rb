@@ -5,10 +5,10 @@
 
 module Rostrum
   module Asobi
-    class Reader < Data.define(:rects, :paths, :texts, :images)
+    class Reader < Data.define(:rects, :paths, :texts, :photos)
       def self.picture(art) = new.picture(art)
 
-      def initialize(rects: Rects, paths: Paths, texts: Texts, images: Images) = super
+      def initialize(rects: Rects, paths: Paths, texts: Texts, photos: Photos.new) = super
 
       def picture(art) = ::Asobi::Drawing.draw(art, self)
 
@@ -18,15 +18,15 @@ module Rostrum
 
       def text(*painted) = texts.read(::Asobi::FontTags::Words.new(*painted))
 
-      def image(node) = images.read(node)
+      def image(...) = photos.read(...)
 
       def nothing = together([])
 
       def transformed(affine, part) = Rostrum::Placed.new(Matrices.read(affine), picture(part))
 
-      def styled(style, part) = Rostrum::Styled.new(Looks.read(style), picture(part))
+      def styled(style, part) = Looks.around(Looks.read(style), inside(style).picture(part))
 
-      def group(style, parts) = together(parts, look: Looks.read(style))
+      def group(style, parts) = inside(style).together(parts, look: Looks.read(style))
 
       def together(parts, **look) = Rostrum::Group.new(pictures: parts.map { picture(it) }, **look)
 
@@ -35,6 +35,8 @@ module Rostrum
       def ellipse(*) = raise(Unsupported, "an ellipse")
 
       def reacting(*) = raise(Unsupported, "a part that reacts")
+
+      private def inside(style) = with(photos: photos.inside(style))
     end
 
     class Unsupported < ArgumentError

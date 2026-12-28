@@ -20,8 +20,6 @@ class ReaderTest < Minitest::Test
 
   def test_a_shape_asobi_centers_lies_around_the_origin = assert_equal Rect.new(-15.0, -10.0, 30.0, 20.0), Reader.picture(rect)
 
-  def test_an_image_keeps_its_png_and_where_it_lies = assert_equal [Red::PNG, -2.0, -1.0, 4.0, 2.0], Reader.picture(image(Red::PATH)).to_h.values
-
   def test_a_look_keeps_its_colors_line_and_opacity
     look = Reader.picture(rect.outlined("#ff5f52", width: 7).opacity(0.5)).look
 
@@ -55,7 +53,7 @@ class ReaderTest < Minitest::Test
 
   def test_a_look_keeps_its_multiply = assert_equal Look.new(blend: :multiply), Reader.picture(rect.blended(:multiply)).look
 
-  def test_a_look_blended_as_usual_has_no_blend = assert_equal Look.new, Reader.picture(rect.blended(:normal)).look
+  def test_a_look_that_changes_nothing_is_left_out = assert_equal Reader.picture(rect), Reader.picture(rect.blended(:normal))
 
   def test_words_lined_up_by_an_edge_are_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.picture([text("ruby"), text("gem")].to_art.in_column(align: :left)) }
 end

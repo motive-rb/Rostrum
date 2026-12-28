@@ -12,7 +12,7 @@ module Rostrum
 
       module_function def entries(look) = look.to_h.slice(:blend).compact.map { |kind, blend| [kind, name(blend)] }
 
-      module_function def name(blend) = NAMES.fetch(blend) { raise ArgumentError, "asobi 0.4.0 can't draw the blend #{blend.inspect}, only :multiply" }
+      module_function def name(blend) = NAMES.fetch(blend) { raise ArgumentError, "asobi can't draw the blend #{blend.inspect}, only :multiply" }
     end
   end
 end

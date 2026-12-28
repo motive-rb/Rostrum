@@ -17,6 +17,8 @@ module Rostrum
 
       def self.arguments(profile) = [*SWITCHES, "--user-data-dir=#{profile}", "about:blank"]
 
+      attr_reader :profile
+
       def initialize(command, profile)
         @profile = profile
         @pipes = Pipes.open

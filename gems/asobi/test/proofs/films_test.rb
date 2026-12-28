@@ -28,7 +28,26 @@ class FilmsTest < Minitest::Test
 
   def self.digest(picture, background)
     art = Rostrum::Asobi::Writer.art(picture).move(left: 960, up: 540)
-    Digest::SHA256.hexdigest(JSON.generate(Asobi::Reel.of(art, on: background, paper: [1920, 1080], controls: false), max_nesting: false))
+    Digest::SHA256.hexdigest(JSON.generate(Recorded.new(Asobi::Reel.of(art, on: background, paper: [1920, 1080], controls: false)).reel, max_nesting: false))
+  end
+
+  # A reel as the films recorded it, with asobi 0.4.0. An image was whole in its
+  # shape then, by its box, and had the look around it, which is a black fill in
+  # the films. asobi 0.5 has a table of images and a look for their own colors.
+  class Recorded < Data.define(:now)
+    OWN = { "own" => true }.freeze
+
+    def reel = now.key?("images") ? now.except("images").merge("looks" => looks - [OWN], "shapes" => now["shapes"].map { shape(*it) }, "scene" => node(now["scene"])) : now
+
+    private def looks = now["looks"]
+
+    private def shape(kind, *numbers) = (kind == "image") ? image(*numbers) : [kind, *numbers]
+
+    private def image(number, width, height) = ["image", -width / 2, -height / 2, width, height, now["images"][number]["src"]]
+
+    private def node(node) = (node.first == "draw") ? [*node.first(2), look(node.last)] : node.map { it.is_a?(Array) ? node(it) : it }
+
+    private def look(number) = (looks - [OWN]).index((looks[number] == OWN) ? { "fill" => now["colors"].index([0, 0, 0, 1]) } : looks[number])
   end
 
   RECORDED.each do |name, film|

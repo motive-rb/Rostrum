@@ -9,9 +9,10 @@ module Rostrum
       # the page in the file +page+.
       def initialize: (Chrome chrome, String page, Integer width, Integer height) -> void
 
-      # Draws +reel+, a Canvas reel of a still picture. Raises ArgumentError when
-      # the page can't, as when an image isn't one that Chrome reads.
-      def draw: (Hash[String, untyped] reel) -> void
+      # Draws +reel+, a Canvas reel of a still picture, and answers the addresses of
+      # the images that Chrome couldn't read, which it leaves out. Raises
+      # ArgumentError when the page can't draw the reel.
+      def draw: (Hash[String, untyped] reel) -> Array[String]
 
       # What the page measured of the words of +reel+: their width, ascent,
       # descent, and cap height.

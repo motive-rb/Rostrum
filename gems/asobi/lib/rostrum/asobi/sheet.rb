@@ -5,19 +5,19 @@
 
 module Rostrum
   module Asobi
-    class Sheet < Data.define(:paper, :tab)
-      def self.on(chrome, stage) = new(Paper.new(stage), chrome.tab(stage.width, stage.height))
+    class Sheet < Data.define(:paper, :tab, :album)
+      def self.on(chrome, stage) = new(Paper.new(stage), chrome.tab(stage.width, stage.height), Album.new(chrome.profile))
 
       def shoot(pictures) = pictures.each_with_index { |picture, number| yield shot(picture, number) }
 
-      private def shot(picture, number) = Undrawable.in_frame(number) { taken(reel(picture)) }
-
-      private def reel(picture) = paper.reel(Writer.art(picture))
-
-      private def taken(reel)
-        tab.draw(reel)
+      private def shot(picture, number)
+        Undrawable.in_frame(number) { draw(picture) }
         paper.frame(tab.screenshot)
       end
+
+      private def draw(picture) = album.refuse(tab.draw(reel(picture)))
+
+      private def reel(picture) = paper.reel(album.art(picture))
     end
 
     class Undrawable < ArgumentError

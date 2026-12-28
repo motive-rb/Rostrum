@@ -12,8 +12,10 @@ Gem::Specification.new do |spec|
   spec.licenses = ["AGPL-3.0-or-later", "MIT-0"]
   spec.required_ruby_version = ">= 4.0"
   spec.files = Dir["lib/**/*.rb", "sig/**/*.rbs", "README.md", "CHANGELOG.md", "LICENSE*.txt"]
-  # The patches edit asobi 0.4.0's player scripts by their text.
-  spec.add_dependency "asobi", "= 0.4.0"
+  # This gem edits the scripts of asobi 0.5.1's player by their text, and reads
+  # and writes its pictures by classes that its next minor release may change.
+  # Where a later 0.5 differs at an edit, Asobi::Edits raises an error.
+  spec.add_dependency "asobi", "~> 0.5.1"
   spec.add_dependency "rostrum", "~> 0.1"
   spec.metadata["rubygems_mfa_required"] = "true"
 end

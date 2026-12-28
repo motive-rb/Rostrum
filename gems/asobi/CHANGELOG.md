@@ -7,6 +7,21 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Asobi::Reader` reads an image that asobi paints in a color, as its shape in that color, and one with a line around it.
+
+### Changed
+
+- **Breaking:** The gem takes asobi 0.5.1 or a later 0.5, where it took 0.4.0 alone. With a release whose player it doesn't know, the camera and the pages raise `Asobi::Edits::Moved`, which says so.
+- **Breaking:** `image` in a sketch is asobi's own, where it was this gem's. It draws a picture 100 long unless told otherwise, so give the width or the height that you want. It takes a JPEG or an SVG too, which `Reader` refuses, since Rostrum's images are PNG files.
+- An image drawn smaller than it is is smoother.
+- `Rostrum::Asobi::Reader` leaves out a style that changes nothing, such as `blended(:normal)`.
+
+### Fixed
+
+- One picture can have images of more than 15 MB together.
+
 ## [0.2.2] - 2026-12-28
 
 ### Changed

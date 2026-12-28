@@ -5,23 +5,19 @@ module Rostrum
   module Asobi
     # Images.
     module Images
-      # How asobi carries a PNG.
-      DATA: String
-
-      # +node+, an image of the patch's, as Rostrum's.
-      def self?.read: (::Asobi::Image node) -> Rostrum::Image
-
-      # +image+ as asobi's, which are centered on the origin, moved to its middle.
+      # +image+ as asobi's, which are centered on the origin, moved to its middle,
+      # with its PNG inside.
       def self?.write: (Rostrum::Image image) -> untyped
 
-      # +image+'s picture, centered on the origin.
-      def self?.picture: (Rostrum::Image image) -> ::Asobi::Image
+      # +image+ as asobi's, whose file is +plate+.
+      def self?.shown: (Rostrum::Image image, Plate plate) -> untyped
 
-      # The PNG in a data URI.
-      def self?.png: (String uri) -> String
+      # The image of +file+, +width+ by +height+ around the origin. Raises
+      # Unsupported for a file that isn't a PNG, such as a JPEG.
+      def self?.read: (::Asobi::ImageFile file, Float width, Float height) -> Rostrum::Image
 
-      # The data URI of a PNG.
-      def self?.uri: (String png) -> String
+      # The bytes of +file+. Raises Unsupported unless it is a PNG.
+      def self?.png: (::Asobi::ImageFile file) -> String
     end
   end
 end

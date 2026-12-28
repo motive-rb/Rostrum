@@ -62,7 +62,7 @@ module Rostrum
       def group: (Rostrum::Group group) -> untyped
 
       # A styled picture or a group whose look has a blend. Raises ArgumentError
-      # for <tt>:add</tt>, which asobi 0.4.0 lacks.
+      # for <tt>:add</tt>, which asobi lacks.
       def blended: (Rostrum::Styled | Rostrum::Group arrangement) -> untyped
     end
   end

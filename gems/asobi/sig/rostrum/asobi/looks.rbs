@@ -8,6 +8,16 @@ module Rostrum
       # How each of a look's paints, and its opacity, is translated.
       FIELDS: Hash[Symbol, untyped]
 
+      # The look that changes nothing.
+      PLAIN: Rostrum::Look
+
+      # +picture+ in +look+, or alone when the look changes nothing about it.
+      def self?.around: (Rostrum::Look look, Rostrum::picture picture) -> Rostrum::picture
+
+      # Whether +look+ changes nothing about +picture+, as a paint doesn't about an
+      # image.
+      def self?.idle?: (Rostrum::Look look, Rostrum::picture picture) -> bool
+
       # +style+ as a look; raises Unsupported for a part Rostrum can't hold.
       def self?.read: (Hash[Symbol, untyped] style) -> Rostrum::Look
 

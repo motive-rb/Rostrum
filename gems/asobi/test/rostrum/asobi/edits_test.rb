@@ -12,7 +12,7 @@ class AsobiEditsTest < Minitest::Test
   def test_an_edit_whose_place_moved_is_refused
     error = assert_raises(Asobi::Edits::Moved) { Asobi::Edits::Script.new("x.js", "a; a;").edit("a", "b") }
 
-    assert_equal "rostrum-asobi needs asobi 0.4.0: x.js in #{Asobi::VERSION} differs at a", error.message
+    assert_equal "rostrum-asobi draws with asobi 0.5.1's player, and can't with that of asobi #{Asobi::VERSION}, whose x.js differs at a", error.message
   end
 
   def test_a_script_nobody_edits_is_as_asobi_wrote_it = assert_equal File.read(Asobi::Live::WEB_FILES.fetch("/web/flat.js").first), Asobi::Reel.inline_js(Asobi::Live::WEB_FILES.fetch("/web/flat.js").first)
@@ -20,7 +20,7 @@ class AsobiEditsTest < Minitest::Test
   def test_the_live_view_serves_the_edited_player
     body = serve("/web/paint.js")
 
-    assert_includes body, "function loadImages(shapes)"
+    assert_includes body, "function outlined(p, n)"
     assert_includes body, "200 OK"
   end
 

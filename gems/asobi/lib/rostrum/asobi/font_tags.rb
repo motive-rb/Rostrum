@@ -37,7 +37,7 @@ module Asobi
       p.families = reel.fonts.map((names) => names.filter((n) => !WEIGHT.test(n)).map(
     JS
     "t.ctx.font = sh[2] * k + \"px \"" => "t.ctx.font = p.weights[sh[3]] + sh[2] * k + \"px \"",
-    ": \"center\", sh[2] + \"px \"" => ": \"center\", p.weights[sh[3]] + sh[2] + \"px \"",
+    "t.align, sh[2] + \"px \"" => "t.align, p.weights[sh[3]] + sh[2] + \"px \"",
   })
 
   Edits.add("paint.js", {

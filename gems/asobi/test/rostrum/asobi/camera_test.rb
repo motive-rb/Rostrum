@@ -60,6 +60,13 @@ class CameraTest < Minitest::Test
     assert_equal "Frame 0, counting from 0, can't be drawn: EncodingError: The source image cannot be decoded.", error.message
   end
 
+  def test_an_image_that_chrome_cant_read_is_named_by_its_place_and_frame = in_folder do |folder|
+    photo = Image.new(png: "unreadable", x: 1.0, y: 0.5, width: 2.0, height: 1.0)
+    error = assert_raises(ArgumentError) { camera(folder).shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0), photo]) { nil } }
+
+    assert_equal "Frame 1, counting from 0, can't be drawn: Chrome can't read the image at 1.0, 0.5, 2.0 wide and 1.0 tall", error.message
+  end
+
   def test_an_error_of_whoever_takes_the_frames_is_left_alone = in_folder do |folder|
     error = assert_raises(ArgumentError) { camera(folder).shoot(STAGE, [Rect.new(0.0, 0.0, 1.0, 1.0)]) { raise ArgumentError, "no room" } }
 
@@ -89,14 +96,4 @@ class PaperTest < Minitest::Test
   def test_a_picture_that_draws_nothing_leaves_the_stage = assert_equal [[18, 16, 13, 1], ["group", []]], reel(Group.new(pictures: [])).values_at("background", "scene")
 
   private def reel(picture) = PAPER.reel(Rostrum::Asobi::Writer.art(picture))
-end
-
-class PageTest < Minitest::Test
-  PAGE = Rostrum::Asobi::Page.html
-
-  def test_the_page_brings_asobis_check_and_painter = %w[AsobiCheck AsobiPaint].each { assert_match(/\.#{it} = /, PAGE) }
-
-  def test_the_page_can_draw_and_measure = %w[draw measure].each { assert_match(/function #{it}\(reel\)/, PAGE) }
-
-  def test_the_page_is_kept_in_the_folder_its_given = Dir.mktmpdir("rostrum-asobi-") { assert_equal PAGE, File.read(Rostrum::Asobi::Page.kept_in(it)) }
 end

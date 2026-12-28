@@ -16,11 +16,11 @@ module Rostrum
       # that Rostrum can't hold.
       def self.picture: (untyped art) -> Rostrum::picture
 
-      # A reader whose rectangles, paths, words, and images each go to a
-      # translation, those of this gem unless given.
-      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> instance
+      # A reader whose rectangles, paths, and words each go to a translation, those
+      # of this gem unless given, and its images to +photos+.
+      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?photos: Photos) -> instance
 
-      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> void
+      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?photos: Photos) -> void
 
       # What reads its rectangles.
       attr_reader rects: _Translation
@@ -31,8 +31,8 @@ module Rostrum
       # What reads its words.
       attr_reader texts: _Translation
 
-      # What reads its images.
-      attr_reader images: _Translation
+      # What reads its images, in the paints around them.
+      attr_reader photos: Photos
 
       # +art+ as a Rostrum picture. Raises Unsupported for a part that Rostrum can't
       # hold.
@@ -47,8 +47,8 @@ module Rostrum
       # Words, from the string, size, font, origin, and point asobi gives.
       def text: (*untyped painted) -> Rostrum::Words
 
-      # An image.
-      def image: (::Asobi::Image node) -> Rostrum::Image
+      # An image, from its file, its width, and its height.
+      def image: (::Asobi::ImageFile file, Float width, Float height) -> Rostrum::picture
 
       # Nothing: an empty group.
       def nothing: () -> Rostrum::Group
@@ -56,8 +56,8 @@ module Rostrum
       # +part+ under +affine+.
       def transformed: (::Asobi::Affine affine, untyped part) -> Rostrum::Placed
 
-      # +part+ in +style+.
-      def styled: (Hash[Symbol, untyped] style, untyped part) -> Rostrum::Styled
+      # +part+ in +style+, or alone when the style changes nothing about it.
+      def styled: (Hash[Symbol, untyped] style, untyped part) -> Rostrum::picture
 
       # +parts+ in +style+.
       def group: (Hash[Symbol, untyped] style, Array[untyped] parts) -> Rostrum::Group
@@ -73,6 +73,8 @@ module Rostrum
 
       # Refuses a part that reacts.
       def reacting: (*untyped) -> bot
+
+      private def inside: (Hash[Symbol, untyped] style) -> Reader
     end
 
     # Something asobi drew that Rostrum's pictures can't hold, such as a

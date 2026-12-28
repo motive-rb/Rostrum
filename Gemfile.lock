@@ -26,7 +26,7 @@ PATH
   remote: gems/asobi
   specs:
     rostrum-asobi (0.2.2)
-      asobi (= 0.4.0)
+      asobi (~> 0.5.1)
       rostrum (~> 0.1)
 
 PATH
@@ -58,7 +58,7 @@ GEM
   specs:
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    asobi (0.4.0)
+    asobi (0.5.1)
     ast (2.4.3)
     axiom-types (0.1.1)
       descendants_tracker (~> 0.0.4)
@@ -266,7 +266,7 @@ DEPENDENCIES
 
 CHECKSUMS
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
-  asobi (0.4.0) sha256=bbc4403dd544761b812791e32909d2b6e3b42e65bd4da510b859b67b4de1a32b
+  asobi (0.5.1) sha256=33b8b1c020673ebc7bb5dab3c430268cb02c7e6bb2d127c3dfa012c822388397
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   axiom-types (0.1.1) sha256=c1ff113f3de516fa195b2db7e0a9a95fd1b08475a502ff660d04507a09980383
   bigdecimal (4.1.4) sha256=786b23cdc1f7d300c68400d618781cf8c812a5eceb657e7792774569a8cae593

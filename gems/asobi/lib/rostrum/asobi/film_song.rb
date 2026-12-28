@@ -11,7 +11,7 @@ module Asobi
     "var SONG = fields(\"id:I src:Y volume:?a\");" => "var SONG = fields(\"id:I src:Y volume:?a film:?=\");",
   })
 
-  # asobi 0.4.0 plays a page's song round and round from the first click, on its
+  # asobi 0.5.1 plays a page's song round and round from the first click, on its
   # own clock, while a clicked picture plays on the page's. A film's score plays
   # once, a click restarts it with the picture, and the picture keeps to it.
   Edits.add("player.js", {
@@ -41,8 +41,7 @@ module Asobi
       function songStop(e) {
     JS
     "(v = Math.max(0, c - s)) > d.length" => "(v = Math.max(0, d.turn === \"click\" ? scoreSeconds(sound.songs, token, c - s) : c - s)) > d.length",
-    "else playFrom[pic ? id : id + \"|\" + list[i].k] = c; // a new click restarts it" =>
-      "else playFrom[pic ? id : id + \"|\" + list[i].k] = c, restartScores(token); // a new click restarts it, and a film's score",
+    "else playFrom[k] = c; // a new click restarts it" => "else playFrom[k] = c, restartScores(token); // a new click restarts it, and a film's score",
     "fxBus: fxBus, bandDb:" => "fxBus: fxBus, scoreSeconds: scoreSeconds, bandDb:",
   })
 end

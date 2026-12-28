@@ -6,20 +6,13 @@
 module Rostrum
   module Asobi
     module Images
-      DATA = "data:image/png;base64,"
+      module_function def write(image) = shown(image, Plate.of(image.png).inside)
 
-      module_function def read(node)
-        left, top, width, height = node.frame
-        Rostrum::Image.new(png: png(node.src), x: left, y: top, width:, height:)
-      end
+      module_function def shown(image, plate) = Matrices.moved(image.middle, plate.art(image.width, image.height))
 
-      module_function def write(image) = Matrices.moved(image.middle, picture(image))
+      module_function def read(file, width, height) = Rostrum::Image.new(png: png(file), x: width / -2.0, y: height / -2.0, width:, height:)
 
-      module_function def picture(image) = ::Asobi::Image.new(uri(image.png), image.width, image.height)
-
-      module_function def png(uri) = uri.delete_prefix(DATA).unpack1("m0").to_s
-
-      module_function def uri(png) = "#{DATA}#{[png].pack('m0')}"
+      module_function def png(file) = (file.kind == :png) ? file.data : raise(Unsupported, "#{file.name}, which isn't a PNG file")
     end
   end
 end

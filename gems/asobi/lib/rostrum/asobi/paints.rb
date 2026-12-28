@@ -6,7 +6,9 @@
 module Rostrum
   module Asobi
     module Paints
-      module_function def read(css) = css && (css.is_a?(String) ? color(css) : raise(Unsupported, "a gradient"))
+      module_function def read(css) = own?(css) ? nil : (css.is_a?(String) ? color(css) : raise(Unsupported, "a gradient"))
+
+      module_function def own?(css) = [nil, ::Asobi::Style::OWN].include?(css)
 
       NONE = :none
 

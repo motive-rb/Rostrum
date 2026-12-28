@@ -27,7 +27,7 @@ class ScreeningTest < Minitest::Test
 
   def test_a_click_anywhere_on_the_stage_starts_the_film = assert_equal [-2, -1, 4, 2], saved.fetch("scene").dig(2, 4)
 
-  def test_a_saved_page_holds_a_frame_for_each_of_the_films = assert_equal FILM.count, saved.dig("frames", 0).size
+  def test_a_saved_page_holds_a_frame_for_each_of_the_films = assert_equal FILM.count, saved.dig("frames", 0, "n")
 
   def test_a_saved_page_is_the_stage_in_its_color = assert_equal [[-2, -1, 4, 2], [18, 16, 13, 1]], saved.values_at("view", "background")
 

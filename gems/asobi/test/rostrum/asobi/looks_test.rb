@@ -59,7 +59,7 @@ class LooksTest < Minitest::Test
   end
 
   def test_a_blend_that_asobi_lacks_is_refused = [Styled.new(Look.new(blend: :add), SQUARE), Group.new(pictures: [SQUARE], look: Look.new(blend: :add))].each do |lit|
-    assert_equal "asobi 0.4.0 can't draw the blend :add, only :multiply", assert_raises(ArgumentError) { Rostrum::Asobi::Writer.art(lit) }.message
+    assert_equal "asobi can't draw the blend :add, only :multiply", assert_raises(ArgumentError) { Rostrum::Asobi::Writer.art(lit) }.message
   end
 
   private def in_look(picture, **look) = Styled.new(Look.new(**look), picture)

@@ -28,7 +28,7 @@ module Asobi
     end
 
     class Moved < RuntimeError
-      def initialize(name, old) = super("rostrum-asobi needs asobi 0.4.0: #{name} in #{VERSION} differs at #{old.strip}")
+      def initialize(name, old) = super("rostrum-asobi draws with asobi 0.5.1's player, and can't with that of asobi #{VERSION}, whose #{name} differs at #{old.strip}")
     end
 
     module Player

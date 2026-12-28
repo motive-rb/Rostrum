@@ -10,17 +10,36 @@ module Rostrum
       MINUTE = ::Asobi::Canvas::MAX_FRAMES
 
       SCRIPT = <<~JS
+        // On the GPU, Chrome draws a few pixels a shade lighter or darker from one time
+        // to the next, and once a canvas there is drawn on another, that one goes there
+        // too. So every canvas is one that Chrome keeps off it.
+        const { getContext } = HTMLCanvasElement.prototype;
+        HTMLCanvasElement.prototype.getContext = function (kind) { return getContext.call(this, kind, { willReadFrequently: true }); };
+
         const canvas = document.querySelector("canvas");
         Object.assign(canvas, { width: innerWidth, height: innerHeight });
-        // Chrome keeps such a canvas off the GPU, on which a few pixels come out a
-        // shade lighter or darker from one time to the next.
-        const context = canvas.getContext("2d", { willReadFrequently: true });
+        const context = canvas.getContext("2d");
         const prepared = (reel) => AsobiPaint.prepare(AsobiCheck.reel(reel));
 
+        // Whether Chrome can read a photo, once it has tried.
+        const read = (photo) => new Promise((tell) => {
+          if (photo.c.length) return tell(true);
+          photo.addEventListener("load", () => tell(true));
+          photo.addEventListener("error", () => tell(false));
+        });
+
+        // asobi's painter draws copies of a photo, 2048 pixels long at most, the largest
+        // first. A longer photo goes before them, for where it is drawn at its size.
+        function keepWhole(photo) {
+          const [largest] = photo.c;
+          if (largest && (largest.width < photo.width || largest.height < photo.height)) photo.c.unshift(photo);
+        }
+
         async function draw(reel) {
-          const picture = prepared(reel);
-          await Promise.all(picture.images.filter(Boolean).map((image) => image.decode()));
+          const picture = prepared(reel), readable = await Promise.all(picture.photos.map(read));
+          picture.photos.forEach(keepWhole);
           picture.draw(context, canvas.width, canvas.height);
+          return (reel.images || []).filter((_, i) => !readable[i]).map((image) => image.src);
         }
 
         function measure(reel) {

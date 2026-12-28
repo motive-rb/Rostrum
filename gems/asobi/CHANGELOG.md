@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-28
+
 ### Fixed
 
 - A word's middle is where `Rostrum::Metrics#middle` says at every scale. The player rounded the font's ascent and descent again at each size the words were drawn at, so words shifted against the shapes beside them as a picture zoomed. In a scaled picture, words can stand a fraction of a pixel from where an earlier release put them.
@@ -92,7 +94,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.3.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.3.2...HEAD
+[0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.0
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.2.2

@@ -7,6 +7,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-28
+
 ### Added
 
 - `--from 12 --to 14.5` keeps `--render` to that stretch of the film, with its part of the score, so you can watch one scene without waiting for those before it. Leave either out for the film's start or its end. The page shows the whole film, so a stretch comes without it.
@@ -42,7 +44,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 - Choose the camera that shoots the video with `--camera`: `asobi`, `core_graphics`, or one that your film's code adds.
 - Write the video with a camera that another program holds, such as a Lota game, with `Projector#render`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.1.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.1.4...HEAD
+[0.1.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.4
 [0.1.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.1

@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "rostrum-core_graphics"
-  spec.version = "0.2.3"
+  spec.version = "0.2.4"
   spec.authors = ["setdef"]
   spec.summary = "A camera for Rostrum that draws films with Apple's Core Graphics and Core Text on macOS, through Step"
   spec.homepage = "https://github.com/motive-rb/Rostrum"

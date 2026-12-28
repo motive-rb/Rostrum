@@ -32,7 +32,7 @@ PATH
 PATH
   remote: gems/core_graphics
   specs:
-    rostrum-core_graphics (0.2.3)
+    rostrum-core_graphics (0.2.4)
       rostrum (~> 0.2, >= 0.2.3)
 
 PATH
@@ -321,7 +321,7 @@ CHECKSUMS
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
   rostrum (0.2.13)
   rostrum-asobi (0.3.1)
-  rostrum-core_graphics (0.2.3)
+  rostrum-core_graphics (0.2.4)
   rostrum-lota (0.2.3)
   rostrum-projector (0.1.4)
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684

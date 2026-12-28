@@ -7,6 +7,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-28
+
 ### Added
 
 - `--sheet 0.5,3,7.25,12` writes one PNG that has the frame at each of those times, side by side, so that you can check many moments in one look. It's as large as one frame, however many there are.
@@ -36,7 +38,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 - Choose the camera that shoots the video with `--camera`: `asobi`, `core_graphics`, or one that your film's code adds.
 - Write the video with a camera that another program holds, such as a Lota game, with `Projector#render`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.1.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.1.3...HEAD
+[0.1.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.3
 [0.1.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.2
 [0.1.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.1
 [0.1.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.0

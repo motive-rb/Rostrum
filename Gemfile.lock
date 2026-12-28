@@ -32,13 +32,13 @@ PATH
 PATH
   remote: gems/core_graphics
   specs:
-    rostrum-core_graphics (0.2.5)
+    rostrum-core_graphics (0.3.0)
       rostrum (~> 0.2, >= 0.2.3)
 
 PATH
   remote: gems/lota
   specs:
-    rostrum-lota (0.2.7)
+    rostrum-lota (0.3.0)
       rostrum (~> 0.2, >= 0.2.3)
 
 PATH
@@ -51,7 +51,7 @@ PATH
 PATH
   remote: gems/rostrum
   specs:
-    rostrum (0.3.0)
+    rostrum (0.3.1)
 
 GEM
   remote: https://rubygems.org/
@@ -319,10 +319,10 @@ CHECKSUMS
   reek (6.5.0) sha256=d26d3a492773b2bbc228888067a21afe33ac07954a17dbd64cdeae42c4c69be1
   regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
-  rostrum (0.3.0)
+  rostrum (0.3.1)
   rostrum-asobi (0.4.0)
-  rostrum-core_graphics (0.2.5)
-  rostrum-lota (0.2.7)
+  rostrum-core_graphics (0.3.0)
+  rostrum-lota (0.3.0)
   rostrum-projector (0.1.5)
   rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684
   rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1

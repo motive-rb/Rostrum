@@ -8,6 +8,9 @@
 # fails, as ffmpeg does with an error, when that name has "broken" in it.
 require "json"
 
+# A print asks for the version first, to learn whether it can run ffmpeg.
+exit if ARGV == ["-version"]
+
 path = ARGV.last
 File.write(path, JSON.generate(arguments: ARGV, bytes: $stdin.binmode.read.bytesize))
 exit 1 if path.include?("broken")

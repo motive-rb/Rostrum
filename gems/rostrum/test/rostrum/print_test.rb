@@ -58,6 +58,20 @@ class PrintTest < Minitest::Test
     assert_raises(ArgumentError) { Print.new(path: File.join(folder, "film.mp4"), ffmpeg: FFMPEG).make(film(seconds: 0.0), Plain.new(:rgba)) }
   end
 
+  def test_without_ffmpeg_on_the_path_the_print_says_where_to_get_it = in_folder do |folder|
+    film = film(score: Object.new)
+    error = without_a_path { assert_raises(IOError) { Print.new(path: File.join(folder, "film.mp4")).make(film, Object.new) } }
+
+    assert_equal ["Writing a video takes ffmpeg, and there's no ffmpeg on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.", []], [error.message, Dir.children(folder)]
+  end
+
+  def test_without_the_command_it_was_given_the_print_names_it = {
+    "ffmpeg-nowhere" => "Writing a video takes ffmpeg, and there's no ffmpeg-nowhere on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.",
+    File.join(__dir__, "no", "ffmpeg") => "Writing a video takes ffmpeg, and #{File.join(__dir__, 'no', 'ffmpeg')} can't be run. Install ffmpeg from https://ffmpeg.org, or give the path of the one you have.",
+  }.each { |command, message| assert_equal message, assert_raises(IOError) { Print.new(path: "film.mp4", ffmpeg: [command]).check_ffmpeg }.message }
+
+  def test_an_ffmpeg_that_runs_passes_the_check = assert_silent { Print.new(path: "film.mp4", ffmpeg: FFMPEG).check_ffmpeg }
+
   def test_runs_ffmpeg_by_its_name_unless_told = assert_equal ["ffmpeg"], Print.new(path: "film.mp4").ffmpeg
 
   def test_a_video_without_an_extension_gets_a_wave_file_beside_it = assert_equal "out/film.wav", Print.new(path: "out/film").wave
@@ -68,6 +82,13 @@ class PrintTest < Minitest::Test
   end
 
   private def in_folder(&) = Dir.mktmpdir("rostrum-", &)
+
+  private def without_a_path
+    before, ENV["PATH"] = ENV.fetch("PATH"), ""
+    yield
+  ensure
+    ENV["PATH"] = before
+  end
 end
 
 class EncoderTest < Minitest::Test

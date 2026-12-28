@@ -7,6 +7,14 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Print#check_ffmpeg` raises `IOError` when ffmpeg can't be run, so a program can find out before it spends time on a film.
+
+### Fixed
+
+- Without ffmpeg, `Rostrum::Print#make` raises `IOError` with a message that says what to install, before the camera starts or a file is written. It raised `Errno::ENOENT` after the camera had drawn a frame.
+
 ## [0.2.12] - 2026-12-28
 
 ### Changed

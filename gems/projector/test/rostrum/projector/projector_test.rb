@@ -64,13 +64,13 @@ class ProjectorTest < Minitest::Test
 
   def test_render_writes_the_score_and_hands_the_video_to_ffmpeg = in_folder do
     empty = Camera.new(empty: true)
-    error = assert_raises(ArgumentError) { projector.render(empty, as: "lota") }
+    error = on_path { assert_raises(ArgumentError) { projector.render(empty, as: "lota") } }
 
     assert_equal ["no frame came for ffmpeg to write", 1, true], [error.message, @score.calls, ::File.exist?("out/film.wav")]
   end
 
   def test_render_writes_to_the_folder_its_given = in_folder do
-    assert_raises(ArgumentError) { projector.render(Camera.new(empty: true), as: "lota", output: "clips") }
+    on_path { assert_raises(ArgumentError) { projector.render(Camera.new(empty: true), as: "lota", output: "clips") } }
 
     assert_path_exists "clips/film.wav"
   end
@@ -78,7 +78,7 @@ class ProjectorTest < Minitest::Test
   def test_the_render_flag_shoots_with_the_camera_named = in_folder do
     cameras = { "plain" => -> { Camera.new(empty: true) } }
 
-    assert_raises(ArgumentError) { capture_io { projector(cameras).run(%w[--render --camera plain]) } }
+    on_path { assert_raises(ArgumentError) { capture_io { projector(cameras).run(%w[--render --camera plain]) } } }
   end
 
   def test_choosing_core_graphics_loads_step_and_the_camera = assert_equal "Rostrum::CoreGraphics::Camera", Rostrum::Projector::Cameras.new({}).lineup(nil).camera("core_graphics").class.name
@@ -92,11 +92,8 @@ class ProjectorTest < Minitest::Test
   def test_render_without_ffmpeg_exits_1_with_what_to_install = in_folder do
     skip "Fails until issue 15 is fixed: https://github.com/motive-rb/Rostrum/issues/15"
     message = "Writing a video takes ffmpeg, and there's no ffmpeg on the PATH. Install it from https://ffmpeg.org, or add its folder to the PATH.\n"
-    before, ENV["PATH"] = ENV.fetch("PATH"), Dir.pwd
 
-    assert_equal [1, message], command("--render", "--camera", "plain", cameras: { "plain" => -> { Camera.new } }).drop(1)
-  ensure
-    ENV["PATH"] = before if before
+    on_path({}) { assert_equal [1, message], command("--render", "--camera", "plain", cameras: { "plain" => -> { Camera.new } }).drop(1) }
   end
 
   private def projector(cameras = {}) = Rostrum::Projector.new(name: "film", score: @score, cameras:) { film(it) }

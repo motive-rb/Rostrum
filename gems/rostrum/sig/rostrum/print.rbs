@@ -55,7 +55,21 @@ module Rostrum
     # shoot every frame and pipes each to ffmpeg as it comes, which writes
     # the video, with the score as its sound, in AAC. Raises IOError when
     # ffmpeg fails, and ArgumentError for a film without frames.
+    #
+    # When ffmpeg can't be run, it raises #check_ffmpeg's IOError before the
+    # camera starts or a file is written.
     def make: (Film film, _Camera camera) -> void
+
+    # Raises IOError, with a message that says where to get ffmpeg, when
+    # #ffmpeg can't be run, so that a program can find out before it renders a
+    # score or starts a camera. It runs #ffmpeg with <tt>-version</tt>, and
+    # passes whatever that exits with.
+    def check_ffmpeg: () -> void
+
+    # The message for an #ffmpeg that can't be run.
+    private def absence: () -> String
+
+    private def encoder: (Film film) -> Encoder
 
     private def soundtrack: (_Score? score) -> String?
   end

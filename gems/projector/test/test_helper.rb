@@ -61,5 +61,20 @@ module Projection
 
   def film(camera) = Film.new(seconds: 0.05, stage: STAGE, scene: Wipe.new(camera.width("0", Font.new(family: "Menlo", size: 10.0))))
 
+  # An ffmpeg that runs and does nothing: a script for Unix and one for
+  # Windows.
+  IDLE_FFMPEG = { "ffmpeg" => "#!/bin/sh\n", "ffmpeg.bat" => "@exit /b 0\r\n" }.freeze
+
+  # Yields with a PATH of one folder, which holds +programs+, scripts by name.
+  def on_path(programs = IDLE_FFMPEG) = Dir.mktmpdir("rostrum-path-") do |folder|
+    programs.each { |name, script| File.write(File.join(folder, name), script, perm: 0o755) }
+    before, ENV["PATH"] = ENV.fetch("PATH"), folder
+    begin
+      yield
+    ensure
+      ENV["PATH"] = before
+    end
+  end
+
   def in_folder = Dir.mktmpdir("rostrum-projector-") { |folder| Dir.chdir(folder) { yield folder } }
 end

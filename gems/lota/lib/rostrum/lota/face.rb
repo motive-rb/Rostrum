@@ -10,12 +10,12 @@ module Rostrum
         @typeface = typeface
         @font = font
         @lota = typeface.font(font)
-        @spacing = font.spacing
+        @tracking = Tracking.new(@lota, font.spacing)
       end
 
       attr_reader :lota
 
-      def width(text) = @lota.width(text) + (@spacing * text.size)
+      def width(text) = @tracking.width(text)
 
       def metrics = @metrics ||= Rostrum::Metrics.new(ascent: @lota.ascent.to_f, descent: -@lota.descent.to_f, cap_height: capital_height)
 
@@ -23,22 +23,12 @@ module Rostrum
 
       def write(graphics, text, point)
         left, top = point
-        letters(text, left).each { |letters, at| graphics.print(letters, @lota, at, top) }
+        @tracking.letters(text, left).each { |letters, at| graphics.print(letters, @lota, at, top) }
       end
 
       private def capital_height = capital.bearing.last / @lota.dpi_scale
 
       private def capital = @typeface.rasterizer(@font, @lota).glyph_data("H")
-
-      private def letters(text, left) = @spacing.zero? ? [[text, left]] : spaced(text, left)
-
-      private def spaced(text, left)
-        text.chars.map do |letter|
-          pair = [letter, left] #: [String, Float]
-          left += width(letter)
-          pair
-        end
-      end
     end
   end
 end

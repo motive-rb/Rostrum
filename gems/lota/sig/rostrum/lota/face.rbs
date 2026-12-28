@@ -21,17 +21,13 @@ module Rostrum
       # descent together.
       def rise: () -> Float
 
-      # Prints +text+ from +point+, its left and its top; letter by letter
-      # with spacing, or whole, keeping the font's kerning, without.
+      # Prints +text+ from +point+, its left and its top, with the font's
+      # kerning; letter by letter with spacing, or whole without.
       def write: (_Graphics graphics, String text, [Float, Float] point) -> void
 
       private def capital_height: () -> Float
 
       private def capital: () -> _GlyphData
-
-      private def letters: (String text, Float left) -> Array[[String, Float]]
-
-      private def spaced: (String text, Float left) -> Array[[String, Float]]
 
       @typeface: Typeface
 
@@ -41,7 +37,7 @@ module Rostrum
 
       @lota: _Font
 
-      @spacing: Float
+      @tracking: Tracking
     end
   end
 end

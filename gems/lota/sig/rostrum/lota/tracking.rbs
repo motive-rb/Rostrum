@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # A Lota font with space after every letter, and its kerning kept.
+    class Tracking < Data
+      # +lota+ with +spacing+ pixels after every letter.
+      def self.new: (_Font lota, Float spacing) -> instance
+
+      def initialize: (lota: _Font, spacing: Float) -> void
+
+      # The Lota font.
+      attr_reader lota: _Font
+
+      # The pixels of space after every letter.
+      attr_reader spacing: Float
+
+      # How wide +text+ is, the spacing after each letter included.
+      def width: (String text) -> Float
+
+      # What to print to set +text+ from +left+, each with its left: letter by
+      # letter with spacing, or whole without.
+      def letters: (String text, Float left) -> Array[[String, Float]]
+
+      private def spaced: (Array[String] letters, Float left) -> Array[[String, Float]]
+
+      private def step: (Array[String] pair) -> Float
+
+      private def kerned: (Array[String] pair) -> Float
+
+      private def advance: (String text) -> Float
+    end
+  end
+end

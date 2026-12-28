@@ -97,6 +97,13 @@ class CameraTest < Minitest::Test
 
   def test_spaced_words_are_drawn_letter_by_letter = assert_equal [88.0, 100.0], draw(Words.new(text: "ab", font: MENLO.with(spacing: 2.0), x: 100.0, y: 50.0)).select { it.first == :print }.map { it[3] }
 
+  def test_spaced_words_keep_their_fonts_kerning
+    font = MENLO.with(spacing: 2.0)
+    lefts = draw(Words.new(text: "AVA", font:, x: 100.0, y: 50.0)).select { it.first == :print }.map { it[3] }
+
+    assert_equal [33.0, [83.5, 92.5, 104.5]], [camera.width("AVA", font), lefts]
+  end
+
   def test_outlined_words_are_drawn_round_a_ring_as_wide_as_the_line
     lefts = draw(Styled.new(Look.new(fill: :none, stroke: RED, stroke_width: 4.0), Words.new(text: "a", font: MENLO, x: 100.0, y: 50.0))).select { it.first == :print }.map { it[3] }
 

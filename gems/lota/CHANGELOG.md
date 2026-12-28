@@ -10,6 +10,7 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - A path is filled by its fill rule, so a letter drawn as an outline keeps its holes. The camera filled them.
+- Words with spacing keep their font's kerning, so pairs such as "AV" and "To" sit as close as the font sets them, plus the spacing, and each line ends where `Camera#width` says it does.
 
 ## [0.2.3] - 2026-12-28
 

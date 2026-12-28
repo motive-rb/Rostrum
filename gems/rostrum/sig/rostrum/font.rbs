@@ -6,6 +6,9 @@ module Rostrum
   # "system-ui" for the operating system's interface font; the size of its em, in pixels; its
   # weight, as CSS numbers weights, from 1 to 1000, where 400 is regular
   # and 700 bold; and how many pixels of space go after every letter.
+  #
+  # Words are drawn and measured with the font's own kerning, with spacing
+  # or without it: spacing is added to the kerning.
   class Font < Kept
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]

@@ -8,7 +8,8 @@
 # whose answers the camera reads.
 module StandInLota
   Font = Data.define(:data, :size, :dpi_scale) do
-    def width(text) = 10.0 * text.size
+    # Ten pixels a letter, and "A" and "V" kerned three closer.
+    def width(text) = (10.0 * text.size) - (3.0 * text.scan("AV").size)
     def ascent = 37
     def descent = -9
   end

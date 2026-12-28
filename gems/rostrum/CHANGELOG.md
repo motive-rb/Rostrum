@@ -9,8 +9,13 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ### Changed
 
-- **Breaking:** `Rostrum::Path` raises `ArgumentError` for commands that don't start with a `[:move, x, y]`, and so does `Rostrum::Path.of`. An empty path still draws nothing.
 - **Breaking:** `Rostrum::Still#make`, `Rostrum::Encoder`, and `Rostrum::Recording` raise the `IOError` that `Rostrum::Print#check_ffmpeg` does when ffmpeg can't be run. They raised `Errno::ENOENT`, or another `SystemCallError`, so rescue `IOError` where you rescued those.
+
+## [0.4.0] - 2026-12-28
+
+### Changed
+
+- **Breaking:** `Rostrum::Path` raises `ArgumentError` for commands that don't start with a `[:move, x, y]`, and so does `Rostrum::Path.of`. An empty path still draws nothing.
 
 ## [0.3.2] - 2026-12-28
 
@@ -153,7 +158,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.3.2...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.4.0...HEAD
+[0.4.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.4.0
 [0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.0

@@ -7,6 +7,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-28
+
 ### Fixed
 
 - A see-through line round words is as opaque as its color says. The camera drew it several times over, so it came out nearly opaque.
@@ -76,7 +78,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Shoot a film inside a running Lota game, and measure its type, with `Rostrum::Lota::Camera`. You give it a font file for each family that the film uses.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.6...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.2.7...HEAD
+[0.2.7]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.7
 [0.2.6]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.6
 [0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.5
 [0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.4

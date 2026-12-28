@@ -11,6 +11,13 @@ module Rostrum
     # A picture outside the frame casts its shadow into the frame from as far
     # away as a quarter of the frame's longer side, which is 480 pixels for a
     # frame 1920 pixels wide. The player doesn't draw what is further out.
+    #
+    # Words are sharpest with their baseline on a whole pixel, which
+    # Rostrum::Metrics#middle gives the +y+ for. Between two pixels, their edges
+    # are softer, so that words move evenly as a picture slides up or down, or
+    # zooms. Chrome moves letters across in steps of about a quarter of a pixel, so
+    # words that slide across can be up to 0.4 pixels out of step with the shapes
+    # beside them from one frame to the next.
     class Camera
       # A camera that runs Chrome as +chrome+, a command and any arguments
       # before Chrome's own, such as

@@ -84,6 +84,51 @@ class PlayerTest < Minitest::Test
     assert_equal [[3.5], [3.5]], baselines
   end
 
+  # Chrome draws letters on the whole pixel nearest their baseline, so a baseline
+  # between two is drawn on a whole pixel of a canvas, which goes the rest of the way.
+  {
+    "between two pixels" => [Matrix.translation(0.0, 0.3), [100.4, 50.3]],
+    "just above a pixel" => [Matrix.translation(0.0, -0.3), [100.4, 49.7]],
+    "between two pixels, turned to the side" => [Matrix.new(0.0, 1.0, -1.0, 0.0, 200.3, 0.0), [150.3, 100.4]],
+    "between two pixels, a little out of level" => [Matrix.new(1.0, 0.0004, 0.0, 1.0, 0.0, 0.26), [100.4, 50.3]],
+  }.each do |name, (matrix, spot)|
+    define_method(:"test_words_#{name.tr(' ', '_').delete(',')}_are_drawn_on_one_and_moved_there") do
+      canvas, there, moved = stood(Placed.new(matrix, standing))
+
+      refute_equal 0, canvas
+      assert_operator there.map { (it - it.round).abs }.min, :<, 1e-9
+      there.zip(moved, spot) { |at, by, expected| assert_in_delta expected, at + by, 1e-3 }
+    end
+  end
+
+  {
+    "on a whole pixel" => Matrix.translation(0.4, 3.0),
+    "leaning" => Matrix.new(1.0, 0.01, 0.0, 1.0, 0.0, 0.3),
+  }.each do |name, matrix|
+    define_method(:"test_words_#{name.tr(' ', '_')}_are_drawn_where_they_are") { assert_equal [0, [0, 0]], stood(Placed.new(matrix, standing)).values_at(0, 2) }
+  end
+
+  def test_words_off_the_canvas_are_left_out = assert_empty values(drawn(Placed.new(Matrix.translation(0.0, 500.3), standing)), "fillText")
+
+  # Four letters, with their baseline from 80.4 to 120.4 across, 50 down.
+  private def standing = Words.new(text: "abcd", font: Font.new(family: "Menlo", size: 10.0), x: 100.4, y: 46.5)
+
+  # Which canvas words are drawn on, where on it, and how far it is moved then.
+  private def stood(picture)
+    matrix = canvas = there = nil
+    moved = [0, 0]
+    drawn(picture).each do |number, name, *values|
+      case name
+      when "setTransform" then matrix = values
+      when "fillText"
+        canvas = number
+        there = [0, 1].map { (matrix[it] * values[1]) + (matrix[it + 2] * values[2]) + matrix[it + 4] }
+      when "drawImage" then moved = values[5, 2]
+      end
+    end
+    [canvas, there, moved]
+  end
+
   private def soft_shadow = Styled.new(Look.new(effects: [Shadow.new(color: RED, blur: 4.0)]), SQUARE)
 
   # How many windows cut along an outline, and how many keep what lies on them.

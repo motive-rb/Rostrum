@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- Words move with the shapes beside them as a picture slides up or down, or zooms, in films, on pages, and in the live view. They stood still, and then jumped by up to a pixel. Words at rest look the same where their baseline is on a whole pixel. Between two pixels, they stand where the picture has them, with softer edges; put their baseline on a whole pixel to keep them sharp, with `Rostrum::Metrics#middle`.
+
 ## [0.3.2] - 2026-12-28
 
 ### Fixed

@@ -13,12 +13,11 @@ module Rostrum
       end
 
       def draw(look)
-        fade(look.opacity)
-        look.effects.each { it.apply(self) }
+        look.apply(self)
         @drawing.call
       end
 
-      def fade(opacity) = opacity && wrap { @canvas.alpha(opacity) }
+      def fade(opacity) = wrap { @canvas.alpha(opacity) }
 
       def shadow(shadow) = wrap { Umbra.new(@canvas, shadow).cast }
 

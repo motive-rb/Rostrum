@@ -33,13 +33,13 @@ PATH
   remote: gems/core_graphics
   specs:
     rostrum-core_graphics (0.2.1)
-      rostrum (~> 0.1)
+      rostrum (~> 0.2, >= 0.2.3)
 
 PATH
   remote: gems/lota
   specs:
     rostrum-lota (0.2.0)
-      rostrum (~> 0.1)
+      rostrum (~> 0.2, >= 0.2.3)
 
 PATH
   remote: gems/projector

@@ -7,6 +7,10 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The gem needs rostrum 0.2.3 or later.
+
 ## [0.2.0] - 2026-12-27
 
 ### Changed

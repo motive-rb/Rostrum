@@ -14,9 +14,8 @@ module Rostrum
       # Draws it in +look+, or as it is for a look that isn't a layer.
       def draw: (Rostrum::Look look) -> void
 
-      # Puts the layer so far in one that is +opacity+ times as opaque, or leaves it
-      # as it is for +nil+.
-      def fade: (Float? opacity) -> void
+      # Puts the layer so far in one that is +opacity+ times as opaque.
+      def fade: (Float opacity) -> void
 
       # Puts the layer so far in one that casts +shadow+.
       def shadow: (Rostrum::Shadow shadow) -> void

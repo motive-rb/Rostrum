@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Changed
+
+- The gem needs rostrum 0.2.3 or later.
+
 ## [0.2.1] - 2026-12-27
 
 ### Fixed

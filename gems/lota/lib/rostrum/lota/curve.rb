@@ -12,13 +12,11 @@ module Rostrum
 
       def self.term(count, index, time) = count * ((1 - time) ** (3 - index)) * (time ** index)
 
-      def initialize(start, controls) = @corners = [start, *controls.each_slice(2)]
+      def initialize(start, controls) = @corners = [start, *controls]
 
-      def points = (1..Polygons::STEPS).flat_map { point(Curve.weights(it.fdiv(Polygons::STEPS))) }
+      def points = (1..Polygons::STEPS).map { point(Curve.weights(it.fdiv(Polygons::STEPS))) }
 
-      private def point(weights) = [axis(weights, 0), axis(weights, 1)]
-
-      private def axis(weights, index) = weights.each_with_index.sum(0.0) { |weight, corner| weight * @corners.fetch(corner).fetch(index) }
+      private def point(weights) = weights.each_with_index.sum(Way::NOWHERE) { |weight, corner| @corners.fetch(corner) * weight }
     end
   end
 end

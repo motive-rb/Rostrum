@@ -16,11 +16,11 @@ module Rostrum
 
       def ink(color) = @graphics.color = color.fractions
 
-      def fill(points) = @math.triangulate(points).each { @graphics.polygon(:fill, it) }
+      def fill(corners) = @math.triangulate(corners.flat_map(&:to_a)).each { @graphics.polygon(:fill, it) }
 
-      def outline(points, width)
+      def outline(corners, width)
         @graphics.line_width = width
-        @graphics.polygon(:line, points)
+        @graphics.polygon(:line, corners.flat_map(&:to_a))
       end
 
       def afresh

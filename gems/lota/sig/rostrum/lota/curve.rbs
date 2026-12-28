@@ -14,18 +14,16 @@ module Rostrum
       # One Bernstein weight.
       def self.term: (Integer count, Integer index, Float time) -> Float
 
-      # The curve from +start+ through +controls+, the control points and
-      # the end, flat.
-      def initialize: (Array[Float] start, Array[Float] controls) -> void
+      # The curve from +start+ through +controls+, its two control points and its
+      # end.
+      def initialize: (Way start, Array[Way] controls) -> void
 
-      # Points along the curve, flat, without the start.
-      def points: () -> Array[Float]
+      # Points along the curve, without the start.
+      def points: () -> Array[Way]
 
-      private def point: (Array[Float] weights) -> Array[Float]
+      private def point: (Array[Float] weights) -> Way
 
-      private def axis: (Array[Float] weights, Integer index) -> Float
-
-      @corners: Array[Array[Float]]
+      @corners: Array[Way]
     end
   end
 end

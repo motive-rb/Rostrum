@@ -8,12 +8,12 @@ module Rostrum
       # A brush in +look+.
       def initialize: (Pen pen, Rostrum::Look look) -> void
 
-      # Fills and outlines the polygon of +points+.
-      def paint: (Array[Float] points) -> void
+      # Fills and outlines the polygon of +corners+.
+      def paint: (Array[Way] corners) -> void
 
-      private def fill: (Array[Float] points) -> void
+      private def fill: (Array[Way] corners) -> void
 
-      private def stroke: (Array[Float] points) -> void
+      private def stroke: (Array[Way] corners) -> void
 
       @pen: Pen
 

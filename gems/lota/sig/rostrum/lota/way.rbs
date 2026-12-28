@@ -6,6 +6,13 @@ module Rostrum
     # A way on the frame, as far as it goes: so many pixels across and so many
     # down.
     class Way < Data
+      # To no other place.
+      NOWHERE: Way
+
+      # The ways to points, given as the numbers of each in turn, how far right
+      # and how far down.
+      def self.each_of: (Array[Float] numbers) -> Array[Way]
+
       # +across+ to the right, and +down+.
       def self.new: (Float across, Float down) -> instance
 

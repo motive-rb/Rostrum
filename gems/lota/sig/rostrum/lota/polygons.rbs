@@ -3,42 +3,44 @@
 
 module Rostrum
   module Lota
-    # The points of a path's outlines, each a polygon, the curves in
+    # The corners of a path's outlines, each a polygon, the curves in
     # straight steps.
     class Polygons
       # How many straight steps a curve takes.
       STEPS: Integer
 
       # A shape's corners, clockwise from its top left.
-      def self.corners: (Rostrum::Rect | Rostrum::Image shape) -> Array[Float]
+      def self.corners: (Rostrum::Rect | Rostrum::Image shape) -> Array[Way]
 
-      # The point a move or a line goes to, flat.
-      def self.point: (Rostrum::command command) -> Array[Float]
+      # The points that +command+ gives, in order.
+      def self.points: (Rostrum::command command) -> Array[Way]
 
       # The polygons of +path+, each at least three points.
-      def self.of: (Rostrum::Path path) -> Array[Array[Float]]
+      def self.of: (Rostrum::Path path) -> Array[Array[Way]]
 
       # The polygons of +commands+.
       def initialize: (Array[Rostrum::command] commands) -> void
 
       # The polygons, each at least three points.
-      def to_a: () -> Array[Array[Float]]
+      def to_a: () -> Array[Array[Way]]
 
       # Starts an outline.
-      def move: (Rostrum::command command) -> Array[Array[Float]]
+      def move: (Rostrum::command command) -> Array[Array[Way]]
 
       # Adds a point.
-      def line: (Rostrum::command command) -> Array[Float]
+      def line: (Rostrum::command command) -> Array[Way]
 
       # Adds points along a curve.
-      def cubic: (Rostrum::command command) -> Array[Float]
+      def cubic: (Rostrum::command command) -> Array[Way]
 
       # Closes the outline, which a polygon is already.
       def close: (Rostrum::command command) -> nil
 
-      private def curve: (Rostrum::command command) -> Array[Float]
+      private def add: (Array[Way] points) -> Array[Way]
 
-      @outlines: Array[Array[Float]]
+      private def start: () -> Way
+
+      @outlines: Array[Array[Way]]
     end
   end
 end

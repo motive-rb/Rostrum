@@ -6,6 +6,11 @@
 module Rostrum
   module Lota
     class Way < Data.define(:across, :down)
+      def self.each_of(numbers)
+        pairs = numbers.each_slice(2).to_a #: Array[[Float, Float]]
+        pairs.map { |across, down| new(across, down) }
+      end
+
       def *(other) = Way.new(across * other, down * other)
 
       def +(other) = Way.new(across + other.across, down + other.down)
@@ -19,6 +24,8 @@ module Rostrum
       def over(width, height) = [across / width, down / height]
 
       def to_a = [across, down]
+
+      NOWHERE = new(0.0, 0.0)
     end
   end
 end

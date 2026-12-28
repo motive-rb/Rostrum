@@ -13,7 +13,12 @@ module Rostrum
         top = shape.y
         right = left + shape.width
         bottom = top + shape.height
-        [left, top, right, top, right, bottom, left, bottom]
+        Way.each_of([left, top, right, top, right, bottom, left, bottom])
+      end
+
+      def self.points(command)
+        numbers = command.drop(1) #: Array[Float]
+        Way.each_of(numbers)
       end
 
       def self.of(path) = new(path.commands).to_a
@@ -23,22 +28,19 @@ module Rostrum
         commands.each { public_send(it.first, it) }
       end
 
-      def to_a = @outlines.reject { it.size < 6 }
+      def to_a = @outlines.reject { it.size < 3 }
 
-      def move(command) = @outlines << Polygons.point(command)
+      def move(command) = @outlines << Polygons.points(command)
 
-      def line(command) = @outlines.last.concat(Polygons.point(command))
+      def line(command) = add(Polygons.points(command))
 
-      def self.point(command) = command.drop(1) #: Array[Float]
-
-      def cubic(command) = @outlines.last.concat(curve(command))
+      def cubic(command) = add(Curve.new(start, Polygons.points(command)).points)
 
       def close(_command) = nil
 
-      private def curve(command)
-        controls = command.drop(1) #: Array[Float]
-        Curve.new(@outlines.last.last(2), controls).points
-      end
+      private def add(points) = @outlines.last.concat(points)
+
+      private def start = @outlines.last.last #: Way
     end
   end
 end

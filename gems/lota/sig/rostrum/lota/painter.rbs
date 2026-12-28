@@ -41,7 +41,7 @@ module Rostrum
 
       private def wearing: (Rostrum::Look look) -> Painter
 
-      private def shape: (Array[Float] points) -> void
+      private def shape: (Array[Way] corners) -> void
 
       @studio: Studio
 

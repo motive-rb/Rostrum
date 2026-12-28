@@ -17,11 +17,11 @@ module Rostrum
       # Sets the color to +color+.
       def ink: (Rostrum::Color color) -> void
 
-      # Fills the polygon of +points+.
-      def fill: (Array[Float] points) -> void
+      # Fills the polygon of +corners+.
+      def fill: (Array[Way] corners) -> void
 
-      # Draws a line +width+ wide round the polygon of +points+.
-      def outline: (Array[Float] points, Float width) -> void
+      # Draws a line +width+ wide round the polygon of +corners+.
+      def outline: (Array[Way] corners, Float width) -> void
 
       # Yields the graphics, with no transforms, and puts all of their state
       # back.

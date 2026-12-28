@@ -7,13 +7,16 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A path's curves are smooth at any size that a matrix gives the picture. A picture made many times larger showed the straight steps they are drawn in.
+
 ## [0.2.5] - 2026-12-28
 
 ### Fixed
 
 - A line that isn't closed stays open, so a check mark is two lines. The camera drew a line back to its start.
 - A line's corners and ends are round, at any size that a matrix gives the picture. The corners came to a point.
-- A path's curves are smooth at any size that a matrix gives the picture. A picture made many times larger showed the straight steps they are drawn in.
 - A see-through line is as opaque where it turns, ends, or crosses itself as it is anywhere else.
 
 ## [0.2.4] - 2026-12-28

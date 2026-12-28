@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Projector
+    # asobi's player, with a film in it. It says what the player can't show in
+    # the command's terms.
+    class Player < Data
+      # A player of +film+ with the audio file +score+. Raises Refusal for a film
+      # that's too long for asobi's player, or at another frame rate.
+      def self.of: (Rostrum::Film film, String score) -> Player
+
+      # Yields, and raises Refusal, with its reason, for an error of the class
+      # +fault+.
+      def self.refusing: [T] (singleton(ArgumentError) fault) { () -> T } -> T
+
+      # A player of +screening+.
+      def self.new: (Rostrum::Asobi::Screening screening) -> instance
+
+      # The film, as asobi shows it.
+      attr_reader screening: Rostrum::Asobi::Screening
+
+      # Shows the film in asobi's live view. Raises Refusal for a film with too
+      # many images.
+      def show: () -> untyped
+
+      # Writes the page that shows the film to +path+. Raises Refusal for a film
+      # with too many images.
+      def save: (String path) -> String
+
+      # Yields the screening. Raises Refusal when asobi can't draw it.
+      private def drawn: [T] () { (Rostrum::Asobi::Screening screening) -> T } -> T
+    end
+  end
+end

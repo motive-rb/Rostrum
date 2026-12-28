@@ -25,6 +25,21 @@ class BoothTest < Minitest::Test
     assert_equal "out/film.wav\nout/film.mp4\nout/film.html\n", out
   end
 
+  def test_a_film_that_a_page_cant_show_keeps_its_video = in_folder do
+    out, = capture_io { assert_raises(Rostrum::Projector.const_get(:Refusal)) { render("asobi", fps: 24) } }
+
+    assert_equal "out/film.wav\nout/film.mp4\n", out
+  end
+
+  def test_a_film_with_too_many_images_for_a_page_keeps_its_video = in_folder do
+    large = Rostrum::Image.of(1, 1, "\0\0\0\xFF".b, x: 0.0, y: 0.0).then { |image| image.with(png: image.png + ("\0" * 16_000_000)) }
+    scene = Object.new.tap { it.define_singleton_method(:at) { |_| large } }
+    error = nil
+    out, = capture_io { error = assert_raises(Rostrum::Projector.const_get(:Refusal)) { render("asobi", scene:) } }
+
+    assert_equal ["out/film.wav\nout/film.mp4\n", true], [out, error.message.start_with?("asobi can't show this film, live or on a page: Frame 0, counting from 0, can't be drawn")]
+  end
+
   def test_the_page_plays_the_score = in_folder do
     capture_io { render("asobi") }
 
@@ -52,9 +67,10 @@ class BoothTest < Minitest::Test
     assert_instance_of Camera, handed.first
   end
 
-  private def render(name)
+  # Renders with the camera +name+ the film with +changes+.
+  private def render(name, **changes)
     cameras = { "asobi" => -> { Camera.new }, "plain" => -> { Camera.new } }
-    feature = Rostrum::Projector.const_get(:Feature).new(name: "film", score: @score, film: method(:film))
+    feature = Rostrum::Projector.const_get(:Feature).new(name: "film", score: @score, film: -> (camera) { film(camera).with(**changes) })
     order = Rostrum::Projector.const_get(:Order).parse(["--render", "--camera", name], cameras.keys)
     order.job.carry_out(Rostrum::Projector.const_get(:Booth).new(feature:, output:, lineup: Rostrum::Projector.const_get(:Lineup).new(cameras)), order.shooter)
   end

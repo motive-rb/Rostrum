@@ -7,6 +7,14 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Changed
+
+- The gem needs `rostrum-asobi` 0.3.1 or a later 0.x.
+
+### Fixed
+
+- For a film that asobi can't show, because it's longer than a minute, isn't at 60 frames a second, or has more than 15 MB of images, the command says so and exits 1. It ended with a backtrace. `--render` still writes such a film's video, and leaves out the page.
+
 ## [0.2.0] - 2026-12-28
 
 ### Removed

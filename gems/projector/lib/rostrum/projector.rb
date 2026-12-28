@@ -6,7 +6,7 @@
 require "fileutils"
 require "optparse"
 require "rostrum/asobi"
-%w[feature flags order chrome cameras lineup output meter shift booth].each { require_relative "projector/#{it}" }
+%w[feature flags order chrome cameras lineup player output meter shift booth].each { require_relative "projector/#{it}" }
 
 module Rostrum
   class Projector
@@ -18,7 +18,7 @@ module Rostrum
     def run(arguments)
       Flags.help?(arguments) ? help : carry_out(arguments)
     rescue Refusal => error
-      refuse(error.message)
+      refuse(error)
     end
 
     def render(camera, as:, output: "out") = @feature.booth(output, Lineup.new({})).render(camera, as:)
@@ -30,9 +30,13 @@ module Rostrum
 
     private def carry_out(arguments) = Order.parse(arguments, @cameras.names).carry_out(@feature, @cameras)
 
-    private def refuse(message)
+    private def refuse(refusal)
+      # The live view runs the film's code again at each save, and shows what
+      # that raises on its page. An exit there would hide the reason.
+      raise refusal if ::Asobi::Sketch.evaluating?
+
       # Kernel#warn goes through Warning, which ruby -W0 silences.
-      $stderr.print(message, "\n")
+      $stderr.print(refusal.message, "\n")
       exit 1
     end
   end

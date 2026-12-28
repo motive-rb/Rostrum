@@ -60,6 +60,17 @@ class ProjectorTest < Minitest::Test
     assert_equal [1, ::File.binread("out/film.wav")], [@score.calls, EMPTY_WAVE]
   end
 
+  # What asobi's player can't show, and why: it shows a minute at most, at 60
+  # frames a second.
+  UNSHOWABLE = {
+    { seconds: 61.0 } => "asobi's player keeps 3600 frames, and the film has 3660",
+    { fps: 24 } => "asobi's player shows 60 frames a second, not 24",
+  }.freeze
+
+  def test_a_film_that_the_live_view_cant_show_exits_1_with_the_reason = UNSHOWABLE.each do |film, reason|
+    in_folder { assert_equal [["", 1, "asobi can't show this film, live or on a page: #{reason}.\n"], []], [refused_live(film), Dir.children(".")] }
+  end
+
   def test_the_live_view_writes_to_the_output_folder = in_folder { assert_equal "clips/film.wav\n", live("--output", "clips").first }
 
   def test_render_writes_the_score_and_hands_the_video_to_ffmpeg = in_folder do
@@ -120,6 +131,29 @@ class ProjectorTest < Minitest::Test
     status = 0
     out, err = capture_io do
       projector(cameras).run(arguments)
+    rescue SystemExit => e
+      status = e.status
+    end
+    [out, status, err]
+  end
+
+  # The film that a sketch runs, since a sketch reaches no variable of a test's.
+  class << self
+    attr_accessor :film
+  end
+
+  # The live view runs a film's code again at each save, and shows on the page
+  # what the code raised.
+  def test_the_live_view_says_why_it_cant_show_a_film_that_was_saved
+    self.class.film = Rostrum::Projector.new(name: "film", score: @score) { film(Camera.new).with(fps: 24) }
+
+    assert_includes ::Asobi::Sketch.run("ProjectorTest.film.run(%w[--chrome chrome])").fetch("error"), UNSHOWABLE.fetch({ fps: 24 })
+  end
+
+  private def refused_live(changes)
+    status = 0
+    out, err = capture_io do
+      Rostrum::Projector.new(name: "film", score: @score) { film(Camera.new).with(**changes) }.run(["--chrome", "chrome"])
     rescue SystemExit => e
       status = e.status
     end

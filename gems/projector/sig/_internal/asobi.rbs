@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# What the projector asks of asobi, which ships no signatures of its own.
+module Asobi
+  # The sketch that asobi's live view shows.
+  module Sketch
+    # Whether the live view is running a sketch's code, as it does at each save.
+    def self.evaluating?: () -> bool
+  end
+end

@@ -21,6 +21,8 @@ module Rostrum
 
       # Shows the film in asobi's live view, measured with the asobi camera,
       # with the score's WAVE file, written first only when it's missing.
+      # Raises Refusal, before the score is rendered, for a film that asobi's
+      # player can't show.
       def show: () -> untyped
 
       # Writes the score's WAVE file and the video of the camera named
@@ -40,11 +42,13 @@ module Rostrum
       def render: (camera camera, as: String) -> Rostrum::Film
 
       # Writes the score's WAVE file, NAME.mp4, shot by the asobi camera, and
-      # NAME.html, the page that shows the film with its score.
+      # NAME.html, the page that shows the film with its score. Raises Refusal
+      # once the video is written, for a film that asobi's player can't show.
       def print_with_page: () -> void
 
-      # A screening of +film+ with the score's WAVE file.
-      def screening: (Rostrum::Film film) -> Rostrum::Asobi::Screening
+      # asobi's player, with +film+ and the score's WAVE file. Raises Refusal for a
+      # film that the player can't show.
+      def player_of: (Rostrum::Film film) -> Player
 
       # Writes the score's WAVE file and the video of the camera named +name+, shot
       # by +camera+.

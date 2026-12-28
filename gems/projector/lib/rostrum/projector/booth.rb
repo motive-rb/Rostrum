@@ -7,8 +7,9 @@ module Rostrum
   class Projector
     class Booth < Data.define(:feature, :output, :lineup)
       def show
+        player = player_of(preview)
         output.write_once(feature)
-        screening(preview).show
+        player.show
       end
 
       def shoot(name)
@@ -29,9 +30,9 @@ module Rostrum
         take(camera, as)
       end
 
-      def print_with_page = output.save(screening(take(asobi)))
+      def print_with_page = output.save(player_of(take(asobi)))
 
-      def screening(film) = Rostrum::Asobi::Screening.new(film:, score: output.wave)
+      def player_of(film) = Player.of(film, output.wave)
 
       private def take(camera, name = nil) = output.record(feature.scored(camera), camera, name)
 

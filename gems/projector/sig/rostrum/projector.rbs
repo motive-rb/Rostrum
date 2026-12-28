@@ -66,7 +66,10 @@ module Rostrum
     # argument it doesn't know, for flags that don't go together, for a time that the
     # film doesn't have, for a camera whose library won't load, when it can't
     # find Chrome for the +asobi+ camera, and, with --render, when it can't run
-    # ffmpeg. It looks for ffmpeg before it renders the score, makes a camera, or
+    # ffmpeg. So it does for a film that asobi can't show, live or on a page,
+    # which is one that isn't at 60 frames a second, is longer than a minute, or
+    # has more than 15 MB of images. --render has written such a film's video by
+    # then, and only the page is missing. It looks for ffmpeg before it renders the score, makes a camera, or
     # writes a file. Nothing but --render needs ffmpeg.
     def run: (Array[String] arguments) -> void
 

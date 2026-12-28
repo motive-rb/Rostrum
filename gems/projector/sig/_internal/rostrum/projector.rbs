@@ -9,8 +9,9 @@ module Rostrum
     # Carries out the order that +arguments+ give.
     private def carry_out: (Array[String] arguments) -> void
 
-    # Prints +message+ on standard error, and exits 1.
-    private def refuse: (String message) -> bot
+    # Prints the message of +refusal+ on standard error, and exits 1. While
+    # asobi's live view runs the film's code, raises it.
+    private def refuse: (Refusal refusal) -> bot
 
     @feature: Feature
 

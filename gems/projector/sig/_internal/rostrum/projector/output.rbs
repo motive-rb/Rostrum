@@ -43,8 +43,8 @@ module Rostrum
       # path.
       def keep: (String bytes, String? camera) -> Array[String]
 
-      # Writes the page of +screening+, and prints its path.
-      def save: (Rostrum::Asobi::Screening screening) -> Array[String]
+      # Writes the page of +player+, and prints its path.
+      def save: (Player player) -> Array[String]
 
       private def press: () -> Press
 

@@ -28,7 +28,7 @@ module Rostrum
 
       def keep(bytes, camera) = written(names.picture(camera)) { File.binwrite(it, bytes) }
 
-      def save(screening) = written(names.page) { screening.save(it) }
+      def save(player) = written(names.page) { player.save(it) }
 
       private def press = Press.new(ffmpeg:, wave:)
 

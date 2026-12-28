@@ -10,6 +10,12 @@ module Rostrum
 
       # +matrix+ as asobi's.
       def self?.write: (Rostrum::Matrix matrix) -> ::Asobi::Affine
+
+      # +placed+ as asobi art, its picture as +writer+ writes it.
+      def self?.placed: (Rostrum::Placed placed, Writer writer) -> untyped
+
+      # +art+ moved to +point+, [right, down], or +art+ itself for no move.
+      def self?.moved: ([Float, Float] point, untyped art) -> untyped
     end
   end
 end

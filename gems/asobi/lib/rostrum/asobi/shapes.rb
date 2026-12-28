@@ -11,7 +11,7 @@ module Rostrum
         Rostrum::Rect.new(x: left, y: top, width:, height:)
       end
 
-      module_function def write(rect) = ::Asobi::Rect.new(w: rect.width, h: rect.height)
+      module_function def write(rect) = Matrices.moved(rect.middle, ::Asobi::Rect.new(w: rect.width, h: rect.height))
     end
 
     module Paths

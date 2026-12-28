@@ -3,43 +3,67 @@
 
 module Rostrum
   module Asobi
-    # The painter Rostrum hands a picture to, which writes it as asobi art,
-    # as asobi's words would make it.
-    module Writer
-      # +picture+ as asobi art. Raises ArgumentError for a blend that asobi
-      # lacks.
-      def self?.art: (Rostrum::picture picture) -> untyped
+    # The painter that Rostrum hands a picture to, which writes it as asobi art,
+    # as asobi's words would make it. Writer.art is all that most callers need.
+    class Writer < Data
+      # What writes one kind of Rostrum's values.
+      interface _Translation
+        # +value+ as asobi art, where it lies.
+        def write: (untyped value) -> untyped
+      end
 
-      # A rectangle, moved from the origin to where its middle is.
-      def self?.rect: (Rostrum::Rect rect) -> untyped
+      # +picture+ as asobi art, with its images inside it. Raises ArgumentError
+      # for a blend that asobi lacks.
+      def self.art: (Rostrum::picture picture) -> untyped
+
+      # A writer whose rectangles, paths, words, and images each go to a
+      # translation, those of this gem unless given.
+      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> instance
+
+      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> void
+
+      # What writes its rectangles.
+      attr_reader rects: _Translation
+
+      # What writes its paths.
+      attr_reader paths: _Translation
+
+      # What writes its words.
+      attr_reader texts: _Translation
+
+      # What writes its images.
+      attr_reader images: _Translation
+
+      # +picture+ as asobi art. Raises ArgumentError for a blend that asobi lacks.
+      def art: (Rostrum::picture picture) -> untyped
+
+      # Each of +pictures+ as asobi art.
+      def arts: (Array[Rostrum::picture] pictures) -> Array[untyped]
+
+      # A rectangle.
+      def rect: (Rostrum::Rect rect) -> untyped
 
       # A path.
-      def self?.path: (Rostrum::Path path) -> untyped
+      def path: (Rostrum::Path path) -> untyped
 
-      # Words, moved to their middle.
-      def self?.words: (Rostrum::Words words) -> untyped
+      # Words.
+      def words: (Rostrum::Words words) -> untyped
 
-      # An image, moved to its middle.
-      def self?.image: (Rostrum::Image image) -> untyped
+      # An image.
+      def image: (Rostrum::Image image) -> untyped
 
       # A placed picture.
-      def self?.placed: (Rostrum::Placed placed) -> untyped
+      def placed: (Rostrum::Placed placed) -> untyped
 
       # A styled picture, its look put on as asobi's words put one (Dressing.around).
-      def self?.styled: (Rostrum::Styled styled) -> untyped
+      def styled: (Rostrum::Styled styled) -> untyped
 
       # A group.
-      def self?.group: (Rostrum::Group group) -> untyped
+      def group: (Rostrum::Group group) -> untyped
 
       # A styled picture or a group whose look has a blend. Raises ArgumentError
       # for <tt>:add</tt>, which asobi 0.4.0 lacks.
-      def self?.blended: (Rostrum::Styled | Rostrum::Group arrangement) -> untyped
-
-      # Each of +pictures+ as asobi art.
-      def self?.arts: (Array[Rostrum::picture] pictures) -> Array[untyped]
-
-      # +art+ moved to +point+, [right, down], or +art+ itself for no move.
-      def self?.at: ([Float, Float] point, untyped art) -> untyped
+      def blended: (Rostrum::Styled | Rostrum::Group arrangement) -> untyped
     end
   end
 end

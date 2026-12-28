@@ -8,7 +8,7 @@ module Rostrum
       # The rectangle of a box asobi gives: left, top, width, and height.
       def self?.read: (*Float box) -> Rostrum::Rect
 
-      # +rect+'s shape, centered on the origin.
+      # +rect+ as asobi's, which are centered on the origin, moved to its middle.
       def self?.write: (Rostrum::Rect rect) -> untyped
     end
 

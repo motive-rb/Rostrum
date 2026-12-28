@@ -6,10 +6,10 @@
 module Rostrum
   module Asobi
     module Dressing
-      module_function def around(look, art) = put(look) { dressed(it, art) }
+      module_function def around(look, writer, art) = put(look, writer) { dressed(it, art) }
 
-      module_function def put(look)
-        first, *others = Layers.of(look)
+      module_function def put(look, writer)
+        first, *others = Layers.of(look, writer)
         others.reduce(yield({ **Looks.write(look), effects: first }.compact)) { |art, effects| worn({ effects: }, art) }
       end
 

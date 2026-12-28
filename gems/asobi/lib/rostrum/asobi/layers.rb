@@ -6,9 +6,9 @@
 module Rostrum
   module Asobi
     module Layers
-      module_function def of(look) = entries(look).each_with_object([]) { |(kind, effect), layers| with_room(layers, kind)[kind] = effect }
+      module_function def of(look, writer) = entries(look, writer).each_with_object([]) { |(kind, effect), layers| with_room(layers, kind)[kind] = effect }
 
-      module_function def entries(look) = [*look.effects.map { Effects.entry(it) }, *Blending.entries(look)]
+      module_function def entries(look, writer) = [*look.effects.map { Effects.entry(it, writer) }, *Blending.entries(look)]
 
       module_function def with_room(layers, kind)
         last = layers.last

@@ -12,10 +12,9 @@ module Rostrum
 
       module_function def font(words) = FontNames.new(words.font).font(words.size)
 
-      module_function def write(words)
-        font = words.font
-        ::Asobi::Text.new(string: words.text, size: font.size, font: FontNames.of(font).to_s)
-      end
+      module_function def write(words) = Matrices.moved([words.x, words.y], letters(words.text, words.font))
+
+      module_function def letters(text, font) = ::Asobi::Text.new(string: text, size: font.size, font: FontNames.of(font).to_s)
     end
   end
 end

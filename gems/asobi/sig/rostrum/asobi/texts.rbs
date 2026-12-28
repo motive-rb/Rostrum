@@ -15,8 +15,11 @@ module Rostrum
       # The font of words asobi hands a painter.
       def self?.font: (::Asobi::FontTags::Words words) -> Rostrum::Font
 
-      # +words+' letters, centered on the origin.
-      def self?.write: (Rostrum::Words words) -> ::Asobi::Text
+      # +words+ as asobi's, which are centered on the origin, moved to their middle.
+      def self?.write: (Rostrum::Words words) -> untyped
+
+      # The letters of +text+ in +font+, centered on the origin.
+      def self?.letters: (String text, Rostrum::Font font) -> ::Asobi::Text
     end
   end
 end

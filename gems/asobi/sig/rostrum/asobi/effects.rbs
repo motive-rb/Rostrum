@@ -21,8 +21,8 @@ module Rostrum
       # A clip.
       def self?.clip: (Hash[Symbol, untyped] entry) -> Rostrum::Clip
 
-      # One effect, by its kind.
-      def self?.entry: (Rostrum::effect effect) -> [Symbol, untyped]
+      # One effect, by its kind, with a clip's window as +writer+ writes it.
+      def self?.entry: (Rostrum::effect effect, Writer writer) -> [Symbol, untyped]
 
       # +shadow+ as asobi's.
       def self?.shadow_style: (Rostrum::Shadow shadow) -> Hash[Symbol, untyped]

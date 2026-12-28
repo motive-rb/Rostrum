@@ -5,31 +5,30 @@
 
 module Rostrum
   module Asobi
-    module Writer
-      module_function def art(picture) = picture.draw(Writer)
+    class Writer < Data.define(:rects, :paths, :texts, :images)
+      def self.art(picture) = new.art(picture)
 
-      module_function def rect(rect) = at(rect.middle, Rects.write(rect))
+      def initialize(rects: Rects, paths: Paths, texts: Texts, images: Images) = super
 
-      module_function def path(path) = Paths.write(path)
+      def art(picture) = picture.draw(self)
 
-      module_function def words(words) = at([words.x, words.y], Texts.write(words))
+      def arts(pictures) = pictures.map { art(it) }
 
-      module_function def image(image) = at(image.middle, Images.write(image))
+      def rect(rect) = rects.write(rect)
 
-      module_function def placed(placed) = ::Asobi::Transformed.new(art(placed.picture), Matrices.write(placed.matrix))
+      def path(path) = paths.write(path)
 
-      module_function def styled(styled) = Dressing.around(styled.look, art(styled.picture))
+      def words(words) = texts.write(words)
 
-      module_function def group(group) = Dressing.put(group.look) { |style| ::Asobi::Many.new(items: arts(group.pictures), style:) }
+      def image(image) = images.write(image)
 
-      module_function def blended(arrangement) = arrangement.is_a?(Rostrum::Group) ? group(arrangement) : styled(arrangement)
+      def placed(placed) = Matrices.placed(placed, self)
 
-      module_function def arts(pictures) = pictures.map { art(it) }
+      def styled(styled) = Dressing.around(styled.look, self, art(styled.picture))
 
-      module_function def at(point, art)
-        right, down = point
-        (right.zero? && down.zero?) ? art : ::Asobi::Transformed.new(art, ::Asobi::Affine.translate(right, down))
-      end
+      def group(group) = Dressing.put(group.look, self) { |style| ::Asobi::Many.new(items: arts(group.pictures), style:) }
+
+      def blended(arrangement) = arrangement.is_a?(Rostrum::Group) ? group(arrangement) : styled(arrangement)
     end
   end
 end

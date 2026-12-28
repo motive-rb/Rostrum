@@ -7,10 +7,11 @@ module Rostrum
     # asobi's styles as it takes, since a style has room for one of each kind.
     module Layers
       # The effects of each style for +look+, by kind, the innermost style first.
-      def self?.of: (Rostrum::Look look) -> Array[Hash[Symbol, untyped]]
+      # +writer+ writes the windows of its clips.
+      def self?.of: (Rostrum::Look look, Writer writer) -> Array[Hash[Symbol, untyped]]
 
       # The effects of +look+ in their order, and then its blend, each by its kind.
-      def self?.entries: (Rostrum::Look look) -> Array[[Symbol, untyped]]
+      def self?.entries: (Rostrum::Look look, Writer writer) -> Array[[Symbol, untyped]]
 
       # The last of +layers+, or an empty one added after it when it has an
       # effect of +kind+.

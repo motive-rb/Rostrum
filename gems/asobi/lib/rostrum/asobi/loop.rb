@@ -6,7 +6,7 @@
 module Rostrum
   module Asobi
     class Loop < Data.define(:paper, :arts)
-      def self.of(film) = new(Paper.new(film.stage), Writer.arts(clickable(film)))
+      def self.of(film) = new(Paper.new(film.stage), clickable(film).map { Writer.art(it) })
 
       def self.clickable(film) = film.pictures.map { Rostrum::Group.new(pictures: [film.stage.backdrop, it]) }.to_a
 

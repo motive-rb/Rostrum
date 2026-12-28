@@ -11,8 +11,11 @@ module Rostrum
       # +node+, an image of the patch's, as Rostrum's.
       def self?.read: (::Asobi::Image node) -> Rostrum::Image
 
+      # +image+ as asobi's, which are centered on the origin, moved to its middle.
+      def self?.write: (Rostrum::Image image) -> untyped
+
       # +image+'s picture, centered on the origin.
-      def self?.write: (Rostrum::Image image) -> ::Asobi::Image
+      def self?.picture: (Rostrum::Image image) -> ::Asobi::Image
 
       # The PNG in a data URI.
       def self?.png: (String uri) -> String

@@ -9,9 +9,12 @@ module Rostrum
     SLOT = Slot.one_of("a Rostrum::Matrix", self).with(note: "; Rostrum::Matrix.of makes one from anything with a to f")
     private_constant :SLOTS
 
-    def self.of(matrix) = new(*HandedOver.new(matrix, "A matrix takes something with a to f").numbers(members))
+    def *(other) = (Slant.of(self) * Slant.of(SLOT.keep(other) { "Matrix's *" })).matrix
 
-    def self.translation(right, down) = new(a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: right, f: down)
+    def inverse
+      slant = Slant.of(self)
+      slant.flat? ? raise(ArgumentError, "This matrix can't be inverted, since it flattens everything onto a line or a point: #{to_a}") : slant.inverse.matrix
+    end
 
     def to_a = [a, b, c, d, e, f]
 

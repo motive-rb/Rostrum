@@ -4,6 +4,12 @@
 module Rostrum
   # An affine transform, as Canvas 2D and Core Graphics give one: a point
   # x, y goes to <tt>a * x + c * y + e</tt>, <tt>b * x + d * y + f</tt>.
+  #
+  # Matrices multiply into one that does both, the second first. This one makes
+  # what it places twice as large, and then turns it by 30 degrees, clockwise,
+  # around the middle of a frame 1920 by 1080:
+  #
+  #   Rostrum::Matrix.rotation(30, about: [960, 540]) * Rostrum::Matrix.scale(2.0)
   class Matrix < Kept
     # What each of its members takes.
     SLOTS: Hash[Symbol, untyped]
@@ -14,20 +20,11 @@ module Rostrum
     # The names of the six numbers, in order.
     def self.members: () -> Array[Symbol]
 
-    # The Matrix of +matrix+'s #a to #f: a copy of a matrix that another gem
-    # made, which needs only to answer those six with real numbers. Raises
-    # ArgumentError, naming the members it lacks or that aren't numbers, for
-    # anything else.
-    def self.of: (untyped matrix) -> Matrix
-
-    # A matrix that moves every point +right+ and +down+.
-    def self.translation: (Float right, Float down) -> Matrix
-
     # The matrix of the six numbers.
-    def self.new: (a: Float, b: Float, c: Float, d: Float, e: Float, f: Float) -> instance
-                | (*Float numbers) -> instance
+    def self.new: (a: Float | Integer, b: Float | Integer, c: Float | Integer, d: Float | Integer, e: Float | Integer, f: Float | Integer) -> instance
+                | (*(Float | Integer) numbers) -> instance
 
-    def initialize: (a: Float, b: Float, c: Float, d: Float, e: Float, f: Float) -> void
+    def initialize: (a: Float | Integer, b: Float | Integer, c: Float | Integer, d: Float | Integer, e: Float | Integer, f: Float | Integer) -> void
 
     # How far x goes along x.
     attr_reader a: Float
@@ -46,6 +43,19 @@ module Rostrum
 
     # The move along y.
     attr_reader f: Float
+
+    # This matrix around +other+, as one matrix: <tt>a * b</tt> does +b+ first, so
+    # <tt>Placed.new(a * b, picture)</tt> is drawn as
+    # <tt>Placed.new(a, Placed.new(b, picture))</tt> is. Raises ArgumentError
+    # when +other+ isn't a Matrix.
+    def *: (Matrix other) -> Matrix
+
+    # The matrix that undoes this one, so that either of them times the other
+    # leaves every point where it is, but for rounding. Raises ArgumentError when
+    # this one flattens everything onto a line or a point, as a scale by 0 does,
+    # since nothing undoes that. A square that it makes a billion times as long as
+    # wide counts as flat.
+    def inverse: () -> Matrix
 
     # The six numbers, in the order a, b, c, d, e, f.
     def to_a: () -> [Float, Float, Float, Float, Float, Float]

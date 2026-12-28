@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  class Matrix < Kept
+    # The frame's top left corner, as a point.
+    CORNER: [Float, Float]
+
+    # One degree, in radians.
+    DEGREE: Float
+
+    # The Matrix of +matrix+'s #a to #f: a copy of a matrix that another gem
+    # made, which needs only to answer those six with real numbers. Raises
+    # ArgumentError, naming the members it lacks or that aren't numbers, for
+    # anything else.
+    def self.of: (untyped matrix) -> Matrix
+
+    # A matrix that moves every point +right+ and +down+.
+    def self.translation: (Float | Integer right, Float | Integer down) -> Matrix
+
+    # A matrix that turns everything by +degrees+ around the point +about+, given
+    # as its x and y (the frame's top left corner unless given): clockwise on the
+    # frame, or the other way below 0. Whole quarters, such as 90 and 180
+    # degrees, are exact.
+    #
+    #   Rostrum::Matrix.rotation(30, about: sign.middle) # sign is a Rostrum::Rect
+    def self.rotation: (Float | Integer degrees, ?about: [Float | Integer, Float | Integer]) -> Matrix
+
+    # A matrix that makes everything +times+ as large, and leaves the point
+    # +about+ where it is, given as its x and y (the frame's top left corner
+    # unless given). At 0, everything is flattened onto that point, and below 0,
+    # it is turned by 180 degrees too.
+    def self.scale: (Float | Integer times, ?about: [Float | Integer, Float | Integer]) -> Matrix
+
+    # Where a step 1 pixel right goes in a turn by +degrees+.
+    private def self.turned: (Float degrees) -> Complex
+
+    # The matrix that takes a step right to +right+, turns and stretches every
+    # other step as it does that one, and leaves the point +about+ where it is.
+    private def self.similar: (Complex right, [Float | Integer, Float | Integer] about) -> Matrix
+  end
+end

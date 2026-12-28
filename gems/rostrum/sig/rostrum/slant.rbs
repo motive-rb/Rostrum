@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # Where a matrix puts things. A point, or a step from one point to another,
+  # is a Complex: across is its real part, and along its imaginary part.
+  class Slant < Data
+    # The slant of +matrix+.
+    def self.of: (Matrix matrix) -> Slant
+
+    # The slant that takes a step right to +right+, turns and stretches every
+    # other step as it does that one, and leaves the point +middle+ where it is.
+    def self.alike: (Complex right, Complex middle) -> Slant
+
+    # A slant that takes a step right to +right+, a step down to +down+, and
+    # the frame's corner to +corner+.
+    def self.new: (Complex right, Complex down, Complex corner) -> instance
+                | (*Complex ways) -> instance
+
+    def initialize: (Complex right, Complex down, Complex corner) -> void
+
+    # Where a step 1 pixel right goes.
+    attr_reader right: Complex
+
+    # Where a step 1 pixel down goes.
+    attr_reader down: Complex
+
+    # Where the frame's top left corner goes.
+    attr_reader corner: Complex
+
+    # Where +step+ goes, wherever it starts.
+    def way: (Complex step) -> Complex
+
+    # Where the point +spot+ goes.
+    def point: (Complex spot) -> Complex
+
+    # This slant around +other+: +other+ goes first.
+    def *: (Slant other) -> Slant
+
+    # Whether it flattens everything onto a line or a point.
+    def flat?: () -> bool
+
+    # The slant that undoes this one, which must not be flat.
+    def inverse: () -> Slant
+
+    # The matrix of this slant.
+    def matrix: () -> Matrix
+  end
+end

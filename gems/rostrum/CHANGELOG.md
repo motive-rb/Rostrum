@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- `Rostrum::Matrix.rotation` turns what it places by degrees, clockwise on the frame, and `Rostrum::Matrix.scale` resizes it, each around any point you give as `about:`. `Rostrum::Matrix#*` makes two matrices into one that does both, the second first, and `Rostrum::Matrix#inverse` answers the matrix that undoes one. It raises `ArgumentError` for a matrix that flattens everything, which nothing undoes.
+
 ## [0.2.4] - 2026-12-28
 
 ### Added

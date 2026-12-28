@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-28
+
 ### Removed
 
 - The classes and modules that you can name are `Rostrum::Asobi::Camera`, `Screening`, `Reader`, `Writer`, `Undrawable`, `Unsupported`, `Paints`, `Looks`, `Matrices`, `Rects`, and `Paths`, and `Asobi::Edits::Moved`. Every other one, `Asobi::FontTags` included, and every constant of theirs, is private.
@@ -106,7 +108,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.3.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.4.0...HEAD
+[0.4.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.4.0
 [0.3.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.3
 [0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.3.1

@@ -25,7 +25,7 @@ GIT
 PATH
   remote: gems/asobi
   specs:
-    rostrum-asobi (0.4.0)
+    rostrum-asobi (0.5.0)
       asobi (~> 0.5.1)
       rostrum (~> 0.1)
 
@@ -320,7 +320,7 @@ CHECKSUMS
   regexp_parser (2.14.0) sha256=60e5a6d8b164c8d679f4526682ebcba51d6c8e2cd0f372d2999885d46704c476
   rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
   rostrum (0.5.0)
-  rostrum-asobi (0.4.0)
+  rostrum-asobi (0.5.0)
   rostrum-core_graphics (0.3.0)
   rostrum-lota (0.3.0)
   rostrum-projector (0.2.1)

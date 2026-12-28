@@ -29,7 +29,7 @@ module Rostrum
   class Path < Kept.define(:commands, :fill_rule)
     include Drawable
 
-    SLOTS = { commands: Step, fill_rule: Slot.one_of(":nonzero or :evenodd", :nonzero, :evenodd) }.freeze
+    SLOTS = { commands: Steps, fill_rule: Slot.one_of(":nonzero or :evenodd", :nonzero, :evenodd) }.freeze
     private_constant :SLOTS
 
     def self.of(shape) = shape.is_a?(Path) ? shape : new(commands: HandedOver.new(shape, "A path takes a shape with commands").member(:commands))

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # A path's commands, each read as a step.
+  module Steps
+    # +commands+ as a path keeps them, when each is a step of a path.
+    def self?.keep: (untyped commands) -> untyped
+
+    # +commands+, when each is a step of a path. Raises ArgumentError for
+    # what isn't an Array, and for the first command that isn't a step.
+    def self?.all: (untyped commands) -> Array[untyped]
+
+    # Raises ArgumentError when +command+, the one at +index+, isn't a step.
+    def self?.check: (untyped command, Integer index) -> bool
+  end
+end

@@ -7,16 +7,8 @@ module Rostrum
     # Each step, and how many numbers follow its name.
     COUNTS: Hash[Symbol, Integer]
 
-    # +commands+ as a path keeps them, when each is a step of a path.
-    def self.keep: (untyped commands) -> untyped
-
-    # +commands+, when each is a step of a path. Raises ArgumentError for
-    # what isn't an Array, and for the first command that isn't a step.
-    def self.all: (untyped commands) -> Array[untyped]
-
-    private def self.check: (untyped command, Integer index) -> bool
-
-    private def self.of: (untyped command) -> Step
+    # The step that +command+ is, or one with no name when it isn't an Array.
+    def self.of: (untyped command) -> Step
 
     # The step of +name+ with +numbers+.
     def self.new: (untyped name, Array[untyped] numbers) -> instance

@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-28
+
 ### Added
 
 - `Rostrum::Matrix.rotation` turns what it places by degrees, clockwise on the frame, and `Rostrum::Matrix.scale` resizes it, each around any point you give as `about:`. `Rostrum::Matrix#*` makes two matrices into one that does both, the second first, and `Rostrum::Matrix#inverse` answers the matrix that undoes one. It raises `ArgumentError` for a matrix that flattens everything, which nothing undoes.
@@ -73,7 +75,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.4...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.2.5...HEAD
+[0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.5
 [0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.3
 [0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.2

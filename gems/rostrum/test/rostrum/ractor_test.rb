@@ -14,6 +14,14 @@ class RactorTest < Minitest::Test
     def self.metrics(_font) = Rostrum::Metrics.new(ascent: 8.0, descent: 2.0, cap_height: 6.0)
   end
 
+  # Ruby 4.0 warns that Ractor is experimental, and a warning fails the tests.
+  def setup
+    @experimental = Warning[:experimental]
+    Warning[:experimental] = false
+  end
+
+  def teardown = Warning[:experimental] = @experimental
+
   def test_pictures_are_made_and_asked_about_in_any_ractor = assert_equal in_this_ractor, Ractor.new { RactorTest.everything }.value
 
   private def in_this_ractor = RactorTest.everything

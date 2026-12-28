@@ -39,7 +39,7 @@ CGBitmapContextGetHeight: 2,
   # +ctm+ is the context's matrix, whatever is concatenated to it.
   def self.new(ctm = DOUBLED) = Module.new do
     extend StandInStep
-    answers[:CGContextGetCTM] = ctm
+    keep(ANSWERS.merge(CGContextGetCTM: ctm))
     %i[CGRect CGSize CGAffineTransform].each { const_set(it, Struct_.new(it)) }
     %i[NSData NSAttributedString].each { const_set(it, Class_.new(it)) }
     %i[
@@ -61,9 +61,13 @@ CGBitmapContextGetHeight: 2,
 ].each { const_set(it, it) }
   end
 
-  def calls = @calls ||= []
-
-  def answers = @answers ||= ANSWERS.dup
+  # What a test reads and changes is kept in the methods themselves, since on
+  # Ruby 4.0 only the main Ractor can set a module's instance variables.
+  def keep(answers)
+    calls = []
+    define_singleton_method(:calls) { calls }
+    define_singleton_method(:answers) { answers }
+  end
 
   def framework(name) = calls << [:framework, name]
 

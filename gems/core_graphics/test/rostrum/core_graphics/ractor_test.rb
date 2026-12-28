@@ -7,6 +7,14 @@ require "test_helper"
 
 # A Ractor can read a constant only when everything in it is frozen.
 class RactorTest < Minitest::Test
+  # Ruby 4.0 warns that Ractor is experimental, and a warning fails the tests.
+  def setup
+    @experimental = Warning[:experimental]
+    Warning[:experimental] = false
+  end
+
+  def teardown = Warning[:experimental] = @experimental
+
   def test_the_camera_draws_in_any_ractor = assert_equal 1, Ractor.new { RactorTest.shoot }.value
 
   # How many frames it shoots of a picture that is filled, lined, and in layers.

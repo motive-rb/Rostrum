@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # A declaration of a signature file, inside those around it.
+  class Declaration < Data
+    # The full name of each class, module, and constant that +source+, a
+    # signature file's text, declares. Interfaces and type aliases are no
+    # constants.
+    def self.in: (String source) -> Array[String]
+
+    # The names that +nodes+, inside what +outer+ names, declare.
+    def self.names: (String outer, Array[untyped] nodes) -> Array[String]
+
+    # The declaration +node+ inside what +outer+ names, which is empty at the
+    # top.
+    def self.new: (String outer, untyped node) -> instance
+
+    # The full name of what is around it.
+    attr_reader outer: String
+
+    # It, as RBS parsed it.
+    attr_reader node: untyped
+
+    # What it declares and what is declared inside it.
+    def names: () -> Array[String]
+
+    private def nest: () -> Array[String]
+
+    private def name: () -> String
+
+    private def full: () -> String
+
+    private def written: () -> String
+  end
+end

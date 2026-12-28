@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # Whether each signature of a gem is where the visibility of what it declares
+  # puts it: that of a class a caller can name, where the caller and the
+  # reference find it, and that of a private one under sig/_internal/, where
+  # they don't. The gem has to be loaded.
+  class Surface < Data
+    # The surface of the gem whose code is in the folder +home+, and whose
+    # signature files are the keys of +signatures+, each with its text.
+    def self.new: (home: String, signatures: Hash[String, String]) -> instance
+
+    def initialize: (home: String, signatures: Hash[String, String]) -> void
+
+    # The folder of the gem's code, as Ruby gives the files in it.
+    attr_reader home: String
+
+    # The text of each signature file, by its path.
+    attr_reader signatures: Hash[String, String]
+
+    # Where the private signatures are, as a fault says it.
+    INSIDE: String
+
+    # A line for each private constant that a public file declares, and for
+    # each public one of the gem's that no public file declares.
+    def faults: () -> Array[String]
+
+    private def exposed: () -> Array[String]
+
+    private def hidden: (Array[String] names) -> Array[String]
+
+    private def unshown: () -> Array[String]
+
+    private def missing: () -> Array[String]
+
+    private def code: () -> Code
+
+    private def declarations: () -> Declarations
+  end
+end

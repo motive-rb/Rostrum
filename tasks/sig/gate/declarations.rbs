@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # What a gem's signature files declare.
+  class Declarations < Data
+    # The declarations of the files that are the keys of +signatures+, each
+    # with its text.
+    def self.new: (Hash[String, String] signatures) -> instance
+
+    # The text of each signature file, by its path.
+    attr_reader signatures: Hash[String, String]
+
+    # The names that each file a gem's user gets declares, by its path.
+    def shown: () -> Hash[String, Array[String]]
+
+    # Every name that those files declare.
+    def promised: () -> Array[String]
+
+    # The top-level names that any file declares, the private ones too: each
+    # other name is inside one of them.
+    def tops: () -> Array[Symbol]
+
+    private def names: () -> Array[String]
+
+    private def all: () -> Hash[String, Array[String]]
+  end
+end

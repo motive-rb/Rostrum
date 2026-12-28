@@ -27,6 +27,9 @@ module Gate
     # that the manifest lists, and of those they list, each folder once.
     def signatures: () -> Array[String]
 
+    # Each signature file of #signatures that a gem's user gets.
+    def public_signatures: () -> Array[String]
+
     private def inherited: () -> Array[String]
 
     private def listed: () -> Array[Package]

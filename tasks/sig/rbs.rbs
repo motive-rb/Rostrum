@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Only what the tooling calls of RBS, whose own signatures need those of
+# libraries that the tooling doesn't use.
+module RBS
+  # RBS's parser of signature files.
+  class Parser
+    # The buffer, the directives, and the declarations of +source+.
+    def self.parse_signature: (String source) -> [untyped, Array[untyped], Array[untyped]]
+  end
+
+  # What a signature's text parses into.
+  module AST
+    # What a signature declares.
+    module Declarations
+      # What every declaration is.
+      class Base
+      end
+
+      # What a signature declares with +class+.
+      class Class < Base
+        # The name of what is declared.
+        def name: () -> _ToS
+
+        # What the class declares and includes.
+        def members: () -> Array[untyped]
+      end
+
+      # What a signature declares with +module+.
+      class Module < Base
+        # The name of what is declared.
+        def name: () -> _ToS
+
+        # What the module declares and includes.
+        def members: () -> Array[untyped]
+      end
+
+      # A constant that a signature declares.
+      class Constant < Base
+        # The name of what is declared.
+        def name: () -> _ToS
+      end
+    end
+  end
+end

@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require_relative "manifest"
+require_relative "signatures"
 
 module Gate
   class Dependencies
@@ -19,6 +20,8 @@ module Gate
     def libraries = names - gems.keys
 
     def signatures = [@sig, *inherited].uniq
+
+    def public_signatures = signatures.flat_map { Signatures.new(root: @root, folder: it).public_files }
 
     private def inherited = listed.flat_map { it.dependencies.signatures }
 

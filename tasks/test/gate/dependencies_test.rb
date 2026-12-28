@@ -41,6 +41,13 @@ class DependenciesTest < Minitest::Test
 
   def test_a_package_without_a_manifest_has_its_own_signatures_alone = in_folder { |root| assert_equal ["gems/lota/sig"], dependencies(root, "lota").signatures }
 
+  def test_a_gems_user_gets_no_private_signature_of_it_or_of_the_gems_it_lists = in_folder do |root|
+    write(root, "gems/rostrum/rostrum.gemspec", "gems/rostrum/sig/film.rbs", "gems/rostrum/sig/_internal/kept.rbs", "gems/lota/sig/lota.rbs", "gems/lota/sig/_internal/pen.rbs")
+    manifest(root, "lota", "rostrum")
+
+    assert_equal %w[gems/lota/sig/lota.rbs gems/rostrum/sig/film.rbs], dependencies(root, "lota").public_signatures
+  end
+
   private def package(root, name) = Gate::Package.new(root:, path: "gems/#{name}")
 
   private def dependencies(root, name) = package(root, name).dependencies

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # A constant that code outside a gem can name, as Ruby has it once the gem is
+  # loaded.
+  class Namespace < Data
+    # Where every constant's full name starts from.
+    def self.top: () -> Namespace
+
+    # The constant called +name+, which holds +value+.
+    def self.new: (String name, untyped value) -> instance
+
+    # Its full name, empty for the top level.
+    attr_reader name: String
+
+    # What it holds.
+    attr_reader value: untyped
+
+    # The full names of the constant +child+ in it and of every one inside
+    # that can be named; none when +child+ is private or isn't there.
+    def under: (Symbol child) -> Array[String]
+
+    # The full names of every constant inside it that can be named.
+    def members: () -> Array[String]
+
+    # Its name and #members.
+    def names: () -> Array[String]
+
+    private def member: (Symbol child) -> Array[String]
+
+    private def full: (Symbol child) -> String
+
+    # A constant that holds a module of another name is only an alias, and
+    # following it could go round for ever.
+    private def nest?: () -> bool
+
+    # A class of a gem can define a method called name, so Module's is asked.
+    private def true_name: () -> String?
+  end
+end

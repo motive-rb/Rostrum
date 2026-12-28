@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Gate
+  # What a gem's code, once loaded, lets code outside it name.
+  class Code < Data
+    # The code in the folder +home+, whose constants are inside the top-level
+    # constants +tops+.
+    def self.new: (home: String, tops: Array[Symbol]) -> instance
+
+    # The folder of the code, as Ruby gives the files in it.
+    attr_reader home: String
+
+    # The top-level constants to look in.
+    attr_reader tops: Array[Symbol]
+
+    # Whether loaded code defines +name+, a constant's full name, and keeps it
+    # from being named.
+    def private?: (String name) -> bool
+
+    # The full name of each constant that can be named and that #home defines.
+    def own: () -> Array[String]
+
+    private def mine?: (String name) -> bool
+
+    private def file: (String name) -> String
+
+    private def nameable: () -> Array[String]
+  end
+end

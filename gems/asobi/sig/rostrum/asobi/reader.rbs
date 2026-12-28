@@ -3,45 +3,76 @@
 
 module Rostrum
   module Asobi
-    # The painter asobi hands a picture to, which reads it into a Rostrum
-    # picture.
-    module Reader
-      # +art+, an asobi picture, as a Rostrum picture. Raises Unsupported for
-      # a part Rostrum can't hold.
-      def self?.picture: (untyped art) -> Rostrum::picture
+    # The painter that asobi hands a picture to, which reads it into a Rostrum
+    # picture. Reader.picture is all that most callers need.
+    class Reader < Data
+      # What reads one kind of asobi's values.
+      interface _Translation
+        # What asobi hands a painter, as Rostrum's.
+        def read: (?) -> untyped
+      end
+
+      # +art+, an asobi picture, as a Rostrum picture. Raises Unsupported for a part
+      # that Rostrum can't hold.
+      def self.picture: (untyped art) -> Rostrum::picture
+
+      # A reader whose rectangles, paths, words, and images each go to a
+      # translation, those of this gem unless given.
+      def self.new: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> instance
+
+      def initialize: (?rects: _Translation, ?paths: _Translation, ?texts: _Translation, ?images: _Translation) -> void
+
+      # What reads its rectangles.
+      attr_reader rects: _Translation
+
+      # What reads its paths.
+      attr_reader paths: _Translation
+
+      # What reads its words.
+      attr_reader texts: _Translation
+
+      # What reads its images.
+      attr_reader images: _Translation
+
+      # +art+ as a Rostrum picture. Raises Unsupported for a part that Rostrum can't
+      # hold.
+      def picture: (untyped art) -> Rostrum::picture
 
       # A rectangle, from its left side, its top, its width, and its height.
-      def self?.rect: (*Float box) -> Rostrum::Rect
+      def rect: (*Float box) -> Rostrum::Rect
 
       # A path.
-      def self?.path: (Array[untyped] commands, :nonzero | :evenodd fill_rule) -> Rostrum::Path
+      def path: (Array[untyped] commands, :nonzero | :evenodd fill_rule) -> Rostrum::Path
 
       # Words, from the string, size, font, origin, and point asobi gives.
-      def self?.text: (*untyped painted) -> Rostrum::Words
+      def text: (*untyped painted) -> Rostrum::Words
 
       # An image.
-      def self?.image: (::Asobi::Image node) -> Rostrum::Image
+      def image: (::Asobi::Image node) -> Rostrum::Image
 
       # Nothing: an empty group.
-      def self?.nothing: () -> Rostrum::Group
+      def nothing: () -> Rostrum::Group
 
       # +part+ under +affine+.
-      def self?.transformed: (::Asobi::Affine affine, untyped part) -> Rostrum::Placed
+      def transformed: (::Asobi::Affine affine, untyped part) -> Rostrum::Placed
 
       # +part+ in +style+.
-      def self?.styled: (Hash[Symbol, untyped] style, untyped part) -> Rostrum::Styled
+      def styled: (Hash[Symbol, untyped] style, untyped part) -> Rostrum::Styled
 
       # +parts+ in +style+.
-      def self?.group: (Hash[Symbol, untyped] style, Array[untyped] parts) -> Rostrum::Group
+      def group: (Hash[Symbol, untyped] style, Array[untyped] parts) -> Rostrum::Group
+
+      # +parts+ in a group, in +look+ when given.
+      def together: (Array[untyped] parts, ?look: Rostrum::Look) -> Rostrum::Group
 
       # Refuses a circle.
-      def self?.circle: (*untyped) -> bot
+      def circle: (*untyped) -> bot
 
       # Refuses an ellipse.
-      def self?.ellipse: (*untyped) -> bot
+      def ellipse: (*untyped) -> bot
 
       # Refuses a part that reacts.
-      def self?.reacting: (*untyped) -> bot
+      def reacting: (*untyped) -> bot
     end
 
     # Something asobi drew that Rostrum's pictures can't hold, such as a

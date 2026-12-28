@@ -38,7 +38,7 @@ class ReaderTest < Minitest::Test
 
   def test_a_move_keeps_its_matrix = assert_equal Matrix.translation(3.0, 4.0), Reader.picture(rect.move(right: 3, down: 4)).matrix
 
-  def test_nothing_is_an_empty_group = assert_equal Group.new(pictures: []), Reader.nothing
+  def test_nothing_is_an_empty_group = assert_equal Group.new(pictures: []), Reader.picture(space)
 
   REFUSED = {
     "a circle" => -> { circle },
@@ -57,5 +57,5 @@ class ReaderTest < Minitest::Test
 
   def test_a_look_blended_as_usual_has_no_blend = assert_equal Look.new, Reader.picture(rect.blended(:normal)).look
 
-  def test_words_lined_up_by_an_edge_are_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.text("ruby", 16.0, "Menlo", :left, 0.0, 0.0) }
+  def test_words_lined_up_by_an_edge_are_refused = assert_raises(Rostrum::Asobi::Unsupported) { Reader.picture([text("ruby"), text("gem")].to_art.in_column(align: :left)) }
 end

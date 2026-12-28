@@ -5,30 +5,36 @@
 
 module Rostrum
   module Asobi
-    module Reader
-      module_function def picture(art) = ::Asobi::Drawing.draw(art, self)
+    class Reader < Data.define(:rects, :paths, :texts, :images)
+      def self.picture(art) = new.picture(art)
 
-      module_function def rect(*box) = Rects.read(*box)
+      def initialize(rects: Rects, paths: Paths, texts: Texts, images: Images) = super
 
-      module_function def path(commands, fill_rule) = Paths.read(commands, fill_rule)
+      def picture(art) = ::Asobi::Drawing.draw(art, self)
 
-      module_function def text(*painted) = Texts.read(::Asobi::FontTags::Words.new(*painted))
+      def rect(*box) = rects.read(*box)
 
-      module_function def image(node) = Images.read(node)
+      def path(commands, fill_rule) = paths.read(commands, fill_rule)
 
-      module_function def nothing = Rostrum::Group.new(pictures: [])
+      def text(*painted) = texts.read(::Asobi::FontTags::Words.new(*painted))
 
-      module_function def transformed(affine, part) = Rostrum::Placed.new(Matrices.read(affine), picture(part))
+      def image(node) = images.read(node)
 
-      module_function def styled(style, part) = Rostrum::Styled.new(Looks.read(style), picture(part))
+      def nothing = together([])
 
-      module_function def group(style, parts) = Rostrum::Group.new(pictures: parts.map { picture(it) }, look: Looks.read(style))
+      def transformed(affine, part) = Rostrum::Placed.new(Matrices.read(affine), picture(part))
 
-      module_function def circle(*) = raise(Unsupported, "a circle")
+      def styled(style, part) = Rostrum::Styled.new(Looks.read(style), picture(part))
 
-      module_function def ellipse(*) = raise(Unsupported, "an ellipse")
+      def group(style, parts) = together(parts, look: Looks.read(style))
 
-      module_function def reacting(*) = raise(Unsupported, "a part that reacts")
+      def together(parts, **look) = Rostrum::Group.new(pictures: parts.map { picture(it) }, **look)
+
+      def circle(*) = raise(Unsupported, "a circle")
+
+      def ellipse(*) = raise(Unsupported, "an ellipse")
+
+      def reacting(*) = raise(Unsupported, "a part that reacts")
     end
 
     class Unsupported < ArgumentError

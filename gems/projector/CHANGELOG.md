@@ -7,6 +7,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-28
+
 ### Changed
 
 - The gem needs `rostrum-asobi` 0.3.1 or a later 0.x.
@@ -69,7 +71,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 - Choose the camera that shoots the video with `--camera`: `asobi`, `core_graphics`, or one that your film's code adds.
 - Write the video with a camera that another program holds, such as a Lota game, with `Projector#render`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.2.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.2.1...HEAD
+[0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.2.0
 [0.1.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.5
 [0.1.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.4

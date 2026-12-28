@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  # When each frame of a film is, at its frames a second.
+  class Clock < Data
+    # A clock of +fps+ frames a second.
+    def self.new: (Integer fps) -> instance
+
+    def initialize: (fps: Integer) -> void
+
+    # How many frames a second has.
+    attr_reader fps: Integer
+
+    # When frame +frame+ is, counting from 0, to the microsecond.
+    def time: (Integer frame) -> Float
+  end
+end

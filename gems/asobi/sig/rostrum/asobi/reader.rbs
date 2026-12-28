@@ -56,8 +56,6 @@ module Rostrum
     # Something asobi drew that Rostrum's pictures can't hold, such as a
     # circle or a gradient.
     class Unsupported < ArgumentError
-      # The error for +what+.
-      def initialize: (String what) -> void
     end
   end
 end

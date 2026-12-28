@@ -5,8 +5,6 @@ module Rostrum
   module Asobi
     # A picture that asobi or its player can't draw, named by its frame.
     class Undrawable < ArgumentError
-      # The error for frame +number+, from 0, whose picture raised +error+.
-      def initialize: (Integer number, Exception error) -> void
     end
   end
 end

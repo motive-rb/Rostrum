@@ -33,5 +33,10 @@ module Rostrum
 
       private def inside: (Hash[Symbol, untyped] style) -> Reader
     end
+
+    class Unsupported
+      # The error for +what+.
+      def initialize: (String what) -> void
+    end
   end
 end

@@ -33,6 +33,9 @@ module Rostrum
     end
 
     class Undrawable
+      # The error for frame +number+, from 0, whose picture raised +error+.
+      def initialize: (Integer number, Exception error) -> void
+
       # What the block answers. Raises Undrawable for frame +number+, from 0, when
       # the block raises ArgumentError.
       def self.in_frame: [T] (Integer number) { () -> T } -> T

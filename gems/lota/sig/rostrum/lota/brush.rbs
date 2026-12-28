@@ -9,13 +9,13 @@ module Rostrum
       def initialize: (Pen pen, Rostrum::Look look) -> void
 
       # Fills what is inside +outlines+ by +rule+, and draws a line along them.
-      def paint: (Array[Array[Way]] outlines, Symbol rule) -> void
+      def paint: (Array[Outline] outlines, Symbol rule) -> void
 
       private def fill: (Inside inside) -> void
 
-      private def stroke: (Array[Array[Way]] outlines) -> void
+      private def stroke: (Array[Outline] outlines) -> void
 
-      private def line: (Array[Array[Way]] outlines) -> Line
+      private def line: (Array[Outline] outlines) -> Line
 
       @pen: Pen
 

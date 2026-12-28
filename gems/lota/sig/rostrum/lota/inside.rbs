@@ -11,13 +11,13 @@ module Rostrum
       # number of times leaves none.
       COUNTS: Hash[Symbol, Hash[turn, Symbol]]
 
-      # The inside of +outlines+, each its corners, by +rule+.
-      def self.new: (Array[Array[Way]] outlines, Symbol rule) -> instance
+      # The inside of +outlines+ by +rule+.
+      def self.new: (Array[Outline] outlines, Symbol rule) -> instance
 
-      def initialize: (outlines: Array[Array[Way]], rule: Symbol) -> void
+      def initialize: (outlines: Array[Outline], rule: Symbol) -> void
 
-      # The corners of each outline.
-      attr_reader outlines: Array[Array[Way]]
+      # The outlines, each filled as though it were closed.
+      attr_reader outlines: Array[Outline]
 
       # The fill rule.
       attr_reader rule: Symbol

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # One outline of a path: its corners, and whether a line goes back from its
+    # finish to its start.
+    class Outline < Data
+      # The closed outline of +rect+, clockwise from its top left.
+      def self.round: (Rostrum::Rect rect) -> Outline
+
+      # An open outline that has got no further than +start+.
+      def self.from: (Way start) -> Outline
+
+      # The outline through +corners+, of which there is at least one.
+      def self.new: (Array[Way] corners, bool closed) -> instance
+
+      def initialize: (corners: Array[Way], closed: bool) -> void
+
+      # Its corners, in order.
+      attr_reader corners: Array[Way]
+
+      # Whether it is closed.
+      attr_reader closed: bool
+
+      # Its first corner.
+      def start: () -> Way
+
+      # Its last corner.
+      def finish: () -> Way
+
+      # Its sides, in order.
+      def sides: () -> Array[Side]
+    end
+  end
+end

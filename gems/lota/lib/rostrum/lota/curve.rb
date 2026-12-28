@@ -14,7 +14,7 @@ module Rostrum
 
       def initialize(start, controls) = @corners = [start, *controls]
 
-      def points = (1..Polygons::STEPS).map { point(Curve.weights(it.fdiv(Polygons::STEPS))) }
+      def points = (1..Outlines::STEPS).map { point(Curve.weights(it.fdiv(Outlines::STEPS))) }
 
       private def point(weights) = weights.each_with_index.sum(Way::NOWHERE) { |weight, corner| @corners.fetch(corner) * weight }
     end

@@ -1,0 +1,44 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Lota
+    # The outlines of a path, the curves in straight steps.
+    class Outlines
+      # How many straight steps a curve takes.
+      STEPS: Integer
+
+      # The outlines of +path+.
+      def self.of: (Rostrum::Path path) -> Array[Outline]
+
+      # The outlines of +commands+.
+      def initialize: (Array[Rostrum::command] commands) -> void
+
+      # The outlines, in order.
+      def to_a: () -> Array[Outline]
+
+      # Starts an outline at +point+.
+      def move: (Way point) -> Array[Outline]
+
+      # Adds a line to +point+.
+      def line: (Way point) -> Array[Way]
+
+      # Adds a curve through its two control points and its end.
+      def cubic: (*Way controls) -> Array[Way]
+
+      # Closes the outline. What is added next starts another where this one
+      # started, as in SVG.
+      def close: () -> Outline
+
+      private def go: (untyped name, *untyped numbers) -> void
+
+      private def add: (Array[Way] points) -> Array[Way]
+
+      private def going: () -> Outline
+
+      private def last: () -> Outline
+
+      @outlines: Array[Outline]
+    end
+  end
+end

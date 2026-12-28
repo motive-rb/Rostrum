@@ -5,15 +5,15 @@ module Rostrum
   module Lota
     # A line along outlines, whose corners and ends are round.
     class Line
-      # The line along +outlines+, each back to its first corner, +width+ wide, its round corners and ends as
+      # The line along +outlines+, +width+ wide, its round corners and ends as
       # fine as +fineness+ says.
-      def initialize: (Array[Array[Way]] outlines, Float width, Fineness fineness) -> void
+      def initialize: (Array[Outline] outlines, Float width, Fineness fineness) -> void
 
       # What a stencil paints it by: a polygon round each side, whose round ends
       # overlap at a corner and make it round.
       def marks: () -> marks
 
-      @outlines: Array[Array[Way]]
+      @outlines: Array[Outline]
 
       @ways: Array[Way]
     end

@@ -18,9 +18,10 @@ class PathsInLotaTest < Minitest::Test
   # Its middle is a hole by either rule, since the inner square goes the other way
   # round, as the inside of a letter does in a font.
   RING = Path.new(commands: [[:move, 20, 20], [:line, 80, 20], [:line, 80, 80], [:line, 20, 80], [:close], [:move, 40, 40], [:line, 40, 60], [:line, 60, 60], [:line, 60, 40], [:close]])
+  CHECK = Path.new(commands: [[:move, 20, 50], [:line, 45, 75], [:line, 80, 25]])
   SQUARE = Rect.new(30, 30, 40, 40)
   # Two lines that cross in the middle, drawn in one go.
-  CROSS = Path.new(commands: [[:move, 20, 20], [:line, 80, 80], [:line, 80, 20], [:line, 20, 80], [:close]])
+  CROSS = Path.new(commands: [[:move, 20, 20], [:line, 80, 80], [:line, 80, 20], [:line, 20, 80]])
   # Drawn in one line, it winds twice round its middle.
   STAR = [[:move, 50, 10], [:line, 74, 82], [:line, 12, 38], [:line, 88, 38], [:line, 26, 82], [:close]].freeze
 
@@ -32,14 +33,21 @@ class PathsInLotaTest < Minitest::Test
     # On the ring, outside it, and in the middle of its hole.
     define_method(:"test_a_hole_isnt_filled#{where}") { assert_equal %w[red white white], pixels(draw.call(Styled.new(Look.new(fill: RED), RING)), [30, 50], [10, 50], [50, 50]) }
 
+    # On one of its lines, outside it, and halfway between its ends.
+    define_method(:"test_an_open_line_isnt_closed#{where}") { assert_equal %w[red white white], pixels(draw.call(line(CHECK, 8)), [33, 63], [10, 10], [50, 37]) }
+
     # The square's corner is at 30, 30, and half its line is 10 wide: 9 pixels from
     # the corner, outside the line, and 12 pixels from the corner.
     define_method(:"test_a_corner_is_round#{where}") { assert_equal %w[red white white], pixels(draw.call(line(SQUARE, 20)), [23, 23], [10, 10], [21, 21]) }
 
+    # The line ends at 80, 25, and half of it is 4 wide: 3 pixels beyond the end,
+    # outside the line, and 8 pixels beyond the end.
+    define_method(:"test_an_end_is_round#{where}") { assert_equal %w[red white white], pixels(draw.call(line(CHECK, 8)), [81, 22], [10, 10], [86, 20]) }
+
     # A dot of 0.8 by a matrix that makes it 80: all round it, 2 pixels inside its
     # edge, and 2 pixels outside.
-    define_method(:"test_a_corner_is_round_at_the_size_that_a_matrix_gives_it#{where}") do
-      dot = Placed.new(Matrix.new(100, 0, 0, 100, 0, 0), line(Path.new(commands: [[:move, 0.5, 0.5], *[[:line, 0.5, 0.5]] * 2]), 0.8))
+    define_method(:"test_an_end_is_round_at_the_size_that_a_matrix_gives_it#{where}") do
+      dot = Placed.new(Matrix.new(100, 0, 0, 100, 0, 0), line(Path.new(commands: [[:move, 0.5, 0.5], [:line, 0.5, 0.5]]), 0.8))
       inside, outside = [38, 42].map { |far| (0...32).map { [50 + (far * Math.cos(it * Math::PI / 16)), 50 + (far * Math.sin(it * Math::PI / 16))].map(&:floor) } }
 
       assert_equal [%w[red], %w[white]], [inside, outside].map { pixels(draw.call(dot), *it).uniq }

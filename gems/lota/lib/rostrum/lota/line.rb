@@ -14,7 +14,7 @@ module Rostrum
         @ways = Bow.new(radius, fineness.half_turn(radius)).ways
       end
 
-      def marks = { replace: @outlines.flat_map { Side.along([*it, *it.first(1)]) }.map { it.points(@ways) } }
+      def marks = { replace: @outlines.flat_map(&:sides).map { it.points(@ways) } }
     end
   end
 end

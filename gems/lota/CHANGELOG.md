@@ -9,8 +9,9 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- A line's corners are round, at any size that a matrix gives the picture. They came to a point.
-- A see-through line is as opaque where its sides meet or cross as it is anywhere else.
+- A line that isn't closed stays open, so a check mark is two lines. The camera drew a line back to its start.
+- A line's corners and ends are round, at any size that a matrix gives the picture. The corners came to a point.
+- A see-through line is as opaque where it turns, ends, or crosses itself as it is anywhere else.
 
 ## [0.2.4] - 2026-12-28
 

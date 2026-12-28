@@ -57,11 +57,28 @@ class CameraTest < Minitest::Test
   # would be, and as near as a round one is.
   def test_a_lines_corners_are_round = assert_equal [false, true], painted(line(Rect.new(10.0, 10.0, 20.0, 20.0), 6.0), [7.5, 7.5], [8.0, 8.0])
 
+  def test_a_lines_ends_are_round
+    path = Path.new(commands: [[:move, 10.0, 10.0], [:line, 30.0, 10.0]])
+
+    assert_equal [true, false, false], painted(line(path, 6.0), [32.9, 10.0], [33.1, 10.0], [32.5, 12.5])
+  end
+
+  def test_a_line_that_goes_nowhere_is_a_dot = assert_equal [true, true, false], painted(line(Path.new(commands: [[:move, 10.0, 10.0], [:line, 10.0, 10.0]]), 6.0), [10.0, 12.5], [12.5, 10.0], [12.5, 12.5])
+
+  def test_a_move_draws_no_line = assert_empty polygons(line(Path.new(commands: [[:move, 10.0, 10.0]]), 6.0))
+
+  # A triangle, closed, and then a line from where it started, as in SVG.
+  def test_a_line_goes_on_from_the_start_of_a_closed_outline
+    path = Path.new(commands: [[:move, 10.0, 10.0], [:line, 30.0, 10.0], [:line, 30.0, 30.0], [:close], [:line, 10.0, 30.0]])
+
+    assert_equal [true, true, false], painted(line(path, 2.0), [20.0, 20.0], [10.0, 20.0], [20.0, 30.0])
+  end
+
   # A dot around 0, 0 is as round at any size: the middles of its sides, which are
   # nearest to its middle, are a tenth of a pixel inside the circle at most.
   def test_a_lines_ends_are_as_round_at_any_size_that_a_matrix_gives_them
     off = [1.0, 30.0, 2000.0].map do |size|
-      corners = polygons(Placed.new(Matrix.new(size, 0.0, 0.0, size, 0.0, 0.0), line(Path.new(commands: [[:move, 0.0, 0.0], *[[:line, 0.0, 0.0]] * 2]), 2.0))).last.each_slice(2)
+      corners = polygons(Placed.new(Matrix.new(size, 0.0, 0.0, size, 0.0, 0.0), line(Path.new(commands: [[:move, 0.0, 0.0], [:line, 0.0, 0.0]]), 2.0))).last.each_slice(2)
       size * (1.0 - corners.each_cons(2).map { |from, to| Math.hypot(*from.zip(to).map(&:sum)) / 2.0 }.min)
     end
 
@@ -73,8 +90,8 @@ class CameraTest < Minitest::Test
   # LÖVE's terms for marking where the line's sides are, however often, and then
   # painting there once.
   def test_a_see_through_line_is_painted_once_where_its_sides_overlap
-    calls = draw(line(Path.new(commands: [[:move, 0.0, 0.0], [:line, 9.0, 9.0], [:line, 9.0, 0.0], [:line, 0.0, 9.0], [:close]]), 2.0))
-    sides = calls.select { it.first == :polygon }.first(4)
+    calls = draw(line(Path.new(commands: [[:move, 0.0, 0.0], [:line, 9.0, 9.0], [:line, 9.0, 0.0], [:line, 0.0, 9.0]]), 2.0))
+    sides = calls.select { it.first == :polygon }.first(3)
 
     assert_equal [[:push, :all], [:color_mask=, [false] * 4], [:stencil_state=, [:replace, :always, 1]], *sides, [:color_mask=, [true] * 4], [:stencil_state=, [:zero, :notequal, 0]], *sides, [:pop]], calls.drop(1)
   end
@@ -107,6 +124,12 @@ class CameraTest < Minitest::Test
     commands = square.call(0.0, 6.0) + square.call(2.0, 4.0)
 
     refute_equal(*%i[nonzero evenodd].map { asked(Path.new(commands:, fill_rule: it)) })
+  end
+
+  def test_an_open_line_is_drawn_otherwise_than_a_closed_one
+    open = [[:move, 0.0, 2.0], [:line, 1.0, 3.0], [:line, 3.0, 0.0]]
+
+    refute_equal(*[open, [*open, [:close]]].map { asked(in_look(Path.new(commands: it), fill: :none, stroke: RED)) })
   end
 
   def test_a_placed_picture_is_drawn_under_its_matrix

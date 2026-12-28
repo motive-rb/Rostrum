@@ -12,7 +12,7 @@ module Rostrum
 
       private def counted = fans.group_by { count.fetch(it.turn) }
 
-      private def fans = outlines.flat_map { Fan.each_of(it) }
+      private def fans = outlines.flat_map { Fan.each_of(it.corners) }
 
       private def count = COUNTS.fetch(rule)
     end

@@ -11,9 +11,9 @@ module Rostrum
         @look = look
       end
 
-      def rect(rect) = shape([Polygons.corners(rect)], :nonzero)
+      def rect(rect) = shape([Outline.round(rect)], :nonzero)
 
-      def path(path) = shape(Polygons.of(path), path.fill_rule)
+      def path(path) = shape(Outlines.of(path), path.fill_rule)
 
       def words(words) = @studio.words(words).write(@look)
 

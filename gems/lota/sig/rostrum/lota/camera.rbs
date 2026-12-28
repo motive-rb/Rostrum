@@ -7,9 +7,6 @@ module Rostrum
     # yielding its pixels raw, and Rostrum::_Ruler, measuring text in the
     # fonts it draws with. It draws every shadow, clip, opacity, and blend, each
     # on a canvas laid on the one below it.
-    #
-    # It draws a path otherwise than the other cameras in one way: it draws a
-    # line back to the start of an outline that isn't closed.
     class Camera
       # A camera that draws through +lota+, with the font file of each family
       # in +fonts+, by family name.

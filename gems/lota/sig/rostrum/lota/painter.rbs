@@ -41,7 +41,7 @@ module Rostrum
 
       private def wearing: (Rostrum::Look look) -> Painter
 
-      private def shape: (Array[Array[Way]] outlines, Symbol rule) -> void
+      private def shape: (Array[Outline] outlines, Symbol rule) -> void
 
       @studio: Studio
 

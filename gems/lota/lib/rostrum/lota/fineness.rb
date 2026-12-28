@@ -8,6 +8,7 @@ module Rostrum
     class Fineness
       OFF = 0.1
       MOST = 1024
+      CUBIC = 0.75
       HALF_TURN = Math::PI * Math::PI / 8.0
 
       def self.steps(square)
@@ -18,6 +19,8 @@ module Rostrum
       def initialize(transforms) = @transforms = transforms
 
       def half_turn(radius) = Fineness.steps(HALF_TURN * parts(radius))
+
+      def cubic(bend) = Fineness.steps(CUBIC * parts(bend))
 
       private def parts(length) = length.abs * scale / OFF
 

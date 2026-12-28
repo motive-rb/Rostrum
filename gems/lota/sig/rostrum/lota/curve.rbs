@@ -18,8 +18,15 @@ module Rostrum
       # end.
       def initialize: (Way start, Array[Way] controls) -> void
 
-      # Points along the curve, without the start.
-      def points: () -> Array[Way]
+      # Where each of +steps+ along the curve ends, the last at its end.
+      def points: (Integer steps) -> Array[Way]
+
+      # How far it is from straight: the most that the way from one corner to the
+      # next differs from the way after it. It is 0 for a straight line whose
+      # corners are evenly spaced.
+      def bend: () -> Float
+
+      private def ways: () -> Array[Way]
 
       private def point: (Array[Float] weights) -> Way
 

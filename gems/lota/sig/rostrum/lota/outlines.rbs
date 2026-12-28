@@ -5,14 +5,11 @@ module Rostrum
   module Lota
     # The outlines of a path, the curves in straight steps.
     class Outlines
-      # How many straight steps a curve takes.
-      STEPS: Integer
+      # The outlines of +path+, its curves as fine as +fineness+ says.
+      def self.of: (Rostrum::Path path, Fineness fineness) -> Array[Outline]
 
-      # The outlines of +path+.
-      def self.of: (Rostrum::Path path) -> Array[Outline]
-
-      # The outlines of +commands+.
-      def initialize: (Array[Rostrum::command] commands) -> void
+      # The outlines of +commands+, their curves as fine as +fineness+ says.
+      def initialize: (Array[Rostrum::command] commands, Fineness fineness) -> void
 
       # The outlines, in order.
       def to_a: () -> Array[Outline]
@@ -32,11 +29,15 @@ module Rostrum
 
       private def go: (untyped name, *untyped numbers) -> void
 
+      private def curve: (Curve curve) -> Array[Way]
+
       private def add: (Array[Way] points) -> Array[Way]
 
       private def going: () -> Outline
 
       private def last: () -> Outline
+
+      @fineness: Fineness
 
       @outlines: Array[Outline]
     end

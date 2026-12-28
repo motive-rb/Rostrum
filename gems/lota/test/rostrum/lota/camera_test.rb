@@ -108,11 +108,16 @@ class CameraTest < Minitest::Test
     assert_equal [[:push, :all], *marked, *painted, [:pop]], draw(Path.new(commands: ring)).drop(1)
   end
 
-  def test_a_curve_is_drawn_as_points_along_it
-    path = Path.new(commands: [[:move, 0.0, 0.0], [:line, 1.0, 0.0], [:cubic, 1.0, 1.0, 0.0, 1.0, 0.0, 0.5], [:close], [:move, 9.0, 9.0]])
-    points = polygons(path).last
+  # Points all along the curve are a tenth of a pixel from the polygon at most.
+  def test_a_curve_is_as_smooth_at_any_size_that_a_matrix_gives_it
+    corners = [[0.0, 0.0], [0.0, 8.0], [6.0, 8.0], [6.0, 0.0]]
+    path = Path.new(commands: [[:move, *corners.first], [:cubic, *corners.drop(1).flatten]])
+    off = [1.0, 40.0, 900.0].map do |size|
+      sides = polygons(Placed.new(Matrix.new(size, 0.0, 0.0, size, 0.0, 0.0), path)).last.each_slice(2).each_cons(2).to_a
+      size * (0..200).map { |step| sides.map { |from, to| apart(on_curve(corners, step / 200.0), from, to) }.min }.max
+    end
 
-    assert_equal [36, [0.0, 0.0, 1.0, 0.0], [0.0, 0.5]], [points.size, points.first(4), points.last(2)]
+    assert_operator off.max, :<=, 0.1
   end
 
   def test_a_path_with_no_area_is_drawn_as_nothing = assert_empty polygons(Path.new(commands: [[:move, 0.0, 0.0], [:line, 2.0, 0.0], [:line, 1.0, 0.0], [:close]]))
@@ -334,6 +339,16 @@ class CameraTest < Minitest::Test
   private def painted(picture, *points)
     shapes = polygons(picture).map { |shape| shape.each_slice(2).to_a.then { it.zip(it.rotate) } }
     points.map { |x, y| shapes.any? { |sides| sides.all? { |(left, top), (right, bottom)| ((right - left) * (y - top)) >= ((bottom - top) * (x - left)) } } }
+  end
+
+  # The point at +time+ along the cubic Bézier curve of +corners+.
+  private def on_curve(corners, time) = corners.one? ? corners.first : on_curve(corners.each_cons(2).map { |from, to| from.zip(to).map { |start, finish| start + ((finish - start) * time) } }, time)
+
+  # How far +point+ is from the side between +from+ and +to+.
+  private def apart(point, from, to)
+    side, way = [to, point].map { |x, y| Complex(x - from[0], y - from[1]) }
+    along = ((way * side.conj).real / side.abs2).clamp(0.0, 1.0)
+    (way - (side * along)).abs
   end
 
   private def line(shape, width) = in_look(shape, fill: :none, stroke: RED, stroke_width: width)

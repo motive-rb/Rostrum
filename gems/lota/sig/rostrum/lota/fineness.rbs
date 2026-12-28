@@ -13,6 +13,10 @@ module Rostrum
       # The most steps that a curve is drawn in, however large it is.
       MOST: Integer
 
+      # How far one step is from a cubic curve at most, as a share of its bend, by
+      # Wang's formula.
+      CUBIC: Float
+
       # How far one step is from half a circle, as a share of the circle's
       # radius, by the first term of the cosine's series.
       HALF_TURN: Float
@@ -26,6 +30,9 @@ module Rostrum
 
       # The steps for half a circle of +radius+.
       def half_turn: (Float radius) -> Integer
+
+      # The steps for a cubic curve that bends by +bend+, as Curve#bend says.
+      def cubic: (Float bend) -> Integer
 
       private def parts: (Float length) -> Float
 

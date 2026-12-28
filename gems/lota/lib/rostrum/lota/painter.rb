@@ -13,7 +13,7 @@ module Rostrum
 
       def rect(rect) = shape([Outline.round(rect)], :nonzero)
 
-      def path(path) = shape(Outlines.of(path), path.fill_rule)
+      def path(path) = shape(Outlines.of(path, @studio.pen.fineness), path.fill_rule)
 
       def words(words) = @studio.words(words).write(@look)
 

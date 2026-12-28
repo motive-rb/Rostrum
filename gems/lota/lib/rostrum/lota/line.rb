@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-%w[cap bow fineness].each { require_relative it }
+%w[cap bow].each { require_relative it }
 
 module Rostrum
   module Lota

@@ -6,11 +6,10 @@
 module Rostrum
   module Lota
     class Outlines
-      STEPS = 16
+      def self.of(path, fineness) = new(path.commands, fineness).to_a
 
-      def self.of(path) = new(path.commands).to_a
-
-      def initialize(commands)
+      def initialize(commands, fineness)
+        @fineness = fineness
         @outlines = []
         commands.each { go(*it) }
       end
@@ -21,11 +20,13 @@ module Rostrum
 
       def line(point) = add([point])
 
-      def cubic(*controls) = add(Curve.new(going.finish, controls).points)
+      def cubic(*controls) = curve(Curve.new(going.finish, controls))
 
       def close = @outlines[-1] = last.with(closed: true)
 
       private def go(name, *numbers) = public_send(name, *Way.each_of(numbers))
+
+      private def curve(curve) = add(curve.points(@fineness.cubic(curve.bend)))
 
       private def add(points) = going.corners.concat(points)
 

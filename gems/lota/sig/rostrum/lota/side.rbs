@@ -19,6 +19,9 @@ module Rostrum
       # Where it ends.
       attr_reader to: Way
 
+      # The way from its start to its end.
+      def way: () -> Way
+
       # The points round a line along it, across and down in turn, which go round a
       # dot when the side goes nowhere. +ways+ are those round the end of a line
       # that heads right.

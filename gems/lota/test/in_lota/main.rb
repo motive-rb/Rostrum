@@ -53,6 +53,16 @@ class PathsInLotaTest < Minitest::Test
       assert_equal [%w[red], %w[white]], [inside, outside].map { pixels(draw.call(dot), *it).uniq }
     end
 
+    # A circle with a radius of 1, by a matrix that makes it 50,000 pixels, and its
+    # edge through the middle of the frame: 3 pixels inside it, and 3 outside.
+    define_method(:"test_a_curve_is_smooth_at_the_size_that_a_matrix_gives_it#{where}") do
+      far = 4.0 / 3.0 * (Math.sqrt(2.0) - 1.0)
+      circle = Path.new(commands: [[:move, 1, 0], [:cubic, 1, far, far, 1, 0, 1], [:cubic, -far, 1, -1, far, -1, 0], [:cubic, -1, -far, -far, -1, 0, -1], [:cubic, far, -1, 1, -far, 1, 0]])
+      right, down = [Math.cos(0.05), Math.sin(0.05)].map { it * 50_000 }
+
+      assert_equal %w[red white], pixels(draw.call(Styled.new(Look.new(fill: RED), Placed.new(Matrix.new(50_000, 0, 0, 50_000, 50 - right, 50 - down), circle))), [47, 50], [53, 50])
+    end
+
     # On a side, where two sides cross, at a corner, and at an end.
     define_method(:"test_a_see_through_line_is_as_opaque_everywhere#{where}") do
       colors = pixels(draw.call(line(CROSS, 10, RED.with(alpha: 0.5))), [35, 35], [50, 50], [80, 80], [20, 80])

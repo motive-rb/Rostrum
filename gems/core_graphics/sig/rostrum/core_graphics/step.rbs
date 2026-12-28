@@ -46,6 +46,9 @@ module Rostrum
       # CGContextSetInterpolationQuality.
       def CGContextSetInterpolationQuality: (Object context, Integer quality) -> void
 
+      # CGContextSetShouldSubpixelQuantizeFonts.
+      def CGContextSetShouldSubpixelQuantizeFonts: (Object context, bool quantize) -> void
+
       # CGContextSaveGState.
       def CGContextSaveGState: (Object context) -> void
 

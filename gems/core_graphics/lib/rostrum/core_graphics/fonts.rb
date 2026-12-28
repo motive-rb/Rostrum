@@ -17,7 +17,7 @@ module Rostrum
 
       def metrics(font) = face(font).metrics
 
-      def middle(font, scale) = face(font).middle(scale)
+      def middle(font) = face(font).middle
 
       private def face(font) = @faces[font.with(spacing: 0.0)] ||= made(font)
 

@@ -23,7 +23,7 @@ module Rostrum
 
       def metrics(font) = @fonts.metrics(font)
 
-      def middle(font, scale) = @fonts.middle(font, scale)
+      def middle(font) = @fonts.middle(font)
 
       private def attributes(font) = { @step.const_get(:KCTFontAttributeName) => @fonts[font], @step.const_get(:KCTForegroundColorFromContextAttributeName) => true }.merge(spaced(font.spacing))
 

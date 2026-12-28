@@ -69,15 +69,11 @@ class CameraTest < Minitest::Test
     assert_equal [[:CGContextSaveGState], [:CGContextConcatCTM, [:CGAffineTransform, 1.0, 0.0, 0.0, -1.0, 85.0, 53.5]]], words.first(2)
   end
 
-  def test_glyphs_stand_between_pixels
-    skip "Fails until issue 24 is fixed: https://github.com/motive-rb/Rostrum/issues/24"
-    assert_includes calls(shoot.calls), [:CGContextSetShouldSubpixelQuantizeFonts, false]
-  end
+  def test_glyphs_stand_between_pixels = assert_includes calls(shoot.calls), [:CGContextSetShouldSubpixelQuantizeFonts, false]
 
   # At four times its size, rounding the lines there would stand the words
   # elsewhere than rounding them at the size of their font.
   def test_words_stand_in_one_place_however_large_they_are_drawn
-    skip "Fails until issue 24 is fixed: https://github.com/motive-rb/Rostrum/issues/24"
     @step = StandInStep.new(StandInStep::Matrix.new(4.0, 0.0, 0.0, -4.0, 0.0, 8.0))
     words = context(draw(Words.new(text: "$", font: MENLO, x: 100.0, y: 50.0)))
 

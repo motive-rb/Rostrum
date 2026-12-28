@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Fixed
+
+- Words move as smoothly as shapes while a picture slides or zooms, where they stood still and then jumped by up to a pixel. A word's baseline stays in one place in its picture at every scale, so in a scaled picture it can stand a fraction of a pixel from where an earlier release put it.
+
 ## [0.2.4] - 2026-12-28
 
 ### Fixed

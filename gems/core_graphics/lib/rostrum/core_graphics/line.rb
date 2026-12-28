@@ -27,7 +27,7 @@ module Rostrum
 
       private def left = @words.x - (@type.width(line) / 2.0)
 
-      private def baseline = @words.y + @type.middle(@words.font, @canvas.scale)
+      private def baseline = @words.y + @type.middle(@words.font)
     end
   end
 end

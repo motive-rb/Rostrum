@@ -17,6 +17,9 @@ module Rostrum
         @step.CGContextSetLineJoin(context, @step.const_get(:KCGLineJoinRound))
         @step.CGContextSetLineCap(context, @step.const_get(:KCGLineCapRound))
         @step.CGContextSetInterpolationQuality(context, @step.const_get(:KCGInterpolationHigh))
+        # Core Graphics moves each glyph to a whole pixel otherwise, so words
+        # would jump while the shapes beside them slide.
+        @step.CGContextSetShouldSubpixelQuantizeFonts(context, false)
       end
 
       def inside
@@ -37,8 +40,6 @@ module Rostrum
       end
 
       def upright(left, bottom, &) = under(Rostrum::Matrix.new(1.0, 0.0, 0.0, -1.0, left, bottom), &)
-
-      def scale = matrix.stretch
 
       def matrix = Canvas.matrix(@step.CGContextGetCTM(@context))
 

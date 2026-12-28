@@ -21,9 +21,8 @@ module Rostrum
       # measured once.
       def metrics: (Rostrum::Font font) -> Rostrum::Metrics
 
-      # How far below its middle a line of +font+ stands, at +scale+ pixels
-      # a unit (Face#middle).
-      def middle: (Rostrum::Font font, Float scale) -> Float
+      # How far below its middle a line of +font+ stands (Face#middle).
+      def middle: (Rostrum::Font font) -> Float
 
       private def face: (Rostrum::Font font) -> Face
 

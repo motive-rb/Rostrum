@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- A word's middle is where `Rostrum::Metrics#middle` says at every scale. The player rounded the font's ascent and descent again at each size the words were drawn at, so words shifted against the shapes beside them as a picture zoomed. In a scaled picture, words can stand a fraction of a pixel from where an earlier release put them.
+
 ## [0.3.1] - 2026-12-28
 
 ### Changed

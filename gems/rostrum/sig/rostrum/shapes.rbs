@@ -110,7 +110,9 @@ module Rostrum
   # A line of text in a font, centered on #x, #y: across, the middle of
   # the advance of its letters, the spacing after each included; along,
   # halfway between the font's ascent line and its descent line, each
-  # rounded to whole pixels, as a browser rounds them.
+  # rounded to whole pixels at the font's size, as Metrics#middle has it.
+  # A matrix over the words stretches that rounding with everything else, so
+  # their baseline stays in one place in their picture.
   class Words < Kept
     include Drawable
 

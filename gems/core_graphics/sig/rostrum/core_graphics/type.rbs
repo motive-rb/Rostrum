@@ -26,10 +26,9 @@ module Rostrum
       # whatever its spacing, each font measured once.
       def metrics: (Rostrum::Font font) -> Rostrum::Metrics
 
-      # How far below its middle a line of +font+ stands, at +scale+ pixels a
-      # unit: half the difference of its ascent and descent, each rounded to
-      # whole pixels, as a browser rounds them.
-      def middle: (Rostrum::Font font, Float scale) -> Float
+      # How far below its middle a line of +font+ stands: half the difference
+      # of its ascent and descent, each rounded to whole pixels at its size.
+      def middle: (Rostrum::Font font) -> Float
 
 
       private def attributed: (Rostrum::Words words) -> Object

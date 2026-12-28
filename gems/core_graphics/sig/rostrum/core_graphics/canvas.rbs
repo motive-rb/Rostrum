@@ -14,7 +14,8 @@ module Rostrum
       def self.matrix: (_Transform transform) -> Rostrum::Matrix
 
       # A canvas of +context+, drawn on through +step+, joining and ending
-      # lines round and scaling images smoothly.
+      # lines round, scaling images smoothly, and drawing glyphs where they
+      # fall, between pixels too.
       def initialize: (_Step step, Object context) -> void
 
       # The Step module.
@@ -35,9 +36,6 @@ module Rostrum
       # Yields with y growing up from +left+, +bottom+, as Core Graphics
       # draws images and Core Text draws type upright.
       def upright: [T] (Float left, Float bottom) { () -> T } -> T
-
-      # How much the current matrix stretches lengths, to pixels.
-      def scale: () -> Float
 
       # The current matrix, to pixels, across and up.
       def matrix: () -> Rostrum::Matrix

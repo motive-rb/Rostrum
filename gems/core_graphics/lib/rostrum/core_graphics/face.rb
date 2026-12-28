@@ -8,11 +8,7 @@ module Rostrum
     class Face < Data.define(:font, :metrics)
       def self.of(step, font) = new(font, Rostrum::Metrics.new(ascent: step.CTFontGetAscent(font), descent: step.CTFontGetDescent(font), cap_height: step.CTFontGetCapHeight(font)))
 
-      def middle(scale) = -scaled(scale).middle(0.0) / scale
-
-      private def scaled(scale) = metrics.with(ascent: grown(:ascent, scale), descent: grown(:descent, scale))
-
-      private def grown(line, scale) = metrics.public_send(line) * scale
+      def middle = -metrics.middle(0.0)
     end
   end
 end

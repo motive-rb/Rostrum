@@ -24,11 +24,13 @@ module Rostrum
     # How far the capital letters rise above the baseline, in pixels.
     attr_reader cap_height: Float
 
-    # The +y+ at which +Words+ in this font stand on +baseline+ when a
-    # camera draws them unscaled: the baseline moved by half the
-    # difference of the descent and the ascent, each rounded to whole
-    # pixels, which is where the words' +y+ falls between their ascent
-    # line and their descent line.
+    # The +y+ at which +Words+ in this font stand on +baseline+: the baseline
+    # moved by half the difference of the descent and the ascent, each
+    # rounded to whole pixels at the font's size, which is where the words'
+    # +y+ falls between their ascent line and their descent line. Every
+    # camera stands them there, under whatever matrix: it stretches that
+    # offset with the picture and never rounds the lines again at another
+    # size.
     def middle: (Float baseline) -> Float
 
     private def rise: () -> Integer

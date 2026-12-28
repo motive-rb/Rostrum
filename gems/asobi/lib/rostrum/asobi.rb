@@ -5,4 +5,4 @@
 
 require "asobi"
 require "rostrum"
-%w[look_drawing font_tags plate paints font_names shapes images texts matrices effects layers blending looks dressing photos reader writer paper inset loop page inheritance pipes chrome tab album sheet specimen ruler camera film_song screening].each { require_relative "asobi/#{it}" }
+%w[look_drawing font_tags word_lines plate paints font_names shapes images texts matrices effects layers blending looks dressing photos reader writer paper inset loop page inheritance pipes chrome tab album sheet specimen ruler camera film_song screening].each { require_relative "asobi/#{it}" }

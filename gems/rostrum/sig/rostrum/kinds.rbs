@@ -28,6 +28,32 @@ module Rostrum
     # letters in their place first, such as one that Path.of makes from another
     # gem's outlines.
     def outlines: () -> Array[Styled]
+
+    # The rectangle that the picture reaches on the frame, or +nil+ when it draws
+    # nothing, as an empty Group does, and a shape in a clear color. It can go
+    # beyond the frame's edges.
+    #
+    #   gold = Rostrum::Look.new(fill: :none, stroke: Rostrum::Color.new(212, 175, 55))
+    #   Rostrum::Group.new(pictures: [sign, Rostrum::Styled.new(gold, sign.bounds)]) # a picture, in a gold frame
+    #
+    # A line counts at its width, and a curve as far as it goes, however far away
+    # its control points are. A shadow counts as far as it shows, which is 1.5
+    # times its blur beyond what casts it.
+    #
+    # +ruler+, such as a camera, says how large the picture's words are, and has to
+    # be given for a picture with any. They count from their font's ascent line to
+    # its descent line, and as wide as the ruler says, though a letter can hang
+    # over that, as in italics. Put a Path of the letters in their place to have
+    # every letter count as far as it goes. Without a ruler, a picture with words
+    # raises ArgumentError.
+    #
+    # The rectangle can be larger than what shows where
+    #
+    # * a clip hides part of a shape: what is left counts as the rectangle that the
+    #   shape's bounds and the window's have in common.
+    # * a path's outlines cancel each other out: it counts as far as they go.
+    # * an image is clear at its edges: it counts whole.
+    def bounds: (?ruler: _Ruler?) -> Rect?
   end
 
   # What a Drawable has.

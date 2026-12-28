@@ -1,0 +1,38 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # Words whose size a ruler has said.
+    class Measured < Data
+      # +words+, as large as +ruler+ says.
+      def self.by: (_Ruler ruler, Words words) -> Measured
+
+      # How tall a line is whose font has +metrics+.
+      def self.tall: (Metrics metrics) -> Float
+
+      # +words+, +width+ wide and +height+ tall.
+      def self.new: (Words words, Float width, Float height) -> instance
+
+      def initialize: (Words words, Float width, Float height) -> void
+
+      # The words.
+      attr_reader words: Words
+
+      # How wide they are.
+      attr_reader width: Float
+
+      # How tall their line is.
+      attr_reader height: Float
+
+      # The rectangle that they fill. Words are halfway between their ascent line and
+      # their descent line, each rounded to a whole pixel of the frame, so the
+      # rectangle can be half a pixel off.
+      def rect: () -> Rect
+
+      private def left: () -> Float
+
+      private def top: () -> Float
+    end
+  end
+end

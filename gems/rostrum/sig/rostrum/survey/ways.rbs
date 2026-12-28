@@ -21,6 +21,16 @@ module Rostrum
       # The longest of +ways+, or a step that goes nowhere when there are none.
       def self?.longest: (Array[Complex] ways) -> Complex
 
+      # How long a step is that goes each of +lengths+ in turn, each at a right
+      # angle to all before it.
+      def self?.span: (Array[untyped] lengths) -> Float
+
+      # The points of the first half of the curve that has +points+.
+      def self?.half: (Array[Complex] points) -> Array[Complex]
+
+      # The point halfway between each of +points+ and the next.
+      def self?.middles: (Array[Complex] points) -> Array[Complex]
+
       # The area of the shape that has the sides +one+ and +other+, and two more
       # alongside them. It is below 0 when +other+ is a turn from +one+ the other
       # way than clockwise.

@@ -14,6 +14,12 @@ module Rostrum
 
       module_function def longest(ways) = ways.max_by(&:abs) || 0i
 
+      module_function def span(lengths) = Math.sqrt(lengths.sum { it * it })
+
+      module_function def half(points) = points.one? ? points : [points.first, *half(middles(points))]
+
+      module_function def middles(points) = points.each_cons(2).map { it.sum * 0.5 }
+
       module_function def area(one, other)
         (one.conj * other).imag #: Float
       end

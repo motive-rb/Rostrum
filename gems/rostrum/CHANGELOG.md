@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- Every picture answers its `bounds`: the rectangle that it reaches on the frame, its lines' widths and its shadows included, and no more of it than its clips leave. It is `nil` when the picture draws nothing. Only the camera has the font of a picture's words, so a picture with words raises `ArgumentError` unless you give a ruler, such as the camera, as `ruler:`.
+
 ## [0.2.6] - 2026-12-28
 
 ### Added

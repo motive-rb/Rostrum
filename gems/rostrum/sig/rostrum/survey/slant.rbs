@@ -38,6 +38,9 @@ module Rostrum
       # This slant around +other+: +other+ goes first.
       def *: (Slant other) -> Slant
 
+      # Where it takes the sides of a pixel: a step right, and a step down.
+      def sides: () -> [Complex, Complex]
+
       # Whether it flattens everything onto a line or a point.
       def flat?: () -> bool
 

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    class Box < Data
+      # The box of nothing.
+      NOWHERE: Box
+
+      # The box of +point+ alone, or of the step from the frame's corner to it.
+      def self.at: (Complex point) -> Box
+
+      # The box that reaches as far as +points+ do.
+      def self.around: (Array[Complex] points) -> Box
+
+      # The box that reaches as far as +boxes+ do.
+      def self.union: (Array[Box] boxes) -> Box
+    end
+  end
+end

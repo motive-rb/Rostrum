@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # A Bézier curve, or a straight line, by its ends and the control points between
+    # them.
+    class Curve < Data
+      # How far a curve may reach beyond its box, as a part of how far its points are
+      # from the frame's corner: a billionth.
+      HAIR: Float
+
+      # The curve of +points+, in order.
+      def self.new: (Array[Complex] points) -> instance
+
+      def initialize: (Array[Complex] points) -> void
+
+      # Its start, its control points, and its end.
+      attr_reader points: Array[Complex]
+
+      # +box+, grown to hold the curve too. +box+ has to hold its ends already. The
+      # curve itself can stay inside its control points, so it is halved wherever
+      # those are outside, until they are not.
+      def grow: (Box box) -> Box
+
+      # Its start and its end.
+      def ends: () -> [Complex, Complex]
+
+      # Its two halves, each from its end to its middle.
+      private def halves: () -> Array[Curve]
+
+      # The box of the point that its halves have in common.
+      private def middle: () -> Box
+
+      # Whether one of its points is outside +box+.
+      private def beyond?: (Box box) -> bool
+
+      private def hair: () -> Float
+    end
+  end
+end

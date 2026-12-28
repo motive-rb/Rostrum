@@ -6,6 +6,8 @@
 module Rostrum
   module Drawable
     def outlines = Survey::Marks.of(self, Survey::Tracer).outlines
+
+    def bounds(ruler: nil) = Survey::Marks.of(self, Survey::Measurer.new(ruler)).bounds
   end
 
   module Effect; end

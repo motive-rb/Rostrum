@@ -3,21 +3,23 @@
 
 module Rostrum
   module Survey
-    # A look around marks, and the matrix it is under.
-    class Around < Data
-      # +look+, under +matrix+.
-      def self.new: (Look look, Matrix matrix) -> instance
-
-      def initialize: (Look look, Matrix matrix) -> void
-
-      # The look.
-      attr_reader look: Look
-
-      # Where it is on the frame.
-      attr_reader matrix: Matrix
+    # A look around marks, and the matrix it is under. All the marks inside it share
+    # it, so that it measures its windows once.
+    class Around
+      # +look+, under +matrix+, whose windows +tracer+ traces.
+      def initialize: (Look look, Matrix matrix, _Tracer tracer) -> void
 
       # The look +worn+ of something on the frame, with this look around it.
       def put_on: (Look worn) -> Look
+
+      # The box that is left of +box+, or that it grows to, in this look.
+      def reach: (Box box) -> Box
+
+      # +shadow+, one of this look's, where it falls.
+      def cast: (Shadow shadow) -> Cast
+
+      # The box of each thing that the window of +clip+, one of this look's, draws.
+      def windows: (Clip clip) -> Array[Box]
     end
   end
 end

@@ -5,14 +5,29 @@
 
 module Rostrum
   module Survey
-    class Cast < Data.define(:shadow, :matrix)
-      def placed = way.rect.then { |right, down| shadow.with(right:, down:, blur:) }
+    class Cast < Data.define(:shadow, :slant)
+      REACH = 1.5
 
-      def way = Slant.of(matrix).way(step)
+      def placed(stretch) = shadow.with(**offset, blur: blur * stretch)
 
-      private def step = Complex(shadow.right, shadow.down)
+      def box = Box.at(way) + smear.box
 
-      private def blur = shadow.blur * matrix.stretch
+      def visible? = Ink.visible?(tint)
+
+      private def smear = Disc.new(blur * REACH, slant)
+
+      private def tint = shadow.color.faded(shadow.opacity)
+
+      private def offset
+        right, down = way.rect #: [Float, Float]
+        { right:, down: }
+      end
+
+      private def way = slant.way(fall)
+
+      private def fall = Complex(shadow.right, shadow.down)
+
+      private def blur = shadow.blur
     end
   end
 end

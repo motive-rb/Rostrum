@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # An upright box on the frame, by how far it reaches from the frame's top left
+    # corner: left, up, right, and down.
+    class Box < Data
+      # A box that reaches as far as +sides+ say.
+      def self.new: (Array[Float] sides) -> instance
+
+      def initialize: (Array[Float] sides) -> void
+
+      # How far it reaches to the left, up, to the right, and down.
+      attr_reader sides: [Float, Float, Float, Float]
+
+      # The box of all that is in this box when it is moved by each step from the
+      # frame's corner into +other+.
+      def +: (Box other) -> Box
+
+      # The box that reaches as far as both do.
+      def |: (Box other) -> Box
+
+      # The box that is in both, or NOWHERE.
+      def &: (Box other) -> Box
+
+      # How far this box reaches beyond +other+ on the side where it does most.
+      def beyond: (Box other) -> Float
+
+      # Whether it has no inside.
+      def empty?: () -> bool
+
+      # The box as a Rect, or +nil+ when it is empty.
+      def rect: () -> Rect?
+
+      # How wide and how tall it is.
+      private def size: () -> [Float, Float]
+
+      # Each side beside the same side of +other+.
+      private def beside: (Box other) -> Array[[Float, Float]]
+    end
+  end
+end

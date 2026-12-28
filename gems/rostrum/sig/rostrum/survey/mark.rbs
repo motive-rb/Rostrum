@@ -19,6 +19,12 @@ module Rostrum
       # Its path where it ends up on the frame, in the look it ends up in.
       def outline: () -> Styled
 
+      # The box that it reaches, in the looks around it.
+      def box: () -> Box
+
+      # What it leaves on the frame before those looks.
+      private def ink: () -> Ink
+
       # Its path on the frame.
       private def trace: () -> Trace
     end

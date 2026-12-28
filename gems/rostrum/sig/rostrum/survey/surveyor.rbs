@@ -8,20 +8,19 @@ module Rostrum
       include _Painter
 
       # A survey that adds what is drawn in +setting+ to +marks+.
-      def self.new: (Array[Mark] marks, _Tracer tracer, Setting setting) -> instance
+      def self.new: (Array[Mark] marks, Setting setting) -> instance
 
-      def initialize: (Array[Mark] marks, _Tracer tracer, Setting setting) -> void
+      def initialize: (Array[Mark] marks, Setting setting) -> void
 
       # The marks so far.
       attr_reader marks: Array[Mark]
 
-      # What traces each thing that is drawn.
-      attr_reader tracer: _Tracer
-
       # What is around what is drawn.
       attr_reader setting: Setting
 
-      private def mark: (Path? path) -> void
+      private def tracer: () -> _Tracer
+
+      private def mark: (Path? path, ?Setting around) -> void
 
       private def within: (Styled | Group arrangement) -> void
 

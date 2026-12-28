@@ -3,29 +3,49 @@
 
 module Rostrum
   module Survey
-    # A shadow under a matrix.
+    # A shadow under a slant.
     class Cast < Data
-      # +shadow+ on a look that is under +matrix+.
-      def self.new: (Shadow shadow, Matrix matrix) -> instance
+      # How far a shadow shows beyond what casts it, for each pixel of its blur:
+      # three standard deviations of its Gaussian, each half of the blur. Beyond
+      # that, less than half of one of a frame's 255 levels is left of it.
+      REACH: Float
 
-      def initialize: (Shadow shadow, Matrix matrix) -> void
+      # +shadow+ on a look that is under +slant+.
+      def self.new: (Shadow shadow, Slant slant) -> instance
+
+      def initialize: (Shadow shadow, Slant slant) -> void
 
       # The shadow.
       attr_reader shadow: Shadow
 
       # Where its look is on the frame.
-      attr_reader matrix: Matrix
+      attr_reader slant: Slant
 
-      # The shadow as it is on the frame.
-      def placed: () -> Shadow
+      # The shadow as it is on the frame, where lengths are +stretch+ times as
+      # long.
+      def placed: (Float stretch) -> Shadow
+
+      # The box of the shadow that a point at the frame's corner casts.
+      def box: () -> Box
+
+      # Whether it shows at all.
+      def visible?: () -> bool
+
+      # What its blur makes of a point.
+      private def smear: () -> Disc
+
+      # Its color, as opaque as the shadow is.
+      private def tint: () -> Color
+
+      # How far right and how far down it falls on the frame.
+      private def offset: () -> { right: Float, down: Float }
 
       # How far it falls from what casts it, on the frame.
-      def way: () -> Complex
+      private def way: () -> Complex
 
-      # How far it falls from what casts it, under its matrix.
-      private def step: () -> Complex
+      # How far it falls from what casts it, under its slant.
+      private def fall: () -> Complex
 
-      # How far it is blurred on the frame.
       private def blur: () -> Float
     end
   end

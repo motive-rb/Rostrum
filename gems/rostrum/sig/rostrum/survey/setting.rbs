@@ -9,14 +9,15 @@ module Rostrum
       # The matrix that leaves everything where it is.
       LEVEL: Matrix
 
-      # The setting of the whole picture.
-      FRAME: Setting
-
       # A setting under +matrix+, in the paints of +look+, with the looks
-      # +around+ it.
-      def self.new: (matrix: Matrix, look: Look, around: Array[Around]) -> instance
+      # +around+ it: that of a whole picture unless given. +tracer+ traces what is
+      # drawn in it.
+      def self.new: (tracer: _Tracer, ?matrix: Matrix, ?look: Look, ?around: Array[Around]) -> instance
 
-      def initialize: (matrix: Matrix, look: Look, around: Array[Around]) -> void
+      def initialize: (tracer: _Tracer, ?matrix: Matrix, ?look: Look, ?around: Array[Around]) -> void
+
+      # What traces what is drawn here.
+      attr_reader tracer: _Tracer
 
       # Where what is drawn here goes on the frame.
       attr_reader matrix: Matrix
@@ -33,8 +34,14 @@ module Rostrum
       # The setting inside this one that is in the look +inner+ too.
       def inside: (Look inner) -> Setting
 
+      # This setting for an image, which a fill and a line don't change.
+      def bare: () -> Setting
+
       # The look that what is drawn here ends up in, as it is on the frame.
       def worn: () -> Look
+
+      # The box that is left of +box+, or that it grows to, in the looks around it.
+      def reach: (Box box) -> Box
 
       # The paints inside +inner+, here.
       private def painted: (Look inner) -> Look

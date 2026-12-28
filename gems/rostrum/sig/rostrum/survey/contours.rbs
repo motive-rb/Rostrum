@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # The outlines of a path, put together from its steps, one method for each kind.
+    class Contours
+      # The outlines of the path that +trace+ has.
+      def self.of: (Trace trace) -> Contours
+
+      # A path with no steps yet.
+      def initialize: () -> void
+
+      # Starts an outline at +start+.
+      def move: (Complex start) -> void
+
+      # Goes on to the last of +points+, curved by those before it. A path that
+      # doesn't start with a move starts at the first of them.
+      def line: (*Complex points) -> void
+
+      # Goes on as #line does.
+      def cubic: (*Complex points) -> void
+
+      # Goes back to where the outline started, and starts another there.
+      def close: () -> void
+
+      # The box that they reach.
+      def box: () -> Box
+
+      # The box that what is inside them reaches.
+      def inside: () -> Box
+
+      # Each outline that goes anywhere.
+      private def to_a: () -> Array[Contour]
+    end
+  end
+end

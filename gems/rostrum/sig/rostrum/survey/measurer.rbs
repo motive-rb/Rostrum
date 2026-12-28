@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # Traces the shapes as another tracer does, and the box around an image or a line
+    # of words.
+    class Measurer < Data
+      include _Tracer
+
+      # A tracer that asks +ruler+ how large words are, and +shapes+ for the rest.
+      def self.new: (_Ruler? ruler) -> instance
+
+      def initialize: (ruler: _Ruler?, ?shapes: _Tracer) -> void
+
+      # What measures words, or +nil+ when they can't be measured.
+      attr_reader ruler: _Ruler?
+
+      # What traces the shapes.
+      attr_reader shapes: _Tracer
+
+      # The rectangle that +words+ fill.
+      private def measured: (Words words) -> Rect
+
+      # Raises ArgumentError, since there is no ruler.
+      private def refuse: (String text) -> bot
+    end
+  end
+end

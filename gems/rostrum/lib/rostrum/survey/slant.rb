@@ -16,7 +16,9 @@ module Rostrum
 
       def *(other) = Slant.new(way(other.right), way(other.down), point(other.corner))
 
-      def flat? = Ways.flat?([right, down])
+      def sides = [right, down]
+
+      def flat? = Ways.flat?(sides)
 
       def inverse = Undoing.new(self).undone
 

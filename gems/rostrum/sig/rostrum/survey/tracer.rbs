@@ -26,6 +26,9 @@ module Rostrum
       # The path around +rect+, clockwise from its top left corner.
       def self?.rect: (Rect rect) -> Path
 
+      # The rectangle that +upright+ fills.
+      def self?.box: (_Upright upright) -> Rect
+
       # +path+ itself.
       def self?.path: (Path path) -> Path
 

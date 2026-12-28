@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+module Rostrum
+  module Survey
+    # One outline of a path: curves and lines, each from where the one before it ends.
+    class Contour < Data
+      # The outline of +curves+.
+      def self.new: (Array[Curve] curves) -> instance
+
+      def initialize: (Array[Curve] curves) -> void
+
+      # Its curves and lines, in order.
+      attr_reader curves: Array[Curve]
+
+      # The box that it reaches.
+      def box: () -> Box
+
+      # Whether it is all on one line, so that it has no inside to fill.
+      def flat?: () -> bool
+
+      # The box of the ends of its curves.
+      private def ends: () -> Box
+
+      private def points: () -> Array[Complex]
+    end
+  end
+end

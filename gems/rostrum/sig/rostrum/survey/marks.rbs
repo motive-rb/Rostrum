@@ -18,6 +18,12 @@ module Rostrum
 
       # Each mark's outline, in order.
       def outlines: () -> Array[Styled]
+
+      # The box of each mark that shows, in order.
+      def boxes: () -> Array[Box]
+
+      # The rectangle that they reach, or +nil+ when none shows.
+      def bounds: () -> Rect?
     end
   end
 end

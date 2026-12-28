@@ -15,7 +15,7 @@ module Rostrum
 
       def fade(opacity) = wear(opacity: opacity * (@look.opacity || 1.0))
 
-      def shadow(shadow) = add(Cast.new(shadow, @matrix).placed)
+      def shadow(shadow) = add(Cast.new(shadow, Slant.of(@matrix)).placed(@matrix.stretch))
 
       def clip(clip) = add(clip.with(window: placed(clip.window)))
 

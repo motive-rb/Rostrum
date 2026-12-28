@@ -7,6 +7,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-28
+
 ### Fixed
 
 - Drawing in several Ractors at once no longer takes freezing the drawing modes that `Brush` keeps. Only the main Ractor could read them.
@@ -71,7 +73,8 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 - Shoot a film with Apple's Core Graphics and Core Text on macOS, and measure its type, with `Rostrum::CoreGraphics::Camera`. You give it Step, which the gem doesn't install.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.2.5...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-core_graphics/v0.3.0...HEAD
+[0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.3.0
 [0.2.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.5
 [0.2.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.4
 [0.2.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-core_graphics/v0.2.3

@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-28
+
 ### Fixed
 
 - `Rostrum::Print#make` raises `IOError` when ffmpeg stops partway, as when the video's folder doesn't exist, or the stage is an odd number of pixels wide. It raised `Errno::EPIPE` unless the film was very small. `Rostrum::Still#make` and `Rostrum::Recording` do the same.
@@ -146,7 +148,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.3.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.3.2...HEAD
+[0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.2
 [0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.0
 [0.2.13]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.2.13

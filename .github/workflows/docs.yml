@@ -12,7 +12,7 @@
 
 name: Docs site
 
-# A push made with a run's token, such as Cutter's version commit, starts no
+# A push made with a run's token, such as Cutter's release commit, starts no
 # workflow, so ci.yml starts this one after a release.
 on:
   push:

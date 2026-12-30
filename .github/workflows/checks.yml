@@ -10,25 +10,19 @@ name: Checks
 
 on:
   push:
-    branches: [trunk, "*/release/*"]
-  # Cutter starts this workflow on trunk after it pushes a revert, a version
-  # commit, or a record commit, since GitHub starts no workflow for a push
+    branches: [trunk, "*/release/**"]
+  # Cutter's build cop starts this workflow on a bisect/ branch, and on a
+  # branch after it pushes a revert, since GitHub starts no workflow for a push
   # made with a run's token.
   workflow_dispatch:
   workflow_call:
+    inputs:
+      ref:
+        description: The commit to check, which ci.yml takes from Cutter. Empty, it is the run's commit.
+        type: string
 
 permissions:
   contents: read
-
-# Each push has a group named for its commit, so no push waits behind
-# another's run or replaces it. A run started by workflow_dispatch and a
-# rerun of a run's failed jobs each have a separate group too, so that a
-# second run of one commit doesn't wait behind the first. github.workflow is
-# the caller's name when ci.yml calls this workflow, which gives CI's run of
-# the commit a group of its own.
-concurrency:
-  group: checks-${{ github.workflow }}-${{ github.sha }}${{ (github.event_name == 'workflow_dispatch' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
-  cancel-in-progress: false
 
 defaults:
   run:
@@ -46,6 +40,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       # bin/setup installs mise.toml's tools and the bundle. The cache holds
@@ -78,6 +73,7 @@ jobs:
       # no tags unless it has the whole history.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.ref }}
           fetch-depth: 0
           persist-credentials: false
 

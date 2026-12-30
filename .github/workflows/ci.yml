@@ -2,25 +2,28 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 # The release workflow: the checks, and each gem built and uploaded, for pushes
-# to trunk in batches and for each pushed release tag of a gem, ending with
-# Cutter's release workflow. Cutter tags and publishes a passing run's commit
-# as a GitHub release of each gem whose CHANGELOG.md lists something new under
-# Unreleased (.config/cutter.yml lists the gems). checks.yml gives each push a
-# separate verdict, and this workflow tests the pushes that arrive while a run
-# goes together.
+# to trunk in batches, for the tag of a gem's 1.0.0, and for runs that Cutter's
+# workflows start. When a gem's CHANGELOG.md lists something new under
+# Unreleased (.config/cutter.yml lists the gems), the first job commits the
+# next version to the branch, the others check and build that commit, and
+# Cutter's release workflow tags it once each has passed, and publishes a
+# GitHub release of each such gem. checks.yml gives each push a separate
+# verdict, and this workflow tests the pushes that arrive while a run goes
+# together.
 
 name: CI
 
 on:
   push:
-    # A gem's release branches, such as rostrum-asobi/release/1.0, and its
-    # release tags, such as rostrum-asobi/v0.1.0. In GitHub's filter, *
-    # matches no slash, and no gem's name has one.
-    branches: [trunk, "*/release/*"]
-    tags: ["*/v*"]
-  # Cutter starts this workflow on trunk after its version and record
-  # commits, since GitHub starts no workflow for a push made with a run's
-  # token.
+    # A gem's release branches, such as rostrum-asobi/release/1.0, and the one
+    # version that Cutter never makes, which a person tags, such as
+    # rostrum-asobi/v1.0.0. In GitHub's filter, * matches no slash, and no
+    # gem's name has one.
+    branches: [trunk, "*/release/**"]
+    tags: ["*/v1.0.0"]
+  # Cutter starts this workflow after a push of its own, such as its build
+  # cop's revert or a branch that it tries, since GitHub starts no workflow for
+  # a push made with a run's token.
   workflow_dispatch:
 
 permissions:
@@ -33,7 +36,7 @@ permissions:
 # workflow_dispatch each get a separate group, so that no push replaces them
 # while they wait.
 concurrency:
-  group: ci-${{ github.ref }}${{ (github.event_name == 'workflow_dispatch' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
+  group: ${{ github.workflow }}-${{ github.ref }}${{ (github.event_name != 'push' || github.run_attempt != '1') && format('-{0}-{1}', github.run_id, github.run_attempt) || '' }}
   cancel-in-progress: false
 
 defaults:
@@ -41,28 +44,36 @@ defaults:
     shell: bash
 
 jobs:
-  # The version each gem would release as, or nothing. Cutter's release job
-  # releases only what this job named, and both jobs pin one commit of Cutter.
-  version:
-    name: Version
-    uses: setdef/Cutter/.github/workflows/version.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
+  # The commit that the other jobs check and build. When a gem's CHANGELOG.md
+  # lists something new, Cutter makes it on top of the branch's newest commit,
+  # with each such gem's version in its version files and a dated heading in
+  # its changelog, and pushes it. Otherwise it is the run's commit, as it
+  # always is on a bisect/ branch.
+  prepare:
+    uses: setdef/Cutter/.github/workflows/prepare.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
     permissions:
-      contents: read
+      contents: write
+      actions: read
+      issues: write
 
   # The gate and the thorough checks. Cutter releases only when both passed.
   checks:
     name: Checks
+    needs: prepare
     uses: ./.github/workflows/checks.yml
+    with:
+      ref: ${{ needs.prepare.outputs.commit }}
 
   # The gems a release publishes, each in the folder of the artifact named by
   # its tag prefix, such as release/rostrum-asobi/, so that a run for trunk
-  # publishes in each gem's release only that gem's file. Cutter writes the
-  # version into each gemspec before it releases (.config/cutter.yml), so each
-  # gem built from a commit that Cutter releases states its release's version.
+  # publishes in each gem's release only that gem's file. Cutter's commit
+  # states each release's version in its gemspec, so each gem built from it does
+  # too.
   # Only Ruby is installed: MISE_ENABLE_TOOLS leaves out the other tools of
   # mise.toml.
   package:
     name: Package
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -70,6 +81,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.prepare.outputs.commit }}
           persist-credentials: false
 
       - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
@@ -93,19 +105,18 @@ jobs:
           overwrite: true
 
   # Cutter's release workflow (setdef/Cutter, docs/reference/release.md at
-  # the commit pinned here). Every other job is in its needs, since Cutter
-  # releases only when each passed. The job starts even when one failed, so
-  # that Cutter can stop the release and, for a tag, file an issue, where
-  # GitHub would skip the job and tell nobody. Cutter takes the GitHub App's
-  # token only where GitHub refuses the run's token, such as a tag at a commit
-  # whose workflow files differ from the default branch's. The App's key is a
-  # secret of the release environment, which only trunk, a gem's release
-  # branches, and a gem's release tags may use.
+  # the release pinned here). Every other job is in its needs, since Cutter
+  # releases only when each passed. It starts even when one failed, so that its
+  # summary says why nothing was released, where GitHub would skip the job. It
+  # uses the GitHub App's token only where GitHub refuses the run's; the App's
+  # key is a secret of the release environment, which only trunk, a gem's
+  # release branches, and a gem's release tags may use, so a run on a bisect/
+  # branch, where Cutter releases nothing, passes no environment.
   release:
     name: Release
-    needs: [version, checks, package]
+    needs: [prepare, checks, package]
     if: ${{ !cancelled() }}
-    uses: setdef/Cutter/.github/workflows/release.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
+    uses: setdef/Cutter/.github/workflows/release.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
     permissions:
       contents: write
       actions: write
@@ -124,7 +135,7 @@ jobs:
   docs:
     name: Start the docs site
     needs: release
-    if: ${{ !cancelled() && needs.release.outputs.published == 'true' }}
+    if: needs.release.outputs.published == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     continue-on-error: true

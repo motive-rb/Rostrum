@@ -1,12 +1,13 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-# Cutter's build cop (setdef/Cutter, docs/reference/build-cop.md at the commit
-# pinned here). When a run of Checks or CI on trunk fails, it runs the failed
-# jobs again, and when they fail again, it finds the commit that broke trunk,
-# pushes a revert of it, and starts both workflows on trunk.
-# .config/cutter.yml lists Checks as its per-push workflow, whose red run shows
-# the commit.
+# Cutter's build cop (setdef/Cutter, docs/reference/build-cop.md at the release
+# pinned here). When a run of Checks or CI on trunk or a gem's release branch
+# fails, it runs the failed jobs again, and when they fail again, it finds the
+# commit that broke the branch, pushes a revert of it, and starts CI there.
+# When the run was to make a release, it reverts Cutter's commit for that
+# first. .config/cutter.yml lists Checks as its per-push workflow, whose red
+# run shows the commit.
 
 name: Build cop
 
@@ -14,39 +15,25 @@ on:
   workflow_run:
     workflows: [CI, Checks]
     types: [completed]
-  # GitHub sends no workflow_run event when a run that a workflow's token
-  # started ends, such as the run after a revert or on a bisect/ branch.
-  # The watch job starts this workflow again after those; the schedule is
-  # for any that nothing started it after.
   schedule:
     - cron: "11,41 * * * *"
   workflow_dispatch:
 
 permissions: {}
 
-# No concurrency group: Cutter runs one build cop run at a time in the
-# repository, and a group here would also hold each newer run behind a
-# whole run, its watch's wait included.
-
 jobs:
   build-cop:
-    name: Build cop
-    uses: setdef/Cutter/.github/workflows/build-cop.yml@ea5412b8eb13e4fa490505cbf46f12c7009a6623 # v2.12.3
-    # contents: write, to push a revert and bisect/ branches. actions: write,
-    # to run failed jobs again and start CI, Checks, and, for the watch, this
-    # workflow. issues: write, to file the issues that say what it left for
-    # a person.
+    uses: setdef/Cutter/.github/workflows/build-cop.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
     permissions:
       contents: write
       actions: write
       issues: write
     with:
-      revert: true
-      watch: true
+      workflow: ci.yml
       # The App's token lets it revert a commit that changes a workflow
-      # file, which GitHub refuses the run's token. Its key is a secret of
-      # the release environment, which runs for trunk may use; this
-      # workflow runs for trunk, the default branch.
+      # file, and try the commit before one, where GitHub refuses the run's
+      # token. Its key is a secret of the release environment, which runs for
+      # trunk may use; this workflow runs for trunk, the default branch.
       app-id: ${{ vars.RELEASE_APP_ID }}
       app-environment: release
     secrets:

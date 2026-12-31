@@ -7,23 +7,7 @@ require_relative "edits"
 
 module Rostrum
   module Asobi
-    # The paint.js in asobi 0.5.1 cuts by the outline of any window of one shape,
-    # where asobi's SVG shows as much as the window covers.
-    Edits.add("paint.js", {
-      "x[1].k === DRAW && !/text|image/.test(p.reel.shapes[x[1].s][0])" => "x[1].k === DRAW && outlined(p, x[1])",
-      "function cut(p, w, L, a, b, c, d, e, f) {" => <<~'JS'.chomp,
-        // Is what node n draws just what its shape's outline has inside it?
-        function outlined(p, n) {
-          now(p, n);
-          var look = p.looks[n.l];
-          return !/^(text|image)$/.test(p.reel.shapes[n.s][0]) && look.s === null && /,1\)$/.test(look.f);
-        }
-
-        function cut(p, w, L, a, b, c, d, e, f) {
-      JS
-    })
-
-    # The player in asobi 0.5.1 adds up the slices of a kaleidoscope, and has no way to
+    # The player in asobi 0.5.3 adds up the slices of a kaleidoscope, and has no way to
     # say so of a look. CSS names the blend plus-lighter, as asobi's SVG does, and a
     # canvas names it lighter.
     Edits.add("check.js", { "B: word(/^(screen|" => "B: word(/^(plus-lighter|screen|" })

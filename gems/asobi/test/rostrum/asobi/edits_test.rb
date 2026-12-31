@@ -29,7 +29,7 @@ class AsobiEditsTest < Minitest::Test
   def test_the_live_view_serves_the_edited_player
     body = serve("/web/paint.js")
 
-    assert_includes body, "function outlined(p, n)"
+    assert_includes body, "function goes() { return true; }"
     assert_includes body, "200 OK"
   end
 

@@ -17,6 +17,7 @@ module Rostrum
         p.spacings = reel.fonts.map((names) => +(/asobi-spacing-(-?[\d.]+)/.exec(names.join()) || [0, 0])[1]);
       JS
       "m = t.ctx.measureText(sh[1]);" => "t.ctx.letterSpacing = p.spacings[sh[3]] * k + \"px\"; m = t.ctx.measureText(sh[1]);",
+      "if (!z) t.ctx.font = w[3], z" => "if (!z) t.ctx.letterSpacing = p.spacings[sh[3]] + \"px\", t.ctx.font = w[3], z",
       "  if (t.align !== w[2]) ctx.textAlign" => "  ctx.letterSpacing = p.spacings[sh[3]] + \"px\";\n  if (t.align !== w[2]) ctx.textAlign",
     })
   end

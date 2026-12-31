@@ -15,15 +15,16 @@ class Path2D {
 
 const plain = (value) => value instanceof OffscreenCanvas ? { canvas: value.number } : value instanceof Path2D ? value.steps : value;
 
-// A font's lines are as far from its baseline as its size is large, and its letters
-// have ink as far as they are wide, half to each side.
+// A font's lines are as far from its baseline as its size is large, and a letter is as
+// wide as that, with the spacing after it. The letters' ink is as wide as they are, half
+// to each side.
 const context = (canvas) => new Proxy({
   canvas,
   measureText(text) {
-    const [, size] = /([\d.]+)px/.exec(this.font);
+    const [, size] = /([\d.]+)px/.exec(this.font), width = text.length * (+size + parseFloat(this.letterSpacing || 0));
     return {
-      width: 10 * text.length, fontBoundingBoxAscent: 0.93 * size, fontBoundingBoxDescent: 0.24 * size,
-      actualBoundingBoxLeft: 5 * text.length, actualBoundingBoxRight: 5 * text.length, actualBoundingBoxAscent: 0.7 * size, actualBoundingBoxDescent: 0,
+      width, fontBoundingBoxAscent: 0.93 * size, fontBoundingBoxDescent: 0.24 * size,
+      actualBoundingBoxLeft: width / 2, actualBoundingBoxRight: width / 2, actualBoundingBoxAscent: 0.7 * size, actualBoundingBoxDescent: 0,
     };
   },
   getImageData: () => ({ data: [0, 0, 0, 1] }),

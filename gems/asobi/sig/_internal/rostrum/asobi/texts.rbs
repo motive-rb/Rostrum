@@ -5,15 +5,43 @@ module Rostrum
   module Asobi
     # Words.
     module Texts
+      # Words as asobi hands them to a painter.
+      class Painted < Data
+        # The arguments of a painter's +text+.
+        def self.new: (String string, Float size, String font, Symbol origin, Float x, Float y) -> instance
+                    | (*untyped words) -> instance
+
+        # The words.
+        attr_reader string: String
+
+        # Their size.
+        attr_reader size: Float
+
+        # Their font's names, as one list.
+        attr_reader font: String
+
+        # Which point of them is at #x, #y.
+        attr_reader origin: Symbol
+
+        # How far right that point is.
+        attr_reader x: Float
+
+        # How far down it is.
+        attr_reader y: Float
+
+        # Whether the words are centered on their point.
+        def centered?: () -> bool
+      end
+
       # Words asobi hands a painter, as Rostrum's; raises Unsupported for
       # words lined up by an edge.
-      def self?.read: (FontTags::Words words) -> Rostrum::Words
+      def self?.read: (Painted words) -> Rostrum::Words
 
       # Centered words, as Rostrum's.
-      def self?.centered: (FontTags::Words words) -> Rostrum::Words
+      def self?.centered: (Painted words) -> Rostrum::Words
 
       # The font of words asobi hands a painter.
-      def self?.font: (FontTags::Words words) -> Rostrum::Font
+      def self?.font: (Painted words) -> Rostrum::Font
 
       # +words+ as asobi's, which are centered on the origin, moved to their middle.
       def self?.write: (Rostrum::Words words) -> untyped

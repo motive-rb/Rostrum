@@ -6,6 +6,10 @@
 module Rostrum
   module Asobi
     module Texts
+      class Painted < Data.define(:string, :size, :font, :origin, :x, :y)
+        def centered? = origin == :center
+      end
+
       module_function def read(words) = words.centered? ? centered(words) : raise(Unsupported, "words lined up by their #{words.origin}")
 
       module_function def centered(words) = Rostrum::Words.new(text: words.string, font: font(words), x: words.x, y: words.y)

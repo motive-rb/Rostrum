@@ -38,9 +38,6 @@ module Rostrum
         # Each tag as an SVG attribute.
         def attributes: () -> String
 
-        # Whether the words are centered on their point.
-        def centered?: () -> bool
-
         # The tags, as [name, value], the weight first.
         def tags: () -> Array[[String, String]]
       end

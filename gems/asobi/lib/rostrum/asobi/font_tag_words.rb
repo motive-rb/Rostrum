@@ -7,8 +7,6 @@ module Rostrum
   module Asobi
     module FontTags
       class Words < Data.define(:string, :size, :font, :origin, :x, :y)
-        def centered? = origin == :center
-
         def svg = yield(untagged).sub("<text ", "<text #{attributes}")
 
         def untagged = with(font: font.gsub(TAG, ""))

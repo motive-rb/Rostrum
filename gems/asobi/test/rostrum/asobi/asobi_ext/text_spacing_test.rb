@@ -18,11 +18,15 @@ class AsobiTextSpacingTest < Minitest::Test
   def test_the_player_reads_the_spacing = assert_includes Asobi::Reel.inline_js(Asobi::Reel::PAINTER.last), "p.spacings[sh[3]]"
 
   # Four letters 10 wide, each with 3 after it, and 2 pixels of room on each side.
-  def test_words_that_move_are_drawn_on_a_layer_as_wide_as_they_are_spaced
-    script = "#{STAND_IN}\n#{Asobi::Reel.inline_js(Asobi::Reel::PAINTER.last)}\nconsole.log(JSON.stringify(draw(#{JSON.generate(Asobi::Reel.of(text('abcd', size: 10, spacing: 3).drift(right: 50), paper: [400, 300]))}, 400, 300)))"
-    layer = JSON.parse(Open3.capture2("node", "-", stdin_data: script).first).find { |call| call[1] == "clip" }
+  def test_words_that_move_are_drawn_on_a_layer_as_wide_as_they_are_spaced = assert_equal 56, layer(text("abcd", size: 10, spacing: 3).drift(right: 50))
 
-    assert_equal 56, layer[2].first[2]
+  # Four letters 10 wide, each with 40 after it.
+  def test_words_that_are_spaced_far_apart_are_whole_in_a_layer = assert_operator layer(text("abcd", size: 10, spacing: 40).blended(:multiply)), :>=, 200
+
+  # How wide the first layer is that the player draws +art+ on.
+  private def layer(art)
+    script = "#{STAND_IN}\n#{Asobi::Reel.inline_js(Asobi::Reel::PAINTER.last)}\nconsole.log(JSON.stringify(draw(#{JSON.generate(Asobi::Reel.of(art, paper: [400, 300]))}, 400, 300)))"
+    JSON.parse(Open3.capture2("node", "-", stdin_data: script).first).find { |call| call[1] == "clip" }[2].first[2]
   end
 
   def test_text_without_a_spacing_is_unchanged

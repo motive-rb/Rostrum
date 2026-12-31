@@ -27,6 +27,9 @@ module Asobi
       "m = t.ctx.measureText(sh[1]);" => "t.ctx.letterSpacing = p.spacings[sh[3]] * k + \"px\"; m = t.ctx.measureText(sh[1]);",
       "if (!z) t.ctx.font = w[3], z" => "if (!z) t.ctx.letterSpacing = p.spacings[sh[3]] + \"px\", t.ctx.font = w[3], z",
       "  if (t.align !== w[2]) ctx.textAlign" => "  ctx.letterSpacing = p.spacings[sh[3]] + \"px\";\n  if (t.align !== w[2]) ctx.textAlign",
+      "extent(p.shapes[n.s], p.looks[n.l]), n.a" => "extent(p.shapes[n.s], p.looks[n.l], p.spacings[p.shapes[n.s][3]]), n.a",
+      "function extent(sh, look) {" => "function extent(sh, look, spacing) {",
+      "i = r.length * sh[2] * 1.2;" => "i = r.length * (sh[2] * 1.2 + Math.max(spacing, 0));",
     }
 
     def self.tag(spacing)

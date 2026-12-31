@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- An opacity or a blend no longer cuts off the first and last letters of words with a wide `spacing:`.
+
 ## [0.5.3] - 2026-12-31
 
 ### Fixed

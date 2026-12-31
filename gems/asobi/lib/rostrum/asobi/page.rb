@@ -45,7 +45,7 @@ module Rostrum
         function measure(reel) {
           const picture = prepared(reel);
           picture.draw(context, canvas.width, canvas.height);
-          const [, , , font, width, ascent, descent] = picture.words.find(Boolean);
+          const [, , , font, , ascent, descent, , , width] = picture.words.find(Boolean);
           context.font = font;
           return { width, ascent, descent, cap_height: context.measureText("H").actualBoundingBoxAscent };
         }

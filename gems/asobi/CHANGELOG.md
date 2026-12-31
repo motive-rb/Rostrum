@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- With asobi 0.5.3, a page and the live view draw words as the camera does when a picture has more than eight lines of them. The words stood up to a quarter of a pixel off, and where they stood depended on the picture before.
+
 ## [0.5.2] - 2026-12-31
 
 ### Fixed

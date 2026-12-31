@@ -7,10 +7,10 @@ require_relative "edits"
 
 module Rostrum
   module Asobi
-    # The player in asobi 0.5.1 rounds a font's ascent and descent to whole pixels
-    # at the size the words are drawn at, so they move against the shapes beside
-    # them as a picture zooms. Rostrum::Metrics#middle rounds them at the font's
-    # size, and a matrix over the words stretches that rounding with them.
+    # The player in asobi 0.5.3 rounds a font's ascent and descent to whole pixels
+    # at the size that it measures the words at. Rostrum::Metrics#middle rounds them
+    # at the font's size, and a matrix over the words stretches that rounding with
+    # them.
     Edits.add("paint.js", {
       "up = Math.round(m.fontBoundingBoxAscent); down = Math.round(m.fontBoundingBoxDescent);" => <<~JS.chomp,
         t.ctx.font = p.weights[sh[3]] + sh[2] + "px " + p.families[sh[3]];
@@ -19,43 +19,21 @@ module Rostrum
       JS
     })
 
-    # Chrome moves each letter's baseline to a whole pixel, so words would jump while
-    # the shapes beside them slide. Its geometricPrecision moves letters across more
-    # smoothly, but not up or down, and draws them thinner than words at rest. Leaning
-    # the words a little moves them by quarters of a pixel, and tilts a long line.
+    # Chrome stands a level baseline on a whole pixel. The player in asobi 0.5.3 draws
+    # words that move on a layer, and moves the layer the rest of the way. It takes the
+    # words of a camera's picture for words at rest, and leans words by quarters of a
+    # pixel once the picture before had more than eight that moved. A film's picture is
+    # the same whichever was drawn before it, so here all words go on layers, but for
+    # those whose baseline is on a whole pixel already. A layer is a pixel larger than
+    # the canvas, so that one that moves up still covers the last row.
     Edits.add("paint.js", {
-      "function words(p, s, t, k, F, S, lw) {" => <<~JS.chomp,
-        // Draws words s on target t, whose matrix is m. Chrome stands a baseline that runs
-        // straight across or along the canvas on a whole pixel. So one that belongs between
-        // two is drawn on a layer, on the nearest, and the layer goes the rest of the way.
-        function stand(p, s, t, m, F, S, lw) {
-          var sh = p.shapes[s], k = size(m), w = metrics(p, s, k, t), ink = w[7], x = sh[5], y = sh[6] + w[1], g = S === null ? 0 : lw / 2;
-          var right = rest(m[0] * x + m[2] * y + m[4], m[0]), down = rest(m[1] * x + m[3] * y + m[5], m[1]), q, X, Y, W, H, L;
-          if (!right && !down) return words(p, s, t, k, F, S, lw);
-          q = spread(nowhere(), [ink[0] - g, ink[1] - g, ink[2] + g, ink[3] + g], ...m);
-          X = Math.max(Math.floor(q[0]), 0) - 2; W = Math.min(Math.ceil(q[2]), t.w || p.W) + 2 - X;
-          Y = Math.max(Math.floor(q[1]), 0) - 2; H = Math.min(Math.ceil(q[3]), t.h || p.H) + 2 - Y;
-          if (!(W > 4 && H > 4)) return; // off the canvas
-          if (!(L = acquire(p, X, Y, W, H))) return words(p, s, t, k, F, S, lw);
-          L.ctx.setTransform(m[0], m[1], m[2], m[3], m[4] - X - right, m[5] - Y - down);
-          L.flat = false;
-          words(p, s, L, k, F, S, lw);
-          home(t);
-          t.ctx.drawImage(L.canvas, 0, 0, W, H, X + right, Y + down, W, H);
-          release(p, L);
-        }
-
-        // How far v, where a baseline is, lies from the pixel Chrome stands it on; 0 when
-        // Chrome leaves it there, since the baseline leans by more than 1 in 2048.
-        function rest(v, lean) {
-          var r = v - Math.round(v);
-          return Math.abs(lean) < 1 / 2048 && Math.abs(r) > 1 / 256 ? r : 0;
-        }
-
-        function words(p, s, t, k, F, S, lw) {
+      "var FEW = 8;" => "var FEW = Infinity;",
+      "function goes(p, n) { return p.go || n.m || T && T.H[n.s]; }" => "function goes() { return true; }",
+      "  if (Math.min(Math.abs(a), Math.abs(b)) < 5e-4) {" => <<~JS.chomp,
+        v = Math.abs(b) < 5e-4 ? b * sh[5] + d * y + f : a * sh[5] + c * y + e;
+          if (Math.min(Math.abs(a), Math.abs(b)) < 5e-4 && Math.abs(v - Math.round(v)) > 1 / 256) {
       JS
-      "return words(p, n.s, t, size(M), F, S, look.w);" => "return stand(p, n.s, t, M, F, S, look.w);",
-      "words(p, n.s, L, k, v.F, null);" => "stand(p, n.s, L, [m[0], m[1], m[2], m[3], m[4] - X + o.x, m[5] - Y + o.y], v.F, null);",
+      "v - g : v + g), 0, a, b, c, d, e, f);" => "v - g : v + g), 1, a, b, c, d, e, f);",
     })
   end
 end

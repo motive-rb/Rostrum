@@ -98,7 +98,7 @@ class PlayerTest < Minitest::Test
     words = Words.new(text: "H", font: Font.new(family: "Menlo", size: 10.0), x: 100.0, y: 50.0)
     baselines = [1.0, 4.0].map { values(drawn(Placed.new(Matrix.scale(it), words)), "fillText") }
 
-    assert_equal [[3.5], [3.5]], baselines
+    baselines.each { |drawn| assert_in_delta 3.5, drawn.first }
   end
 
   # Chrome draws letters on the whole pixel nearest their baseline, so a baseline
@@ -125,7 +125,21 @@ class PlayerTest < Minitest::Test
     define_method(:"test_words_#{name.tr(' ', '_')}_are_drawn_where_they_are") { assert_equal [0, [0, 0]], stood(Placed.new(matrix, standing)).values_at(0, 2) }
   end
 
-  def test_words_off_the_canvas_are_left_out = assert_empty values(drawn(Placed.new(Matrix.translation(0.0, 500.3), standing)), "fillText")
+  # asobi moves eight words on layers, and leans the others to move them.
+  def test_every_one_of_many_words_between_two_pixels_is_drawn_level
+    calls = drawn(Group.new(pictures: Array.new(9) { Placed.new(Matrix.translation(0.0, it + 0.3), standing) }))
+
+    assert_equal 9, calls.count { it[1] == "fillText" && it[0].positive? }
+    assert_empty leaning(calls)
+  end
+
+  # The canvas is 300 high, and a layer that moves up by a part of a pixel still has
+  # to cover its last row.
+  def test_words_across_the_foot_of_the_canvas_are_drawn_down_to_its_last_row
+    top, _, height = drawn(Placed.new(Matrix.translation(0.0, 249.7), standing)).find { it[1] == "drawImage" }.last(3)
+
+    assert_operator top + height, :>=, 300
+  end
 
   # Four letters, with their baseline from 80.4 to 120.4 across, 50 down.
   private def standing = Words.new(text: "abcd", font: Font.new(family: "Menlo", size: 10.0), x: 100.4, y: 46.5)

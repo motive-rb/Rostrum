@@ -41,10 +41,24 @@ class PageTest < Minitest::Test
 
   def test_the_photos_that_chrome_cant_read_are_told = assert_equal ["b"], draw({ width: 1, height: 1, copies: [{ width: 1, height: 1 }] }, { width: 0, height: 0 }).first
 
+  # The player measures words at 999 pixels, at which a font such as system-ui is
+  # narrower, and again at their size.
+  def test_words_are_as_wide_as_they_are_at_their_size
+    words = [99.9, 3.5, "center", "10px Menlo", 80, 9, 2, [0, 0, 0, 0], 6.5, 86.5]
+    page = "globalThis.AsobiPaint = { prepare: () => ({ words: [#{JSON.generate(words)}], draw() {} }) }; HTMLCanvasElement.prototype.getContext = () => ({ measureText: () => ({ actualBoundingBoxAscent: 7 }) });"
+
+    assert_equal({ "width" => 86.5, "ascent" => 9, "descent" => 2, "cap_height" => 7 }, told(page, "Promise.resolve(measure({}))"))
+  end
+
   # What the page tells of drawing a reel with +photos+, and what it had drawn.
   private def draw(*photos)
     reel = { images: photos.zip("a".."z").map { |_, src| { src: } } }
-    script = "const PHOTOS = #{JSON.generate(photos)};\n#{STAND_IN}\n#{Rostrum::Asobi.const_get(:Page)::SCRIPT}\ndraw(#{JSON.generate(reel)}).then((told) => console.log(JSON.stringify([told, DRAWN])))"
+    told("const PHOTOS = #{JSON.generate(photos)};", "draw(#{JSON.generate(reel)}).then((told) => [told, DRAWN])")
+  end
+
+  # What +asked+ comes to on the page, whose stand-ins +setting+ adds to.
+  private def told(setting, asked)
+    script = "#{STAND_IN}\n#{setting}\n#{Rostrum::Asobi.const_get(:Page)::SCRIPT}\n#{asked}.then((told) => console.log(JSON.stringify(told)))"
     JSON.parse(Open3.capture2("node", "-", stdin_data: script).first)
   end
 end

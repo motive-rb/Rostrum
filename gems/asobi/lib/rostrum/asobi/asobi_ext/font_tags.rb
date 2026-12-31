@@ -31,8 +31,6 @@ module Rostrum
       class Names < Data.define(:names)
         def family = FontTags.all.reduce(names) { |rest, tag| tag.off(rest) }
 
-        def written(option) = LIST.fetch(option).written_in(names)
-
         def attributes = FontTags.all.reverse.filter_map { it.svg_from(names) }.join
       end
     end

@@ -3,13 +3,16 @@
 
 module Rostrum
   module Asobi
-    # A text's list of font names, which carries a weight and a spacing as
-    # FontTags writes them.
+    # A text's list of font names. asobi's text word puts a weight and a spacing
+    # at its front, each as a tag (TextWeight, TextSpacing).
     class FontNames < Data
       # The weight and spacing a font has unless it says otherwise.
       DEFAULTS: Hash[Symbol, Numeric]
 
-      # The names of +font+.
+      # A tag: which option it is for, and its number.
+      TAG: Regexp
+
+      # The names that asobi's text word gives words in +font+.
       def self.of: (Rostrum::Font font) -> FontNames
 
       # The text word's options for +font+.
@@ -36,7 +39,7 @@ module Rostrum
       # The spacing its tag gives, or 0.
       def spacing: () -> Float
 
-      private def tagged: () -> FontTags::Names
+      private def tags: () -> Hash[String, String]
     end
   end
 end

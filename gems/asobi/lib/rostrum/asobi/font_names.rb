@@ -7,8 +7,9 @@ module Rostrum
   module Asobi
     class FontNames < Data.define(:names)
       DEFAULTS = { weight: 400, spacing: 0.0 }.freeze
+      TAG = /asobi-(weight|spacing)-(-?[\d.]+), /
 
-      def self.of(font) = new(TaggedWord::Options.new(options(font)).font.to_s)
+      def self.of(font) = new(::Asobi.text(**options(font)).font.to_s)
 
       def self.options(font) = { font: font.family, weight: font.weight, spacing: font.spacing }.reject { |name, value| DEFAULTS[name] == value }
 
@@ -16,13 +17,13 @@ module Rostrum
 
       def to_s = names
 
-      def family = tagged.family
+      def family = names.gsub(TAG, "")
 
-      def weight = Integer(tagged.written(:weight) || 400)
+      def weight = Integer(tags.fetch("weight", 400))
 
-      def spacing = Float(tagged.written(:spacing) || 0.0)
+      def spacing = Float(tags.fetch("spacing", 0.0))
 
-      private def tagged = FontTags::Names.new(names)
+      private def tags = names.scan(TAG).to_h
     end
     private_constant :FontNames
   end

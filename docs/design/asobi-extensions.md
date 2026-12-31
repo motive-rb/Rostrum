@@ -31,7 +31,7 @@ The gem's other edits of the player are outside the folder, since neither option
 
 ## Dependencies
 
-The rest of rostrum-asobi uses the folder: it writes and reads the tags of a `Rostrum::Font`, and its other edits of the player go through `Edits`. A file in the folder must not use the rest of the gem, or rostrum.
+The rest of rostrum-asobi uses the folder: it writes a `Rostrum::Font` with `text`, reads the tags back, and its other edits of the player go through `Edits`. A file in the folder must not use the rest of the gem, or rostrum.
 
 That is why two classes have the same six fields. `TaggedSVG::Words` and `Texts::Painted` each hold what asobi hands a painter for words, one for the SVG writer and one for the reader of asobi's pictures. The reader could use the first, but then the folder would have to answer questions that only Rostrum asks.
 

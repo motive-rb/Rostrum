@@ -4,6 +4,8 @@
 # The parts of the asobi gem, 0.5.1, that rostrum-asobi uses: asobi ships no
 # signatures, so these say what this gem relies on.
 module Asobi
+  extend Shapes
+
   # A circle of asobi's.
   class Circle < Data
     include Art
@@ -61,6 +63,9 @@ module Asobi
   class Text < Data
     # +string+ at +size+ in +font+, a list of font names.
     def self.new: (string: String, size: Float, font: String) -> instance
+
+    # The font names as one list, or +nil+ for asobi's font.
+    attr_reader font: String?
   end
 
   # A picture of asobi's under a transform.

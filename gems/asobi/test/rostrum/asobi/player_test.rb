@@ -29,14 +29,12 @@ class PlayerTest < Minitest::Test
     define_method(:"test_a_window_with_#{name.tr(' ', '_')}_is_painted_and_shows_as_much") { assert_equal [0, 1], ways_through(Styled.new(Look.new(**look), SQUARE)) }
   end
 
-  # asobi guesses that ten letters 40 high are 240 wide. In a browser, ten Ws of a
-  # bold font are 377.
-  def test_words_in_a_look_are_drawn_whole_however_wide_their_letters
-    words = Words.new(text: "WWWWWWWWWW", font: Font.new(family: "Helvetica", size: 40.0), x: 200.0, y: 150.0)
-    cast = drawn(Styled.new(Look.new(effects: [Shadow.new(color: RED, down: 30.0)]), words))
+  # Four letters 40 wide, each with 60 after it.
+  def test_words_in_a_look_are_drawn_whole_however_far_apart_their_letters = assert_operator layer_of("Wide", Font.new(family: "Helvetica", size: 40.0, spacing: 60.0)).first, :>=, 400
 
-    assert_operator layers(cast).first.first, :>=, 377
-  end
+  # asobi leaves 0.8 of the words' size above their middle, and Zapfino's d goes up by
+  # more than all of it.
+  def test_words_in_a_look_are_drawn_whole_however_far_up_their_letters_go = assert_operator layer_of("Zfgyd", Font.new(family: "Zapfino", size: 40.0)).last, :>=, 120
 
   def test_a_shadow_after_another_has_room_for_both
     shadow = Shadow.new(color: RED, right: 50.0)
@@ -177,6 +175,9 @@ class PlayerTest < Minitest::Test
 
   # The size of each layer, which the player cuts to a rectangle from its corner.
   private def layers(calls) = calls.select { |call| call[1] == "clip" && call.size == 3 }.map { it[2].first.last(2) }
+
+  # The size of the layer that words in a look with a shadow are drawn on.
+  private def layer_of(text, font) = layers(drawn(Styled.new(Look.new(effects: [Shadow.new(color: RED)]), Words.new(text:, font:, x: 200.0, y: 150.0)))).first
 
   # The linear parts of the matrices that images are drawn under, but for moves.
   private def leaning(calls)

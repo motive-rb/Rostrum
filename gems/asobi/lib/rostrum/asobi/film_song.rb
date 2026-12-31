@@ -12,7 +12,7 @@ module Rostrum
       "var SONG = fields(\"id:I src:Y volume:?a\");" => "var SONG = fields(\"id:I src:Y volume:?a film:?=\");",
     })
 
-    # asobi 0.5.1 plays a page's song round and round from the first click, on its
+    # asobi 0.5.3 plays a page's song round and round from the first click, on its
     # own clock, while a clicked picture plays on the page's. A film's score plays
     # once, a click restarts it with the picture, and the picture keeps to it.
     Edits.add("player.js", {

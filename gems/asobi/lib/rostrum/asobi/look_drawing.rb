@@ -13,9 +13,10 @@ module Rostrum
     Edits.add("check.js", { "B: word(/^(screen|" => "B: word(/^(plus-lighter|screen|" })
     Edits.add("paint.js", { "sheet: o.sheet, blend: o.blend," => "sheet: o.sheet, blend: o.blend === \"plus-lighter\" ? \"lighter\" : o.blend," })
 
-    # asobi 0.5.1 cuts a look's layer to the look's region, which it works out from
-    # a guess at how wide words are: 0.6 of their size for each letter, where a
-    # bold W takes 0.94.
+    # asobi 0.5.3 cuts a look's layer to the look's region. For words, that has room for
+    # letters as wide as the words' size, and 0.8 of it above and below their middle. A
+    # spacing goes past the one, and a font with flourishes, such as Zapfino, past the
+    # other.
     Edits.add("paint.js", {
       "room: o.region, // a look" => "region: o.region, // a look",
       "  else box = k === HOLE ? null : bounds(p, n.n);" => "  else box = k === HOLE ? null : n.region ? reach(p, n) : bounds(p, n.n);",

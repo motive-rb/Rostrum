@@ -33,8 +33,7 @@ module Rostrum
           var sh = p.shapes[s], k = size(m), w = metrics(p, s, k, t), ink = w[7], x = sh[5], y = sh[6] + w[1], g = S === null ? 0 : lw / 2;
           var right = rest(m[0] * x + m[2] * y + m[4], m[0]), down = rest(m[1] * x + m[3] * y + m[5], m[1]), q, X, Y, W, H, L;
           if (!right && !down) return words(p, s, t, k, F, S, lw);
-          q = spread(nowhere(), [x - ink.actualBoundingBoxLeft / k - g, y - ink.actualBoundingBoxAscent / k - g,
-            x + ink.actualBoundingBoxRight / k + g, y + ink.actualBoundingBoxDescent / k + g], ...m);
+          q = spread(nowhere(), [ink[0] - g, ink[1] - g, ink[2] + g, ink[3] + g], ...m);
           X = Math.max(Math.floor(q[0]), 0) - 2; W = Math.min(Math.ceil(q[2]), t.w || p.W) + 2 - X;
           Y = Math.max(Math.floor(q[1]), 0) - 2; H = Math.min(Math.ceil(q[3]), t.h || p.H) + 2 - Y;
           if (!(W > 4 && H > 4)) return; // off the canvas

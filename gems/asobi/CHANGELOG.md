@@ -7,6 +7,14 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- The gem takes asobi 0.5.3 or a later 0.5, where it took 0.5.1.
+
+### Fixed
+
+- With asobi 0.5.2 or 0.5.3, the camera left out words whose baseline was between two pixels, such as words that slide up or down.
+
 ## [0.5.0] - 2026-12-28
 
 ### Removed

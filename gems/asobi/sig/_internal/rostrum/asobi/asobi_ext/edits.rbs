@@ -3,7 +3,7 @@
 
 module Rostrum
   module Asobi
-    # Edits to the scripts of asobi 0.5.1's player, by their text, which make it
+    # Edits to the scripts of asobi 0.5.3's player, by their text, which make it
     # draw weights, spacing, and looks as Rostrum has them. Of a later release, a
     # script whose text differs at an edit raises Moved wherever asobi or a camera
     # puts it on a page.

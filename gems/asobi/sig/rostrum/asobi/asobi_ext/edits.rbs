@@ -4,7 +4,7 @@
 module Rostrum
   module Asobi
     # A release of asobi has a player that rostrum-asobi doesn't know: a passage
-    # that it edits isn't where asobi 0.5.1 has it. The camera, the ruler, and the
+    # that it edits isn't where asobi 0.5.3 has it. The camera, the ruler, and the
     # pages raise it, with the passage in its message.
     class Moved < RuntimeError
     end

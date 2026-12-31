@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 require "digest"
-require_relative "edits"
+require_relative "asobi_ext/edits"
 
 module Rostrum
   module Asobi

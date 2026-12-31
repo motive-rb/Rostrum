@@ -18,6 +18,12 @@ class AsobiEditsTest < Minitest::Test
     assert_equal "rostrum-asobi draws with asobi 0.5.3's player, and can't with that of asobi #{Asobi::VERSION}, whose x.js differs at a", error.message
   end
 
+  def test_a_player_that_an_option_of_text_doesnt_know_is_refused_too
+    error = assert_raises(Rostrum::Asobi::Moved) { Dir.mktmpdir { |folder| Asobi::Reel.inline_js(File.join(folder, "paint.js").tap { File.write(it, "") }) } }
+
+    assert_equal "rostrum-asobi draws with asobi 0.5.3's player, and can't with that of asobi #{Asobi::VERSION}, whose paint.js differs at p.parts = []; p.tables = [];", error.message
+  end
+
   def test_a_script_nobody_edits_is_as_asobi_wrote_it = assert_equal File.read(Asobi::Live::WEB_FILES.fetch("/web/flat.js").first), Asobi::Reel.inline_js(Asobi::Live::WEB_FILES.fetch("/web/flat.js").first)
 
   def test_the_live_view_serves_the_edited_player

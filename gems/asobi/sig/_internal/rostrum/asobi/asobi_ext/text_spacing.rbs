@@ -1,14 +1,65 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: MIT-0
 
-# lib/rostrum/asobi/asobi_ext/text_spacing.rb declares nothing. It gives the text
-# word +spacing:+, in the picture's units, which goes after every letter:
-#
-#   text("ruby", spacing: 2)     2 more units
-#   text("ruby", spacing: -0.5)  closer together
-#
-# The word raises TypeError for a spacing that isn't a number.
-module Rostrum
-  module Asobi
+module Asobi
+  # The option +spacing:+ of asobi's text word: what it changes in asobi, and what it
+  # needs for that.
+  module TextSpacing
+    # The edits to paint.js, the script that draws a picture on a page: each passage
+    # to replace, and what replaces it.
+    def self.edits: () -> Hash[String, String]
+
+    # The name that +spacing+ goes by among a text's fonts; raises TypeError for one
+    # that isn't a number.
+    def self.tag: (untyped spacing) -> String
+
+    # The script +js+ with the edits made; raises KeyError when it doesn't have
+    # each passage once.
+    def self.edit: (String js) -> String
+
+    # Raises KeyError when the script +js+ doesn't have each passage once.
+    def self.check: (String js) -> void
+
+    # Raises KeyError, with +passage+ as its key.
+    def self.refuse: (String passage) -> bot
+
+    # The edited paint.js, as asobi puts it on a page.
+    def self.paint_js: () -> String
+
+    # The text word, with the option.
+    module Word : ::Asobi::Shapes
+      # Letters as a picture, centered on the origin, with the spacing after each, in
+      # the picture's units. The word raises TypeError for one that isn't a number.
+      def text: (?String string, ?spacing: untyped, **untyped options) -> untyped
+    end
+
+    # What writes words as SVG.
+    interface _Writing
+      # The SVG of words: a string, its size, its font, its origin, and where it is.
+      def text: (*untyped words) -> String
+    end
+
+    # asobi's SVG writer, with the spacing as an attribute.
+    module WriteSVG : _Writing
+      # The SVG of words, in a font that may have a spacing.
+      def text: (*untyped words) -> String
+    end
+
+    # What puts a script of the player on a page.
+    interface _Inlining
+      # The script at +path+.
+      def inline_js: (String path) -> String
+    end
+
+    # The pages that asobi makes, with paint.js edited.
+    module Player : _Inlining
+      # The script at +path+.
+      def inline_js: (String path) -> String
+    end
+
+    # The live view, with paint.js edited.
+    module Serve : ::Asobi::Live::Server
+      private def web_file: (untyped socket, String address) -> void
+    end
   end
 end

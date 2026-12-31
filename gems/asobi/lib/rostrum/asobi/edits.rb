@@ -5,6 +5,8 @@
 
 require "asobi"
 require "asobi/live"
+require_relative "moved"
+require_relative "edits/script"
 
 module Rostrum
   module Asobi
@@ -13,25 +15,16 @@ module Rostrum
 
       def self.add(file, edits) = LIST[file].merge!(edits)
 
-      def self.apply(path, js) = Script.new(File.basename(path), js).edited
+      def self.apply(path, js) = File.basename(path).then { Script.new(it, js).edited(LIST[it]) }
 
       def self.check = LIST.each_key { ::Asobi::Reel.inline_js(File.join(File.dirname(::Asobi::Reel::PLAYER), it)) }
 
-      class Script < Data.define(:name, :text)
-        def edited
-          script = self #: Script
-          LIST[name].reduce(script) { |edited, (old, new)| edited.edit(old, new) }.text
-        end
-
-        def edit(old, new) = once?(old) ? replaced(old, new) : raise(Moved.new(name, old))
-
-        def replaced(old, new) = with(text: text.sub(old) { new })
-
-        def once?(old) = text.scan(old).size == 1
-      end
-
       module Player
-        def inline_js(path) = Edits.apply(path, super)
+        def inline_js(path)
+          Edits.apply(path, super)
+        rescue KeyError => error
+          raise Moved.new(File.basename(path), error.key)
+        end
       end
 
       module Serve
@@ -45,12 +38,8 @@ module Rostrum
 
       ::Asobi::Reel.singleton_class.prepend(Player)
       ::Asobi::Live::Server.prepend(Serve)
-      private_constant :LIST, :Script, :Player, :Serve
+      private_constant :LIST, :Player, :Serve
     end
     private_constant :Edits
-
-    class Moved < RuntimeError
-      def initialize(name, old) = super("rostrum-asobi draws with asobi 0.5.3's player, and can't with that of asobi #{::Asobi::VERSION}, whose #{name} differs at #{old.strip}")
-    end
   end
 end

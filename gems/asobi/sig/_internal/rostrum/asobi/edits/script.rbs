@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Rostrum
+  module Asobi
+    module Edits
+      # A script of the player, as it is being edited.
+      class Script < Data
+        # The script +name+, of +text+.
+        def self.new: (String name, String text) -> instance
+
+        # Its file's name.
+        attr_reader name: String
+
+        # Its text, as edited so far.
+        attr_reader text: String
+
+        # Its text with +edits+ made: each passage to replace, and what replaces it.
+        def edited: (Hash[String, String] edits) -> String
+
+        # The script with +old+, which it holds once, replaced by +new+;
+        # raises Moved when it holds +old+ any other number of times.
+        def edit: (String old, String new) -> Script
+
+        # Whether it holds +old+ exactly once.
+        def once?: (String old) -> bool
+
+        # The script with +old+ replaced by +new+.
+        def replaced: (String old, String new) -> Script
+      end
+    end
+  end
+end

@@ -5,6 +5,7 @@
 
 require "json"
 require "open3"
+require "stringio"
 require "test_helper"
 
 class AsobiTextSpacingTest < Minitest::Test
@@ -22,5 +23,23 @@ class AsobiTextSpacingTest < Minitest::Test
     layer = JSON.parse(Open3.capture2("node", "-", stdin_data: script).first).find { |call| call[1] == "clip" }
 
     assert_equal 56, layer[2].first[2]
+  end
+
+  def test_text_without_a_spacing_is_unchanged
+    refute_match(/letter-spacing/, text("a").to_svg)
+    assert_equal text("a", font: "Menlo"), text("a", font: "Menlo", spacing: nil)
+  end
+
+  def test_the_live_view_serves_the_edited_player = assert_includes served("/web/paint.js"), Asobi::Reel.inline_js(Asobi::Reel::PAINTER.last)
+
+  def test_the_live_view_serves_its_other_files_as_asobi_does = assert_includes served("/web/flat.css"), "text/css"
+
+  def test_a_player_without_a_passage_to_edit_is_refused_by_the_passage = assert_equal "p.parts = []; p.tables = [];", assert_raises(KeyError) { Asobi.const_get(:TextSpacing).edit("") }.key
+
+  # Calls this file's part of the live view, however many others are before it.
+  private def served(address)
+    socket = StringIO.new
+    Asobi.const_get(:TextSpacing)::Serve.instance_method(:web_file).bind_call(Asobi::Live::Server.allocate, socket, address)
+    socket.string.dup.force_encoding("UTF-8")
   end
 end

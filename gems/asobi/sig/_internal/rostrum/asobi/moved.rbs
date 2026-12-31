@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Rostrum
+  module Asobi
+    class Moved
+      # The error for the passage +old+ of the script +name+.
+      def initialize: (String name, String old) -> void
+    end
+  end
+end

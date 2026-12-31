@@ -1,21 +1,65 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: MIT-0
 
-module Rostrum
-  module Asobi
-    # The text word's +weight:+, which is :normal, :bold, or a CSS font weight
-    # from 1 to 1000:
-    #
-    #   text("ruby", weight: :bold)
-    #   text("ruby", font: "system-ui", weight: 300)
-    #
-    # The word raises ArgumentError for any other weight.
-    module TextWeight
-      # The weights by name.
-      NAMED: Hash[Symbol, Integer]
+module Asobi
+  # The option +weight:+ of asobi's text word: what it changes in asobi, and what it
+  # needs for that.
+  module TextWeight
+    # The edits to paint.js, the script that draws a picture on a page: each passage
+    # to replace, and what replaces it.
+    def self.edits: () -> Hash[String, String]
 
-      # +weight+ as a number; raises ArgumentError for one that isn't a weight.
-      def self.number: (untyped weight) -> Integer
+    # +weight+ as a number; raises ArgumentError for one that isn't a weight.
+    def self.number: (untyped weight) -> Integer
+
+    # The script +js+ with the edits made; raises KeyError when it doesn't have
+    # each passage once.
+    def self.edit: (String js) -> String
+
+    # Raises KeyError when the script +js+ doesn't have each passage once.
+    def self.check: (String js) -> void
+
+    # Raises KeyError, with +passage+ as its key.
+    def self.refuse: (String passage) -> bot
+
+    # The edited paint.js, as asobi puts it on a page.
+    def self.paint_js: () -> String
+
+    # The text word, with the option.
+    module Word : ::Asobi::Shapes
+      # Letters as a picture, centered on the origin. Their weight is :normal, :bold,
+      # or a CSS font weight from 1 to 1000; the word raises ArgumentError for any
+      # other.
+      def text: (?String string, ?weight: untyped, **untyped options) -> untyped
+    end
+
+    # What writes words as SVG.
+    interface _Writing
+      # The SVG of words: a string, its size, its font, its origin, and where it is.
+      def text: (*untyped words) -> String
+    end
+
+    # asobi's SVG writer, with the weight as an attribute.
+    module WriteSVG : _Writing
+      # The SVG of words, in a font that may have a weight.
+      def text: (*untyped words) -> String
+    end
+
+    # What puts a script of the player on a page.
+    interface _Inlining
+      # The script at +path+.
+      def inline_js: (String path) -> String
+    end
+
+    # The pages that asobi makes, with paint.js edited.
+    module Player : _Inlining
+      # The script at +path+.
+      def inline_js: (String path) -> String
+    end
+
+    # The live view, with paint.js edited.
+    module Serve : ::Asobi::Live::Server
+      private def web_file: (untyped socket, String address) -> void
     end
   end
 end

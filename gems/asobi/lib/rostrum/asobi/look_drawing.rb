@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 setdef
 # SPDX-License-Identifier: MIT-0
 
-require_relative "asobi_ext/edits"
+require_relative "edits"
 
 module Rostrum
   module Asobi

@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+# lib/rostrum/asobi/asobi_ext/text_spacing.rb declares nothing. It gives the text
+# word +spacing:+, in the picture's units, which goes after every letter:
+#
+#   text("ruby", spacing: 2)     2 more units
+#   text("ruby", spacing: -0.5)  closer together
+#
+# The word raises TypeError for a spacing that isn't a number.
+module Rostrum
+  module Asobi
+  end
+end

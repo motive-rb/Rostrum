@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: MIT-0
 
 require_relative "asobi_ext/edits"
+require_relative "asobi_ext/text_weight"
 
 module Rostrum
   module Asobi

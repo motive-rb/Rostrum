@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 setdef
+# SPDX-License-Identifier: MIT-0
+
+module Rostrum
+  module Asobi
+    # The text word's +weight:+, which is :normal, :bold, or a CSS font weight
+    # from 1 to 1000:
+    #
+    #   text("ruby", weight: :bold)
+    #   text("ruby", font: "system-ui", weight: 300)
+    #
+    # The word raises ArgumentError for any other weight.
+    module TextWeight
+      # The weights by name.
+      NAMED: Hash[Symbol, Integer]
+
+      # +weight+ as a number; raises ArgumentError for one that isn't a weight.
+      def self.number: (untyped weight) -> Integer
+    end
+  end
+end

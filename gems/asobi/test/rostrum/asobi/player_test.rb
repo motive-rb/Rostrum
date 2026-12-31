@@ -66,6 +66,23 @@ class PlayerTest < Minitest::Test
     leaning(calls).last.zip([2.0 * half, 2.0 * half, -0.5 * half, 0.5 * half]) { |drawn, expected| assert_in_delta expected, drawn }
   end
 
+  # A layer is faded before its shadow is cast by keeping a part of what is on it.
+  def test_an_opacity_in_a_look_with_a_shadow_fades_the_picture_before_the_shadow_is_cast = assert_equal [1, []], faded(Styled.new(Look.new(opacity: 0.5, effects: [Shadow.new(color: RED)]), SQUARE))
+
+  {
+    "a shadow" => Styled.new(Look.new(effects: [Shadow.new(color: RED)]), SQUARE),
+    "a shadow that is moved" => Placed.new(Matrix.translation(9.0, 0.0), Styled.new(Look.new(effects: [Shadow.new(color: RED)]), SQUARE)),
+    "a blend" => Styled.new(Look.new(blend: :multiply), SQUARE),
+  }.each do |name, picture|
+    define_method(:"test_an_opacity_round_#{name.tr(' ', '_')}_fades_it_finished") { assert_equal [0, [0.5]], faded(Styled.new(Look.new(opacity: 0.5), picture)) }
+  end
+
+  def test_a_blend_in_a_faded_look_mixes_with_nothing_outside_it
+    calls = drawn(Styled.new(Look.new(opacity: 0.5), Styled.new(Look.new(blend: :multiply), SQUARE)))
+
+    refute_includes calls.filter_map { |canvas, name, value| canvas if name == "globalCompositeOperation" && value == "multiply" }, 0
+  end
+
   def test_light_is_added_to_what_is_under_it = assert_includes values(drawn(Styled.new(Look.new(blend: :add), SQUARE)), "globalCompositeOperation"), "lighter"
 
   def test_asobis_check_lets_added_light_through
@@ -127,6 +144,13 @@ class PlayerTest < Minitest::Test
       end
     end
     [canvas, there, moved]
+  end
+
+  # How many layers are faded before they are finished, and how opaque each layer
+  # is that is finished and then faded.
+  private def faded(picture)
+    calls = drawn(picture)
+    [values(calls, "globalCompositeOperation").count("destination-in"), values(calls, "globalAlpha").uniq - [1]]
   end
 
   private def soft_shadow = Styled.new(Look.new(effects: [Shadow.new(color: RED, blur: 4.0)]), SQUARE)

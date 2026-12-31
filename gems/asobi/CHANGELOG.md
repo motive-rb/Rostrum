@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- With asobi 0.5.3, an opacity around a look with a shadow or a blend fades that picture once it is finished. The shadow showed through the faded picture, and the blend mixed with what was behind the faded look.
+
 ## [0.5.1] - 2026-12-31
 
 ### Changed

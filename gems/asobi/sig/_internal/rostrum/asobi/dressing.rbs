@@ -12,17 +12,45 @@ module Rostrum
       # What the block makes with asobi's style for +look+ (Looks.write) and the
       # first of its effects (Layers.of), in a style for each of the others.
       def self?.put: (Rostrum::Look look, Writer writer) { (Hash[Symbol, untyped] style) -> untyped } -> untyped
+    end
 
-      # +art+ in +style+: inside its moves, as asobi's words put a style, or
-      # around it when the style has effects, or when the art has a style, which
-      # asobi's words would replace.
-      def self?.dressed: (Hash[Symbol, untyped] style, untyped art) -> untyped
+    # A style of asobi's, to put on art that may have one.
+    class Coat < Data
+      # +style+ for +art+.
+      def self.new: (Hash[Symbol, untyped] style, untyped art) -> instance
 
-      # +art+ with +style+ around it.
-      def self?.worn: (Hash[Symbol, untyped] style, untyped art) -> untyped
+      # +art+ with +effects+ and a blend, by their kinds, around it.
+      def self.cast: (Hash[Symbol, untyped] effects, untyped art) -> untyped
 
       # Whether +art+ has a style, inside its moves.
-      def self?.dressed?: (untyped art) -> bool
+      def self.dressed?: (untyped art) -> bool
+
+      # The style.
+      attr_reader style: Hash[Symbol, untyped]
+
+      # The art.
+      attr_reader art: untyped
+
+      # The art in the style: inside its moves, as asobi's words put a style, or
+      # around it when the style has effects, or when the art has a style, which
+      # asobi's words would replace.
+      def on: () -> untyped
+
+      # The art, as finished as it is, with the style around it.
+      def around: () -> untyped
+
+      # The art with the style around it, which asobi may fade before the art's
+      # effects.
+      def worn: () -> untyped
+
+      # Whether the style goes around the art, and not inside its moves.
+      private def outside?: () -> bool
+
+      # Whether the style fades the art and has no effect around that.
+      private def fades?: () -> bool
+
+      # Whether the style has effects.
+      private def effects?: () -> bool
     end
   end
 end

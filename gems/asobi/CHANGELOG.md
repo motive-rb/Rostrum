@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-31
+
 ### Fixed
 
 - An opacity or a blend no longer cuts off the first and last letters of words with a wide `spacing:`.
@@ -144,7 +146,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.5.3...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.5.4...HEAD
+[0.5.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.4
 [0.5.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.3
 [0.5.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.2
 [0.5.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.1

@@ -149,7 +149,7 @@ platforms.windows-arm64.asset_pattern = "alibi-x64-mingw-ucrt.zip"
 # the Markdown leading somewhere (rake crosslint, .config/crosslint/). It has no
 # build for Linux on ARM64.
 [tools."github:setdef/CrossLint"]
-version = "0.5.0"
+version = "0.10.1"
 os = ["linux/x64", "macos", "windows"]
 strip_components = 1
 bin_path = "."

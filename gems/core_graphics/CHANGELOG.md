@@ -7,6 +7,10 @@ and rostrum-core_graphics adheres to [Semantic Versioning](https://semver.org/sp
 
 ## [Unreleased]
 
+### Added
+
+- rostrum-core_graphics is on RubyGems.org: run `gem install rostrum-core_graphics`, or `bundle add rostrum-core_graphics` in a project with a `Gemfile`. The camera draws on a Mac with Apple silicon, through [Step](https://github.com/setdef/Step), which the gem doesn't install. The gem named `step` on RubyGems.org is an unrelated one, so add `gem "step", github: "setdef/Step", tag: "v0.1.0"` to your `Gemfile`. Building Step takes Apple's command line tools, which `xcode-select --install` installs. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
+
 ## [0.3.0] - 2026-12-28
 
 ### Fixed

@@ -7,6 +7,10 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+### Added
+
+- rostrum is on RubyGems.org: run `gem install rostrum`, or `bundle add rostrum` in a project with a `Gemfile`. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
+
 ## [0.5.0] - 2026-12-28
 
 ### Removed

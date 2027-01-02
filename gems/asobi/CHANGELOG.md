@@ -7,6 +7,10 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Added
+
+- rostrum-asobi is on RubyGems.org: run `gem install rostrum-asobi`, or `bundle add rostrum-asobi` in a project with a `Gemfile`. The camera also needs [Google Chrome](https://www.google.com/chrome/): install it, and give the camera the command that runs it as `chrome:`. In a bundle on Windows, add `gem "fiddle"` to your `Gemfile`. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
+
 ## [0.5.4] - 2026-12-31
 
 ### Fixed

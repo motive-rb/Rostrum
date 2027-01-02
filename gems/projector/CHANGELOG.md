@@ -7,6 +7,10 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+### Added
+
+- rostrum-projector is on RubyGems.org: run `gem install rostrum-projector`, or `bundle add rostrum-projector` in a project with a `Gemfile`. The command's default camera runs [Google Chrome](https://www.google.com/chrome/). Unless you're on a Mac with Chrome in `/Applications`, give its path with `--chrome PATH`. In a bundle on Windows, add `gem "fiddle"` to your `Gemfile`. For `--camera core_graphics`, on a Mac with Apple silicon, add `gem "rostrum-core_graphics"` and `gem "step", github: "setdef/Step", tag: "v0.1.0"` to your `Gemfile`. `--render` also needs [ffmpeg](https://ffmpeg.org/download.html).
+
 ## [0.2.1] - 2026-12-28
 
 ### Changed

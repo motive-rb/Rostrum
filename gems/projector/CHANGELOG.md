@@ -7,6 +7,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 
 ## [Unreleased]
 
+## [0.2.2] - 2027-01-02
+
 ### Added
 
 - rostrum-projector is on RubyGems.org: run `gem install rostrum-projector`, or `bundle add rostrum-projector` in a project with a `Gemfile`. The command's default camera runs [Google Chrome](https://www.google.com/chrome/). Unless you're on a Mac with Chrome in `/Applications`, give its path with `--chrome PATH`. In a bundle on Windows, add `gem "fiddle"` to your `Gemfile`. For `--camera core_graphics`, on a Mac with Apple silicon, add `gem "rostrum-core_graphics"` and `gem "step", github: "setdef/Step", tag: "v0.1.0"` to your `Gemfile`. `--render` also needs [ffmpeg](https://ffmpeg.org/download.html).
@@ -75,7 +77,8 @@ and rostrum-projector adheres to [Semantic Versioning](https://semver.org/spec/v
 - Choose the camera that shoots the video with `--camera`: `asobi`, `core_graphics`, or one that your film's code adds.
 - Write the video with a camera that another program holds, such as a Lota game, with `Projector#render`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.2.1...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-projector/v0.2.2...HEAD
+[0.2.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.2.2
 [0.2.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.2.1
 [0.2.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.2.0
 [0.1.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-projector/v0.1.5

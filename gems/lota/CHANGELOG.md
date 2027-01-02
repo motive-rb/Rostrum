@@ -7,6 +7,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2027-01-02
+
 ### Added
 
 - rostrum-lota is on RubyGems.org: run `gem install rostrum-lota`, or `bundle add rostrum-lota` in a project with a `Gemfile`. The camera draws inside a running Lota game: run `gem install lota`, and install the game's gems with [the Ruby that Lota's README names](https://github.com/setdef/Lota#gems-tests-and-irb), since Lota doesn't find gems that another build of Ruby installed. Give the camera a font file for each family that your film uses. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
@@ -93,7 +95,8 @@ and rostrum-lota adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Shoot a film inside a running Lota game, and measure its type, with `Rostrum::Lota::Camera`. You give it a font file for each family that the film uses.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.3.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-lota/v0.3.1...HEAD
+[0.3.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.3.1
 [0.3.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.3.0
 [0.2.7]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.7
 [0.2.6]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-lota/v0.2.6

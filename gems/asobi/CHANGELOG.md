@@ -7,6 +7,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+## [0.5.5] - 2027-01-02
+
 ### Added
 
 - rostrum-asobi is on RubyGems.org: run `gem install rostrum-asobi`, or `bundle add rostrum-asobi` in a project with a `Gemfile`. The camera also needs [Google Chrome](https://www.google.com/chrome/): install it, and give the camera the command that runs it as `chrome:`. In a bundle on Windows, add `gem "fiddle"` to your `Gemfile`. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
@@ -150,7 +152,8 @@ and rostrum-asobi adheres to [Semantic Versioning](https://semver.org/spec/v2.0.
 - Turn asobi's pictures into Rostrum's and back, with `Rostrum::Asobi::Reader` and `Rostrum::Asobi::Writer`.
 - Draw a PNG file in an asobi sketch with `image`, and give `text` a `weight:` and a `spacing:`.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.5.4...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum-asobi/v0.5.5...HEAD
+[0.5.5]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.5
 [0.5.4]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.4
 [0.5.3]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.3
 [0.5.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum-asobi/v0.5.2

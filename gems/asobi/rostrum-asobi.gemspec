@@ -5,7 +5,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "rostrum-asobi"
-  spec.version = "0.5.4"
+  spec.version = "0.5.5"
   spec.authors = ["setdef"]
   spec.summary = "A camera for Rostrum that draws films with asobi in Chrome, and asobi's pictures as Rostrum's"
   spec.homepage = "https://github.com/motive-rb/Rostrum"

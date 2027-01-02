@@ -7,6 +7,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.5.1] - 2027-01-02
+
 ### Added
 
 - rostrum is on RubyGems.org: run `gem install rostrum`, or `bundle add rostrum` in a project with a `Gemfile`. To make a video, you also need [ffmpeg](https://ffmpeg.org/download.html).
@@ -168,7 +170,8 @@ and rostrum adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 - Make a film into an H.264 video with its score, with `Rostrum::Print`, or one moment of it into an image file, with `Rostrum::Still`. Both run ffmpeg.
 - Write a camera, as any object with a `shoot` method. The signatures declare the interfaces that a camera, a ruler, and a score meet.
 
-[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.5.0...HEAD
+[Unreleased]: https://github.com/motive-rb/Rostrum/compare/rostrum/v0.5.1...HEAD
+[0.5.1]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.5.1
 [0.5.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.5.0
 [0.4.0]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.4.0
 [0.3.2]: https://github.com/motive-rb/Rostrum/releases/tag/rostrum/v0.3.2

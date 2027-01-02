@@ -128,6 +128,23 @@ jobs:
     secrets:
       app-private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
+  # Cutter's job that pushes each release's gem to RubyGems.org (setdef/Cutter,
+  # docs/reference/rubygems.md at the release pinned here). When it can't, it
+  # files an issue, and passes.
+  rubygems:
+    name: RubyGems.org
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    uses: setdef/Cutter/.github/workflows/rubygems.yml@d5b7f890245c1b165b79b84a6d6204e9e3f0dd74 # v3.2.0
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    with:
+      releases: ${{ needs.release.outputs.releases }}
+      artifact: release
+      environment: rubygems
+
   # GitHub starts no workflow for a tag that Cutter makes with the run's
   # token, so a run that released starts docs.yml again, which then builds the
   # release too. Nothing turns this job red, so that the build cop reverts no
